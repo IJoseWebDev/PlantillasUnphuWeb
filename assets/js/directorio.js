@@ -6,6 +6,15 @@
 
     var LANDINGS = [
         {
+            title: 'Gala Orgullo UNPHU 2026',
+            tag: '60 aniversario',
+            description: 'Landing conmemorativa de la Gala de Egresados: 18 galardonados en cinco pilares, mensaje del rector, programa de entrega, fotografías y cobertura.',
+            href: 'landings/gala-orgullo-unphu-2026.html',
+            added: '2026-12-01',
+            badge: 'green',
+            cta: 'Abrir landing'
+        },
+        {
             title: 'Únete a UNPHU (micrositio)',
             tag: 'Gestión Humana',
             description: 'Reclutamiento de la Dirección de Gestión Humana: vacantes activas, postulación a un puesto y Banco de Talento. El envío de formularios es una demostración.',
