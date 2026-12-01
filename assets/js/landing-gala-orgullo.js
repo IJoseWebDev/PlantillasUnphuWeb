@@ -164,7 +164,6 @@
                 '<div class="gol-program__card">' +
                     '<div class="gol-program__head">' +
                         '<h3 class="gol-program__title">' + escapeHtml(pillar.title) + '</h3>' +
-                        '<p class="gol-program__time">' + escapeHtml(pillar.time) + '</p>' +
                     '</div>' +
                     '<p class="gol-program__presenter">Entrega: ' + escapeHtml(pillar.presenter) + '</p>' +
                     '<ol class="gol-program__people">' + people + '</ol>' +

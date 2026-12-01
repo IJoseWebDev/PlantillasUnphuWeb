@@ -477,6 +477,13 @@ html {
 
 }
 
+@media (min-width: 1024px) and (max-width: 1536px) {
+    .gol-wrap,
+    .gol-hero__inner {
+        width: min(76rem, calc(100% - 8rem));
+    }
+}
+
 @media (min-width: 1024px) {
     .gol-hero__layout {
         grid-template-columns: minmax(0, 1.15fr) minmax(20rem, 0.85fr);
@@ -1045,14 +1052,6 @@ html {
 .gol-program__title {
     color: #ffffff;
     font-size: 1.2rem;
-}
-
-.gol-program__time {
-    flex: 0 0 auto;
-    margin: 0;
-    color: var(--gol-mint);
-    font-size: 0.95rem;
-    font-weight: 700;
 }
 
 .gol-program__presenter {
