@@ -174,18 +174,22 @@
             }
         ],
         gallery: [
-            { src: IMAGES.salon, featured: true },
-            { src: IMAGES.galardon },
-            { src: IMAGES.publico },
-            { src: IMAGES.podio },
-            { src: null, pendingLabel: 'Más fotos pronto' }
+            { src: 'https://firebasestorage.googleapis.com/v0/b/unphu-content-management.firebasestorage.app/o/banco-imagenes%2F1796153389039_2t10ybr25jr.webp?alt=media&token=9d41d2b7-f8df-41b3-a0e6-51e50658c1e5', featured: true },
+            { src: 'https://firebasestorage.googleapis.com/v0/b/unphu-content-management.firebasestorage.app/o/banco-imagenes%2F1796153249949_rab9ty8lcc.webp?alt=media&token=dd8b47b7-cc56-4be4-afe0-c8ff6e3c08fb' },
+            { src: 'https://firebasestorage.googleapis.com/v0/b/unphu-content-management.firebasestorage.app/o/banco-imagenes%2F1796153360973_z7hqy9z1x7.webp?alt=media&token=d6e083dd-e855-41c0-9eb1-5eb8904807e4' },
+            { src: 'https://firebasestorage.googleapis.com/v0/b/unphu-content-management.firebasestorage.app/o/banco-imagenes%2F1796152898289_u0zh8nq538g.webp?alt=media&token=de59021d-caed-4e28-8de9-078c75fd4bd7' },
+            {
+                src: null,
+                href: 'https://drive.google.com/drive/folders/1g4UmkRsNWaT_DAnWtwUd7yRv24w9Q0xE',
+                label: 'Ver más fotos'
+            }
         ],
         videos: [
             {
                 title: 'Resumen de la Gala Orgullo UNPHU 2026',
                 tag: 'Video oficial',
                 image: IMAGES.salon,
-                url: null,
+                url: 'https://www.youtube.com/embed/DQEg82Ha3z8',
                 status: 'Próximamente'
             },
             {

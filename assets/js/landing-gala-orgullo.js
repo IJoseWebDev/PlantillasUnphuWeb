@@ -178,9 +178,15 @@
 
         root.innerHTML = data.gallery.map(function (item) {
             if (!item.src) {
+                var action = item.href
+                    ? '<a class="gol-btn gol-btn--primary" href="' + escapeHtml(item.href) + '" target="_blank" rel="noopener noreferrer">' +
+                        '<span>' + escapeHtml(item.label || 'Ver más fotos') + '</span>' +
+                        icon('open_in_new') +
+                    '</a>'
+                    : pending(item.pendingLabel || 'Más fotos pronto');
                 return '<div class="gol-gallery__pending">' +
                     icon('photo_library') +
-                    pending(item.pendingLabel || 'Más fotos pronto') +
+                    action +
                     '</div>';
             }
 

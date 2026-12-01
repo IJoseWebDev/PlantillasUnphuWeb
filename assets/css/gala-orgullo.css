@@ -1144,6 +1144,10 @@ html {
     font-size: 1.8rem;
 }
 
+.gol-gallery__pending .gol-btn .material-symbols-outlined {
+    font-size: 1.1rem;
+}
+
 @media (min-width: 768px) {
     .gol-gallery {
         grid-template-columns: repeat(4, minmax(0, 1fr));
