@@ -1129,32 +1129,25 @@ html {
 
 .gol-gallery__pending {
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.55rem;
-    border: 1px dashed rgba(21, 107, 29, 0.4);
-    background: rgba(255, 255, 255, 0.72);
-    color: var(--gol-green);
-    text-align: center;
-    padding: 0.75rem;
-}
-
-.gol-gallery__pending .material-symbols-outlined {
-    font-size: 1.8rem;
+    border: 0;
+    background: transparent;
+    padding: 0;
 }
 
 .gol-gallery__pending .gol-btn {
-    background: transparent;
+    background: var(--gol-green);
     border: 2px solid var(--gol-green);
     box-shadow: none;
-    color: var(--gol-green);
+    color: #ffffff;
     padding: 0.65rem 0.9rem;
     white-space: nowrap;
 }
 
 .gol-gallery__pending .gol-btn:hover {
-    background: var(--gol-green);
+    background: var(--gol-green-deep);
+    border-color: var(--gol-green-deep);
     color: #ffffff;
 }
 

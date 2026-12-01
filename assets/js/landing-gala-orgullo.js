@@ -184,10 +184,7 @@
                         icon('open_in_new') +
                     '</a>'
                     : pending(item.pendingLabel || 'Más fotos pronto');
-                return '<div class="gol-gallery__pending">' +
-                    icon('photo_library') +
-                    action +
-                    '</div>';
+                return '<div class="gol-gallery__pending">' + action + '</div>';
             }
 
             var featured = item.featured ? ' gol-gallery__item--feature' : '';
