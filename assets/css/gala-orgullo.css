@@ -618,8 +618,10 @@ html {
     object-fit: cover;
 }
 
-.gol-photo img {
-    aspect-ratio: 4 / 3;
+.gol-photo img,
+.gol-photo iframe {
+    aspect-ratio: 16 / 9;
+    border: 0;
 }
 
 @media (min-width: 960px) {
@@ -716,6 +718,13 @@ html {
     min-height: 16rem;
     max-height: 24rem;
     opacity: 0.72;
+}
+
+.gol-still iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
 }
 
 .gol-still figcaption {

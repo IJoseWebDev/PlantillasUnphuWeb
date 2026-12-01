@@ -81,21 +81,21 @@
 
     function renderPanel(pillar) {
         var countLabel = honoreeCount(pillar) === 1 ? '1 galardonado' : honoreeCount(pillar) + ' galardonados';
-        var stillAlt = 'Imagen de referencia del pilar ' + pillar.numeral + ': ' + pillar.title + '. El video aún no está publicado.';
-
-        return '<div class="gol-panel__intro">' +
-            '<p class="gol-panel__summary">' + escapeHtml(pillar.summary) + '</p>' +
-            '<p class="gol-panel__presenter">Entrega: ' + escapeHtml(pillar.presenter) + '</p>' +
-            '</div>' +
-            '<figure class="gol-still">' +
-                '<img src="' + escapeHtml(pillar.still) + '" alt="' + escapeHtml(stillAlt) + '" width="1400" height="788" loading="lazy" decoding="async">' +
+        var media = pillar.video
+            ? '<iframe src="https://www.youtube.com/embed/' + escapeHtml(pillar.video) + '" title="' + escapeHtml(pillar.title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>'
+            : '<img src="' + escapeHtml(pillar.still) + '" alt="Imagen de referencia del pilar ' + escapeHtml(pillar.numeral) + ': ' + escapeHtml(pillar.title) + '. El video aún no está publicado." width="1400" height="788" loading="lazy" decoding="async">' +
                 '<figcaption>' +
                     '<span class="gol-still__numeral" aria-hidden="true">' + escapeHtml(pillar.numeral) + '</span>' +
                     '<span class="gol-still__kicker">Pilar ' + escapeHtml(pillar.numeral) + ' · ' + escapeHtml(countLabel) + '</span>' +
                     '<span class="gol-still__title">' + escapeHtml(pillar.title) + '</span>' +
                     pending('Próximamente') +
-                '</figcaption>' +
-            '</figure>' +
+                '</figcaption>';
+
+        return '<div class="gol-panel__intro">' +
+            '<p class="gol-panel__summary">' + escapeHtml(pillar.summary) + '</p>' +
+            '<p class="gol-panel__presenter">Entrega: ' + escapeHtml(pillar.presenter) + '</p>' +
+            '</div>' +
+            '<figure class="gol-still">' + media + '</figure>' +
             '<div class="gol-honoree-grid">' +
                 pillar.honorees.map(function (honoree) { return renderHonoree(honoree, pillar); }).join('') +
             '</div>';
@@ -228,9 +228,9 @@
                     title: pillar.title,
                     tag: 'Pilar ' + pillar.numeral + ' · ' + honoreeCount(pillar) + ' galardonados',
                     image: pillar.still,
-                    url: null,
+                    url: pillar.video ? 'https://www.youtube.com/embed/' + pillar.video : null,
                     status: 'Próximamente',
-                    mark: pillar.numeral
+                    mark: pillar.video ? '' : pillar.numeral
                 });
             }).join('');
         }

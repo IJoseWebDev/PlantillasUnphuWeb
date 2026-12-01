@@ -29,6 +29,7 @@
                 presenter: 'Arq. Miguel Fiallo Calderón',
                 summary: 'Egresados cuya trayectoria profesional demuestra resultados medibles y estándares de calidad que enaltecen a la UNPHU.',
                 still: IMAGES.galardon,
+                video: '2hj6HRDm83A',
                 honorees: [
                     {
                         number: 1,
@@ -71,6 +72,7 @@
                 presenter: 'Lic. Rosa Milagros Abreu Debord',
                 summary: 'Egresados cuya obra trasciende generaciones y mantiene vivo el espíritu fundacional de la universidad.',
                 still: IMAGES.salon,
+                video: '5dGmOJ7z22s',
                 honorees: [
                     {
                         number: 7,
@@ -102,6 +104,7 @@
                 presenter: 'Dra. Patricia Matos Lluberes',
                 summary: 'Egresados que ponen a las personas y al planeta en el centro de su labor, honrando el humanismo que nos define.',
                 still: IMAGES.publico,
+                video: 'qgBOwyDdkz8',
                 honorees: [
                     {
                         number: 11,
@@ -128,6 +131,7 @@
                 presenter: 'Lic. Claudia Acra',
                 summary: 'Egresados que transforman ideas en soluciones con impacto real, abriendo caminos nuevos con sentido.',
                 still: IMAGES.podio,
+                video: 'LvszWZDChsg',
                 honorees: [
                     {
                         number: 14,
@@ -154,6 +158,7 @@
                 presenter: 'Ing. Walter Lendor',
                 summary: 'Egresados cuyo trabajo fortalece comunidades y deja una huella que va más allá de lo profesional.',
                 still: IMAGES.galardon,
+                video: 'nes4S7wmwU0',
                 honorees: [
                     {
                         number: 17,
