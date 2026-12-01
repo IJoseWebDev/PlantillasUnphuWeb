@@ -1144,6 +1144,20 @@ html {
     font-size: 1.8rem;
 }
 
+.gol-gallery__pending .gol-btn {
+    background: transparent;
+    border: 2px solid var(--gol-green);
+    box-shadow: none;
+    color: var(--gol-green);
+    padding: 0.65rem 0.9rem;
+    white-space: nowrap;
+}
+
+.gol-gallery__pending .gol-btn:hover {
+    background: var(--gol-green);
+    color: #ffffff;
+}
+
 .gol-gallery__pending .gol-btn .material-symbols-outlined {
     font-size: 1.1rem;
 }
