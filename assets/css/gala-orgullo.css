@@ -987,9 +987,11 @@ html {
 }
 
 .gol-dialog {
+    display: flex;
     width: min(44rem, calc(100% - 1.5rem));
     max-height: min(86vh, 48rem);
     padding: 0;
+    overflow: hidden;
     border: 1px solid rgba(161, 247, 151, 0.32);
     border-radius: 1.15rem;
     background: #06210f;
@@ -1001,10 +1003,16 @@ html {
     background: rgba(2, 12, 7, 0.72);
 }
 
+html:has(.gol-dialog[open]) {
+    overflow: hidden;
+}
+
 .gol-dialog__panel {
     position: relative;
+    width: 100%;
     max-height: min(86vh, 48rem);
     overflow: auto;
+    overscroll-behavior: contain;
     padding: 1.5rem 1.35rem 1.7rem;
 }
 
