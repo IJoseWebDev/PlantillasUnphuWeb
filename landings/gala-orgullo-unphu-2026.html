@@ -129,8 +129,12 @@
                     <p class="type-eyebrow type-eyebrow--dot type-eyebrow--secondary">Discurso del rector</p>
                     <blockquote>«La Universidad va como van sus egresados».</blockquote>
                     <p class="gol-rector__caption">Primera Gala Orgullo UNPHU 2026 · 25 de noviembre de 2026</p>
+                    <button type="button" class="gol-btn gol-btn--primary gol-speech__open" data-gol-speech="rector" aria-haspopup="dialog">
+                        Leer discurso
+                        <span class="material-symbols-outlined" aria-hidden="true">article</span>
+                    </button>
                 </div>
-                <div class="gol-rector__speech">
+                <template id="gol-speech-source-rector" data-title="Rector de la UNPHU" data-role="Primera Gala Orgullo UNPHU 2026">
                     <p>Distinguidos egresados que esta noche reciben nuestro reconocimiento;<br>Lic. Milagros Abreu, presidenta y demás miembros de la Fundación Universitaria Dominicana;<br>Ing. Rafael Bisonó y Arq. Eugenio Pérez Montás, miembros del Consejo Permanente;<br>autoridades universitarias, profesores y representantes estudiantiles;<br>egresados y amigos de la UNPHU:</p>
                     <p>Hace poco más de veinte años, cuando acababa de asumir la Rectoría de nuestra Universidad, me preguntaron en un programa de televisión cómo iba la UNPHU. Respondí inmediatamente: «La Universidad va como van sus egresados».</p>
                     <p>Lo dije porque estaba convencido de que la trascendencia de una universidad se refleja, sobre todo, en lo que sus graduados hacen con la formación recibida. Esta noche, al verlos reunidos, aquella respuesta adquiere para mí un significado muy especial.</p>
@@ -160,7 +164,7 @@
                     <p>Nadie camina solo, si su universidad camina con él.</p>
                     <p>A nuestros homenajeados, mi cálida felicitación. Que esta noche permanezca en sus recuerdos como una expresión del orgullo y el afecto que su Universidad siente por ustedes.</p>
                     <p>Muchas gracias.</p>
-                </div>
+                </template>
             </article>
         </div>
     </section>
@@ -172,11 +176,17 @@
                 <h2 class="type-section-title type-section-title--blue" id="gol-palabras-title">Palabras de la noche</h2>
             </div>
             <div class="gol-speech-grid">
-                <article class="gol-speech gol-speech--full">
+                <article class="gol-speech">
                     <span class="gol-speech__icon" aria-hidden="true"><span class="material-symbols-outlined">format_quote</span></span>
                     <h3>Rafael Blanco</h3>
                     <p class="gol-speech__role">En representación de los galardonados</p>
-                    <div class="gol-speech__text">
+                    <p class="gol-speech__excerpt">«Nuestros caminos han sido diferentes, pero todos tienen un punto de encuentro: la UNPHU.»</p>
+                    <button type="button" class="gol-btn gol-btn--primary gol-speech__open" data-gol-speech="blanco" aria-haspopup="dialog">
+                        Leer discurso
+                        <span class="material-symbols-outlined" aria-hidden="true">article</span>
+                    </button>
+                </article>
+                <template id="gol-speech-source-blanco" data-title="Rafael Blanco" data-role="En representación de los galardonados">
                         <p>Señor rector, Arq. Miguel Fiallo Calderón;<br>señora presidenta de la Fundación Universitaria Dominicana Pedro Henríquez Ureña, Lic. Rosa Milagros Abreu Debord;<br>autoridades académicas y administrativas;<br>miembros de la comunidad universitaria;<br>familiares, amigos, invitados especiales;<br>y, de manera muy especial, compañeros galardonados:</p>
                         <p>Muy buenas noches.</p>
                         <p>Recibir esta distinción, y tener además el privilegio de expresar unas palabras en nombre de quienes hoy somos reconocidos, es motivo de profunda gratitud.</p>
@@ -209,19 +219,28 @@
                         <p>Porque, como nos recuerda esta celebración, lo que somos vive en quienes formamos.</p>
                         <p>Que sigamos haciendo honor a ese legado.</p>
                         <p>Muchas gracias.</p>
-                    </div>
+                </template>
+                <article class="gol-speech">
+                    <span class="gol-speech__icon" aria-hidden="true"><span class="material-symbols-outlined">format_quote</span></span>
+                    <h3>Rector de la UNPHU</h3>
+                    <p class="gol-speech__role">Primera Gala Orgullo UNPHU 2026</p>
+                    <p class="gol-speech__excerpt">«La Universidad va como van sus egresados».</p>
+                    <button type="button" class="gol-btn gol-btn--primary gol-speech__open" data-gol-speech="rector" aria-haspopup="dialog">
+                        Leer discurso
+                        <span class="material-symbols-outlined" aria-hidden="true">article</span>
+                    </button>
                 </article>
                 <article class="gol-speech">
                     <span class="gol-speech__icon" aria-hidden="true"><span class="material-symbols-outlined">format_quote</span></span>
-                    <h3>Presentadores de los pilares</h3>
-                    <p>Palabras de entrega de galardones</p>
-                    <p class="gol-pending"><span class="material-symbols-outlined" aria-hidden="true">schedule</span><span>Próximamente</span></p>
-                </article>
-                <article class="gol-speech gol-speech--full">
-                    <span class="gol-speech__icon" aria-hidden="true"><span class="material-symbols-outlined">format_quote</span></span>
                     <h3>Lic. Rosa Milagros Abreu Debord</h3>
                     <p class="gol-speech__role">Presidenta de la Fundación Universitaria Dominicana Pedro Henríquez Ureña</p>
-                    <div class="gol-speech__text">
+                    <p class="gol-speech__excerpt">«Esta es su casa. Esta es nuestra historia. Y queremos seguir construyéndola juntos.»</p>
+                    <button type="button" class="gol-btn gol-btn--primary gol-speech__open" data-gol-speech="fundacion" aria-haspopup="dialog">
+                        Leer discurso
+                        <span class="material-symbols-outlined" aria-hidden="true">article</span>
+                    </button>
+                </article>
+                <template id="gol-speech-source-fundacion" data-title="Lic. Rosa Milagros Abreu Debord" data-role="Presidenta de la Fundación Universitaria Dominicana Pedro Henríquez Ureña">
                         <p>Muy buenas noches.</p>
                         <p>Distinguidos miembros de la Junta de Administración de la Fundación Universitaria Dominicana Pedro Henríquez Ureña, miembros de la Fundación, señor Rector, autoridades académicas, distinguidos invitados y, muy especialmente, egresados de nuestra querida Universidad:</p>
                         <p>Esta noche tiene para mí un significado muy especial. Nos reúne la celebración de los 60 años de una institución que ha dejado una huella profunda en la educación dominicana y que, a través de sus egresados, ha contribuido de manera extraordinaria al desarrollo de nuestra sociedad.</p>
@@ -252,8 +271,7 @@
                         <p>A nuestros egresados distinguidos: gracias por honrar a su Universidad con sus vidas y sus realizaciones. Y recuerden siempre que, dondequiera que hayan llegado, hay una parte de ustedes que seguirá perteneciendo a la UNPHU.</p>
                         <p>Esta es su casa. Esta es nuestra historia. Y queremos seguir construyéndola juntos.</p>
                         <p>Muchas gracias y felicidades a nuestra querida UNPHU por sus 60 años.</p>
-                    </div>
-                </article>
+                </template>
             </div>
         </div>
     </section>
@@ -302,6 +320,18 @@
         </div>
     </section>
 </main>
+
+<dialog class="gol-dialog" id="gol-speech-dialog" aria-labelledby="gol-dialog-title">
+    <div class="gol-dialog__panel">
+        <button type="button" class="gol-dialog__close" data-gol-dialog-close aria-label="Cerrar">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+        <p class="gol-dialog__kicker">Discurso</p>
+        <h2 class="gol-dialog__title" id="gol-dialog-title"></h2>
+        <p class="gol-dialog__role" id="gol-dialog-role"></p>
+        <div class="gol-dialog__body" id="gol-dialog-body"></div>
+    </div>
+</dialog>
 
 <script src="../config.js"></script>
 <script src="../assets/js/utils.js"></script>

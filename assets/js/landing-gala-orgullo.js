@@ -271,6 +271,30 @@
         renderGallery();
         renderVideos();
         renderPress();
+        initSpeeches();
+    }
+
+    function initSpeeches() {
+        var dialog = document.getElementById('gol-speech-dialog');
+        var title = document.getElementById('gol-dialog-title');
+        var role = document.getElementById('gol-dialog-role');
+        var body = document.getElementById('gol-dialog-body');
+        if (!dialog || !title || !role || !body) return;
+
+        document.addEventListener('click', function (event) {
+            var opener = event.target.closest('[data-gol-speech]');
+            if (!opener) return;
+            var source = document.getElementById('gol-speech-source-' + opener.getAttribute('data-gol-speech'));
+            if (!source) return;
+            title.textContent = source.getAttribute('data-title') || '';
+            role.textContent = source.getAttribute('data-role') || '';
+            body.innerHTML = source.innerHTML;
+            if (typeof dialog.showModal === 'function') dialog.showModal();
+        });
+
+        dialog.addEventListener('click', function (event) {
+            if (event.target === dialog || event.target.closest('[data-gol-dialog-close]')) dialog.close();
+        });
     }
 
     if (document.readyState === 'loading') {
