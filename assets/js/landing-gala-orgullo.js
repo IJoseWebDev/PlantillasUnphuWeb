@@ -189,7 +189,7 @@
 
             var featured = item.featured ? ' gol-gallery__item--feature' : '';
             return '<figure class="gol-gallery__item' + featured + '">' +
-                '<img src="' + escapeHtml(item.src) + '" alt="Momento de la Gala Orgullo UNPHU" width="1400" height="788" loading="lazy" decoding="async">' +
+                '<img src="' + escapeHtml(item.src) + '" alt="' + escapeHtml(item.alt || 'Momento de la Gala Orgullo UNPHU') + '" width="1600" height="1600" loading="lazy" decoding="async">' +
                 '</figure>';
         }).join('');
     }

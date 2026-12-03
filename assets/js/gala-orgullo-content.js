@@ -174,10 +174,23 @@
             }
         ],
         gallery: [
-            { src: 'https://firebasestorage.googleapis.com/v0/b/unphu-content-management.firebasestorage.app/o/banco-imagenes%2F1796153389039_2t10ybr25jr.webp?alt=media&token=9d41d2b7-f8df-41b3-a0e6-51e50658c1e5', featured: true },
-            { src: 'https://firebasestorage.googleapis.com/v0/b/unphu-content-management.firebasestorage.app/o/banco-imagenes%2F1796153249949_rab9ty8lcc.webp?alt=media&token=dd8b47b7-cc56-4be4-afe0-c8ff6e3c08fb' },
-            { src: 'https://firebasestorage.googleapis.com/v0/b/unphu-content-management.firebasestorage.app/o/banco-imagenes%2F1796153360973_z7hqy9z1x7.webp?alt=media&token=d6e083dd-e855-41c0-9eb1-5eb8904807e4' },
-            { src: 'https://firebasestorage.googleapis.com/v0/b/unphu-content-management.firebasestorage.app/o/banco-imagenes%2F1796152898289_u0zh8nq538g.webp?alt=media&token=de59021d-caed-4e28-8de9-078c75fd4bd7' },
+            {
+                src: 'https://firebasestorage.googleapis.com/v0/b/unphu-content-management.firebasestorage.app/o/banco-imagenes%2F1796307423387_ahfb8xqoo05.webp?alt=media',
+                alt: 'Foto grupal de los galardonados en el escenario de Gala Orgullo UNPHU 2026',
+                featured: true
+            },
+            {
+                src: 'https://firebasestorage.googleapis.com/v0/b/unphu-content-management.firebasestorage.app/o/banco-imagenes%2F1796307426606_v39uo2xuuk.webp?alt=media',
+                alt: 'Cinco galardonados posan frente al emblema de los 60 años de la UNPHU'
+            },
+            {
+                src: 'https://firebasestorage.googleapis.com/v0/b/unphu-content-management.firebasestorage.app/o/banco-imagenes%2F1796307425892_i41kzxamxd7.webp?alt=media',
+                alt: 'Cuatro galardonados posan con sus reconocimientos en la gala'
+            },
+            {
+                src: 'https://firebasestorage.googleapis.com/v0/b/unphu-content-management.firebasestorage.app/o/banco-imagenes%2F1796308876901_6j6ib723brg.webp?alt=media',
+                alt: 'Cuatro galardonados frente al emblema de aniversario de la UNPHU'
+            },
             {
                 src: null,
                 href: 'https://drive.google.com/drive/folders/1g4UmkRsNWaT_DAnWtwUd7yRv24w9Q0xE',
