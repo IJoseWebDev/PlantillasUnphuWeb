@@ -222,22 +222,40 @@
         ],
         press: [
             {
-                outlet: 'Nota de prensa UNPHU',
-                title: 'UNPHU reconoce a 18 egresados distinguidos en su 60 aniversario',
-                url: null,
-                status: 'Enlace próximamente'
+                outlet: 'UNPHU',
+                title: 'Gala Orgullo UNPHU 2026: un reconocimiento a la trayectoria y el legado de sus egresados',
+                url: 'https://unphu.edu.do/noticias/articulo/Q33vLDWQA1VupM5s9sOT',
+                image: 'https://firebasestorage.googleapis.com/v0/b/unphu-content-management.firebasestorage.app/o/news%2FQ33vLDWQA1VupM5s9sOT%2Fgallery%2Fgallery-1795722732827_avvasxj4udm.jpeg?alt=media&token=53a67301-0801-4f87-bcf9-e72157bdb456'
             },
             {
-                outlet: 'Medios nacionales',
-                title: 'Cobertura de la Gala Orgullo UNPHU 2026',
-                url: null,
-                status: 'Enlace próximamente'
+                outlet: 'RC Noticias',
+                title: 'UNPHU reconocerá a 18 egresados destacados durante la Gala Orgullo UNPHU 2026',
+                url: 'https://robertocavada.com/unphu-reconocera-a-18-egresados-destacados-durante-la-gala-orgullo-unphu-2026/',
+                image: 'https://robertocavada.com/wp-content/uploads/2026/11/IMG-20261124-WA0103.jpg'
             },
             {
-                outlet: 'Redes sociales',
-                title: 'Lo mejor de la noche en las redes de la UNPHU',
-                url: null,
-                status: 'Enlace próximamente'
+                outlet: 'Diario Libre',
+                title: 'Unphu reconoce a 18 egresados destacados en su primera Gala Orgullo',
+                url: 'https://www.diariolibre.com/revista/sociales/2026/11/25/unphu-celebra-su-primera-gala-orgullo/3731864',
+                image: 'https://resources.diariolibre.com/images/2026/11/26/unphu-celebra-su-primera-gala-orgullo-d2e95879-focus-0-0-1200-675_wam.jpg'
+            },
+            {
+                outlet: 'El Nuevo Diario',
+                title: 'Unphu reconoce a 18 egresados por sus aportes en distintos sectores',
+                url: 'https://elnuevodiario.com.do/unphu-reconoce-a-18-egresados-por-sus-aportes-en-distintos-sectores/',
+                image: 'https://i0.wp.com/nuevodiario-assets.s3.us-east-2.amazonaws.com/wp-content/uploads/2026/11/UNPHU-reconoce-a-18-egresados-por-sus-aportes-en-distintos-sectores-Foto-Napoleon-Marte-2.jpeg?resize=1200%2C856&quality=80&ssl=1'
+            },
+            {
+                outlet: 'Oh Magazine',
+                title: 'Gala Orgullo UNPHU 2026: un reconocimiento a la trayectoria y el legado de sus egresados',
+                url: 'https://ohmagazinerd.com/gala-orgullo-unphu-2026-un-reconocimiento-a-la-trayectoria-y-el-legado-de-sus-egresados/',
+                image: 'https://ohmagazinerd.com/wp-content/uploads/2026/11/IMG_1771.jpeg'
+            },
+            {
+                outlet: 'Noticias SIN',
+                title: 'Gala Orgullo Unphu 2026: un reconocimiento a la trayectoria y el legado de sus egresados',
+                url: 'https://noticiassin.com/pais/nacional/2026/11/26/gala-orgullo-unphu-2026-reconoce-a-18-egresados-distinguidos-2177353/',
+                image: 'https://multimedia.noticiassin.com/wp-content/uploads/2026/11/Egresados-galardonados-en-de-la-Gala-Orgullo-UNPHU-2026-1200x675.webp'
             }
         ]
     };

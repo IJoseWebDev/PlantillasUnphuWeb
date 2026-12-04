@@ -1347,9 +1347,26 @@ html:has(.gol-dialog[open]) {
     display: flex;
     flex: 1;
     flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+}
+
+.gol-press__cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #e7efe8;
+}
+
+.gol-press__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
     align-items: flex-start;
     gap: 0.55rem;
-    padding: 1.1rem 1.1rem 1.15rem;
+    padding: 1rem 1.1rem 1.1rem;
 }
 
 .gol-video__tag {
@@ -1372,6 +1389,29 @@ html:has(.gol-dialog[open]) {
 
 .gol-press__outlet {
     color: var(--gol-green);
+}
+
+.gol-press__title {
+    flex: 1;
+}
+
+.gol-press__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    margin-top: auto;
+    color: var(--gol-green);
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.gol-press__link:hover {
+    color: var(--gol-green-deep);
+}
+
+.gol-press__link .material-symbols-outlined {
+    font-size: 1.05rem;
 }
 
 .gol-subsection {

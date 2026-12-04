@@ -244,13 +244,18 @@
         if (!root || !data) return;
 
         root.innerHTML = data.press.map(function (item) {
-            var body = '<p class="gol-press__outlet">' + escapeHtml(item.outlet) + '</p>' +
+            var cover = item.image
+                ? '<img class="gol-press__cover" src="' + escapeHtml(item.image) + '" alt="" width="1200" height="675" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
+                : '';
+            var body = '<div class="gol-press__body">' +
+                '<p class="gol-press__outlet">' + escapeHtml(item.outlet) + '</p>' +
                 '<h3 class="gol-press__title">' + escapeHtml(item.title) + '</h3>' +
                 (item.url
-                    ? '<a class="gol-press__link" href="' + escapeHtml(item.url) + '">Leer nota ' + icon('arrow_forward') + '</a>'
-                    : pending(item.status || 'Enlace próximamente', 'link_off'));
+                    ? '<a class="gol-press__link" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">Leer nota ' + icon('arrow_forward') + '</a>'
+                    : pending(item.status || 'Enlace próximamente', 'link_off')) +
+                '</div>';
 
-            return '<article class="gol-press">' + body + '</article>';
+            return '<article class="gol-press">' + cover + body + '</article>';
         }).join('');
     }
 
