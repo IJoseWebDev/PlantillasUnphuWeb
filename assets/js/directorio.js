@@ -6,6 +6,15 @@
 
     var LANDINGS = [
         {
+            title: 'Banco Nacional de Cerebros',
+            tag: 'Investigación',
+            description: 'Réplica de la página del Banco Nacional de Cerebros UNPHU: el biobanco, neurodegeneración, museo itinerante, laboratorio, líneas de investigación, equipo científico, donación de muestras y contacto.',
+            href: 'landings/banco-nacional-de-cerebros.html',
+            added: '2026-12-07',
+            badge: 'green',
+            cta: 'Abrir landing'
+        },
+        {
             title: 'Gala Orgullo UNPHU 2026',
             tag: '60 aniversario',
             description: 'Landing conmemorativa de la Gala de Egresados: 18 galardonados en cinco pilares, mensaje del rector, programa de entrega, fotografías y cobertura.',
