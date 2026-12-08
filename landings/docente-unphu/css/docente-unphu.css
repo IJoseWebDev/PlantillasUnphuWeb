@@ -188,15 +188,13 @@
     outline-color: #ffffff;
 }
 
-/* --- 1. Hero (subtítulo sin botones) --- */
+/* --- 1. Hero (subtítulo sin botones + vector docencia) --- */
 .dcu-hero {
     position: relative;
     display: flex;
     align-items: center;
-    justify-content: center;
-    min-height: clamp(380px, 54vh, 520px);
+    min-height: clamp(420px, 58vh, 560px);
     overflow: hidden;
-    text-align: center;
 }
 
 .dcu-hero__media {
@@ -212,9 +210,9 @@
     inset: 0;
     background: linear-gradient(
         115deg,
-        rgba(10, 56, 89, 0.94) 0%,
-        rgba(10, 56, 89, 0.84) 44%,
-        rgba(21, 107, 29, 0.78) 100%
+        rgba(10, 56, 89, 0.95) 0%,
+        rgba(10, 56, 89, 0.86) 46%,
+        rgba(21, 107, 29, 0.82) 100%
     );
 }
 
@@ -222,14 +220,35 @@
     position: relative;
     z-index: 1;
     width: 100%;
-    padding-top: 4.5rem;
-    padding-bottom: 4.5rem;
+    padding-top: 3.75rem;
+    padding-bottom: 3.75rem;
+}
+
+.dcu-hero__grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+@media (min-width: 1024px) {
+    .dcu-hero__grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 3rem;
+    }
 }
 
 .dcu-hero__copy {
     display: flex;
     flex-direction: column;
     align-items: center;
+    text-align: center;
+}
+
+@media (min-width: 1024px) {
+    .dcu-hero__copy {
+        align-items: flex-start;
+        text-align: left;
+    }
 }
 
 .dcu-hero__badge {
@@ -255,10 +274,10 @@
 }
 
 .dcu-hero__title {
-    max-width: 44rem;
-    margin: 0 auto 1.25rem;
+    max-width: 34rem;
+    margin: 0 0 1.25rem;
     font-family: var(--font-family-base);
-    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    font-size: clamp(2.25rem, 4.6vw, 3.5rem);
     font-weight: 700;
     line-height: 1.12;
     letter-spacing: -0.02em;
@@ -270,12 +289,24 @@
 }
 
 .dcu-hero__lead {
-    max-width: 38rem;
-    margin: 0 auto;
+    max-width: 34rem;
+    margin: 0;
     font-family: var(--font-family-base);
     font-size: var(--text-lead-size);
     line-height: var(--text-lead-line-height);
     color: rgba(255, 255, 255, 0.9);
+}
+
+.dcu-hero__visual {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 31rem;
+}
+
+.dcu-hero__visual img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 /* --- 2. Accesos rápidos --- */
@@ -696,6 +727,20 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 1rem;
+}
+
+.dcu-life-panel__visual {
+    margin: 0;
+    width: 100%;
+    max-width: 22rem;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.dcu-life-panel__visual img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 .dcu-life-panel__title {

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" fill="none" role="img" aria-labelledby="newsTitle">
+  <title id="newsTitle">Ilustración de noticias institucionales UNPHU</title>
+  <defs>
+    <linearGradient id="newsBg" x1="0" y1="0" x2="360" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eaf6ec"/>
+      <stop offset="100%" stop-color="#edf3f8"/>
+    </linearGradient>
+    <linearGradient id="newsAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#156b1d"/>
+      <stop offset="100%" stop-color="#439441"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="220" rx="20" fill="url(#newsBg)"/>
+  <circle cx="310" cy="44" r="48" fill="#156b1d" fill-opacity="0.07"/>
+  <circle cx="52" cy="186" r="42" fill="#0a3859" fill-opacity="0.06"/>
+
+  <!-- Tarjeta principal de publicación -->
+  <rect x="54" y="34" width="224" height="152" rx="16" fill="#ffffff" stroke="#d9e4dc" stroke-width="1.5"/>
+  <rect x="74" y="54" width="84" height="58" rx="10" fill="url(#newsAccent)"/>
+  <path d="M96 92L110 76L121 88L128 80L140 92H96Z" fill="#a1f797"/>
+  <circle cx="104" cy="70" r="5" fill="#ffffff"/>
+
+  <rect x="172" y="56" width="84" height="10" rx="5" fill="#0a3859"/>
+  <rect x="172" y="74" width="72" height="7" rx="3.5" fill="#40493d" fill-opacity="0.45"/>
+  <rect x="172" y="88" width="60" height="7" rx="3.5" fill="#40493d" fill-opacity="0.32"/>
+  <rect x="172" y="102" width="44" height="7" rx="3.5" fill="#439441" fill-opacity="0.5"/>
+
+  <line x1="74" y1="130" x2="258" y2="130" stroke="#e6ece8" stroke-width="1.5"/>
+  <rect x="74" y="144" width="136" height="8" rx="4" fill="#0a3859" fill-opacity="0.75"/>
+  <rect x="74" y="160" width="104" height="7" rx="3.5" fill="#40493d" fill-opacity="0.38"/>
+
+  <!-- Insignia flotante de comunicado -->
+  <rect x="242" y="116" width="66" height="66" rx="16" fill="#0a3859"/>
+  <path d="M262 152V144L283 135V161L262 152Z" fill="#a1f797"/>
+  <rect x="257" y="144" width="7" height="10" rx="2" fill="#ffffff"/>
+  <path d="M288 143C291 145.5 291 150.5 288 153" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

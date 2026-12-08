@@ -42,7 +42,7 @@ PlantillasUnphuWeb/
 │   ├── biblioteca/                  index.html + css/ + js/ + images/ + build/ + BIBLIOTECA.md
 │   ├── bolsa-de-empleo/             index.html, detalle.html + css/ + js/
 │   ├── doble-titulacion/            index.html + js/ + images/
-│   ├── docente-unphu/               index.html + css/ + js/
+│   ├── docente-unphu/               index.html + css/ + js/ + images/
 │   ├── documentacion/               index.html + css/ + js/
 │   ├── error-404/                   index.html (demo 404)
 │   ├── gala-orgullo-unphu-2026/     index.html + css/ + js/
