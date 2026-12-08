@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="description" content="Portal Docente UNPHU: accesos rápidos, desarrollo profesoral, documentos y recursos, canales de ayuda, vida universitaria y contacto institucional."/>
+    <meta name="theme-color" content="#156b1d"/>
+    <link rel="icon" href="../../shared/images/favicon.svg" type="image/svg+xml"/>
+    <title>Portal Docente UNPHU — UNPHU</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config" src="../../shared/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="../../shared/css/global.css"/>
+    <link rel="stylesheet" href="css/docente-unphu.css"/>
+</head>
+<body class="dcu-page bg-background text-on-background font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+<main id="contenido-principal">
+
+    <!-- 1. Hero (subtítulo sin botones) -->
+    <section class="dcu-hero" id="inicio" data-component="DcuHero" data-animate="fade">
+        <div class="dcu-hero__media" aria-hidden="true"></div>
+        <div class="dcu-hero__overlay" aria-hidden="true"></div>
+        <div class="dcu-hero__inner dcu-wrap">
+            <div class="dcu-hero__copy">
+                <p class="dcu-hero__badge">
+                    <span class="material-symbols-outlined" aria-hidden="true">school</span>
+                    Comunidad Académica
+                </p>
+                <h1 class="dcu-hero__title">
+                    Portal Docente <span class="dcu-hero__accent">UNPHU</span>
+                </h1>
+                <p class="dcu-hero__lead">
+                    Encuentra las plataformas, los recursos y el acompañamiento que necesitas para tu labor docente.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Accesos rápidos -->
+    <section
+        class="py-section-padding bg-background"
+        id="accesos-rapidos"
+        data-component="DcuQuickAccess"
+        data-animate="fade"
+    >
+        <div class="dcu-wrap">
+            <div class="dcu-section-head">
+                <p class="dcu-badge">Herramientas</p>
+                <h2 class="type-section-title type-section-title--blue">Accesos rápidos</h2>
+                <p class="type-body-lg type-body--muted">
+                    Plataformas y herramientas para tu día a día.
+                </p>
+            </div>
+
+            <div class="dcu-quick-grid" data-stagger-container>
+                <a
+                    href="#pendiente"
+                    class="dcu-quick-card dcu-quick-card--green"
+                    data-pending-link="Sistema académico"
+                    data-stagger
+                >
+                    <div class="dcu-quick-card__top">
+                        <span class="dcu-icon dcu-icon--green" aria-hidden="true">
+                            <span class="material-symbols-outlined">school</span>
+                        </span>
+                        <span class="dcu-quick-card__arrow" aria-hidden="true">
+                            <span class="material-symbols-outlined">arrow_outward</span>
+                        </span>
+                    </div>
+                    <h3 class="dcu-quick-card__title">Sistema académico</h3>
+                    <p class="dcu-quick-card__desc">
+                        Gestiona tus asignaturas y calificaciones.
+                    </p>
+                </a>
+
+                <a
+                    href="#pendiente"
+                    class="dcu-quick-card dcu-quick-card--blue"
+                    data-pending-link="UNPHU Virtual"
+                    data-stagger
+                >
+                    <div class="dcu-quick-card__top">
+                        <span class="dcu-icon dcu-icon--blue" aria-hidden="true">
+                            <span class="material-symbols-outlined">cast_for_education</span>
+                        </span>
+                        <span class="dcu-quick-card__arrow" aria-hidden="true">
+                            <span class="material-symbols-outlined">arrow_outward</span>
+                        </span>
+                    </div>
+                    <h3 class="dcu-quick-card__title">UNPHU Virtual</h3>
+                    <p class="dcu-quick-card__desc">
+                        Accede a tus aulas y materiales de clase.
+                    </p>
+                </a>
+
+                <a
+                    href="#pendiente"
+                    class="dcu-quick-card dcu-quick-card--green"
+                    data-pending-link="Calendario académico"
+                    data-stagger
+                >
+                    <div class="dcu-quick-card__top">
+                        <span class="dcu-icon dcu-icon--green" aria-hidden="true">
+                            <span class="material-symbols-outlined">calendar_month</span>
+                        </span>
+                        <span class="dcu-quick-card__arrow" aria-hidden="true">
+                            <span class="material-symbols-outlined">arrow_outward</span>
+                        </span>
+                    </div>
+                    <h3 class="dcu-quick-card__title">Calendario académico</h3>
+                    <p class="dcu-quick-card__desc">
+                        Consulta las fechas académicas de 2026.
+                    </p>
+                </a>
+
+                <a
+                    href="#pendiente"
+                    class="dcu-quick-card dcu-quick-card--blue"
+                    data-pending-link="Biblioteca"
+                    data-stagger
+                >
+                    <div class="dcu-quick-card__top">
+                        <span class="dcu-icon dcu-icon--blue" aria-hidden="true">
+                            <span class="material-symbols-outlined">local_library</span>
+                        </span>
+                        <span class="dcu-quick-card__arrow" aria-hidden="true">
+                            <span class="material-symbols-outlined">arrow_outward</span>
+                        </span>
+                    </div>
+                    <h3 class="dcu-quick-card__title">Biblioteca</h3>
+                    <p class="dcu-quick-card__desc">
+                        Explora bases de datos y recursos digitales.
+                    </p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Vicerrectoría — Desarrollo profesoral (enlaces convertidos en botones) -->
+    <section
+        class="dcu-dev py-section-padding"
+        id="desarrollo-profesoral"
+        data-component="DcuDevelopment"
+        data-animate="fade"
+    >
+        <div class="dcu-dev__pattern pattern-grid" aria-hidden="true"></div>
+        <div class="dcu-wrap relative z-10">
+            <div class="dcu-dev__grid">
+                <div class="dcu-dev__intro">
+                    <p class="dcu-badge dcu-badge--light">Vicerrectoría Académica</p>
+                    <h2 class="type-section-title type-section-title--light">Desarrollo profesoral</h2>
+                    <p class="type-body-lg type-body--light">
+                        Orientaciones para integrarte a la comunidad docente, fortalecer tu práctica y conocer el proceso de evaluación.
+                    </p>
+                    <div class="dcu-dev__cta">
+                        <a href="#contacto" class="dcu-btn dcu-btn--white type-btn">
+                            Contactar a la Vicerrectoría
+                            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="dcu-dev__list" data-accordion data-stagger-container>
+                    <article class="dcu-dev-item" data-accordion-item data-stagger>
+                        <h3 class="dcu-dev-item__heading">
+                            <button
+                                type="button"
+                                class="dcu-dev-item__trigger"
+                                id="dev-trigger-induccion"
+                                aria-expanded="true"
+                                aria-controls="dev-panel-induccion"
+                                data-accordion-trigger
+                            >
+                                <span>Inducción docente</span>
+                                <span class="dcu-dev-item__toggle-icon material-symbols-outlined" aria-hidden="true">remove</span>
+                            </button>
+                        </h3>
+                        <div
+                            class="dcu-dev-item__panel"
+                            id="dev-panel-induccion"
+                            role="region"
+                            aria-labelledby="dev-trigger-induccion"
+                            data-accordion-panel
+                        >
+                            <p class="dcu-dev-item__desc">
+                                Consulta el manual de inducción y el calendario de actividades para nuevos docentes.
+                            </p>
+                            <div class="dcu-dev-item__actions">
+                                <a
+                                    href="#pendiente"
+                                    class="dcu-btn dcu-btn--glass type-btn"
+                                    data-pending-link="Manual de inducción docente"
+                                >
+                                    Leer el manual de inducción
+                                    <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="dcu-dev-item" data-accordion-item data-stagger>
+                        <h3 class="dcu-dev-item__heading">
+                            <button
+                                type="button"
+                                class="dcu-dev-item__trigger"
+                                id="dev-trigger-formacion"
+                                aria-expanded="true"
+                                aria-controls="dev-panel-formacion"
+                                data-accordion-trigger
+                            >
+                                <span>Formación y actualización</span>
+                                <span class="dcu-dev-item__toggle-icon material-symbols-outlined" aria-hidden="true">remove</span>
+                            </button>
+                        </h3>
+                        <div
+                            class="dcu-dev-item__panel"
+                            id="dev-panel-formacion"
+                            role="region"
+                            aria-labelledby="dev-trigger-formacion"
+                            data-accordion-panel
+                        >
+                            <p class="dcu-dev-item__desc">
+                                Consulta con la Dirección de Desarrollo Curricular y Profesoral sobre actividades de formación y acompañamiento.
+                            </p>
+                            <div class="dcu-dev-item__actions">
+                                <a href="#contacto" class="dcu-btn dcu-btn--glass type-btn">
+                                    Ver contacto institucional
+                                    <span class="material-symbols-outlined" aria-hidden="true">contact_phone</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="dcu-dev-item" data-accordion-item data-stagger>
+                        <h3 class="dcu-dev-item__heading">
+                            <button
+                                type="button"
+                                class="dcu-dev-item__trigger"
+                                id="dev-trigger-evaluacion"
+                                aria-expanded="true"
+                                aria-controls="dev-panel-evaluacion"
+                                data-accordion-trigger
+                            >
+                                <span>Evaluación del desempeño docente</span>
+                                <span class="dcu-dev-item__toggle-icon material-symbols-outlined" aria-hidden="true">remove</span>
+                            </button>
+                        </h3>
+                        <div
+                            class="dcu-dev-item__panel"
+                            id="dev-panel-evaluacion"
+                            role="region"
+                            aria-labelledby="dev-trigger-evaluacion"
+                            data-accordion-panel
+                        >
+                            <p class="dcu-dev-item__desc">
+                                El Reglamento de Profesores describe el proceso de evaluación del desempeño y su relación con el desarrollo profesoral.
+                            </p>
+                            <div class="dcu-dev-item__actions">
+                                <a href="#doc-reglamento-profesores" class="dcu-btn dcu-btn--glass type-btn">
+                                    Consultar el reglamento
+                                    <span class="material-symbols-outlined" aria-hidden="true">description</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Documentos y recursos -->
+    <section
+        class="py-section-padding bg-surface-container-lowest"
+        id="documentos"
+        data-component="DcuDocuments"
+        data-animate="fade"
+    >
+        <div class="dcu-wrap">
+            <div class="dcu-section-head">
+                <p class="dcu-badge">Normativa y guías</p>
+                <h2 class="type-section-title type-section-title--blue">Documentos y recursos</h2>
+                <p class="type-body-lg type-body--muted">
+                    Normativas, instructivos y guías para los procesos académicos.
+                </p>
+            </div>
+
+            <div class="dcu-doc-list" data-stagger-container>
+                <article class="dcu-doc-card" id="doc-reglamento-profesores" data-stagger>
+                    <div class="dcu-doc-card__main">
+                        <span class="dcu-icon dcu-icon--green" aria-hidden="true">
+                            <span class="material-symbols-outlined">description</span>
+                        </span>
+                        <div class="dcu-doc-card__text">
+                            <h3 class="dcu-doc-card__title">Reglamento de Profesores</h3>
+                            <p class="dcu-doc-card__desc">Derechos, deberes y carrera docente.</p>
+                        </div>
+                    </div>
+                    <div class="dcu-doc-card__meta">
+                        <span class="dcu-doc-pill">PDF</span>
+                        <a
+                            href="#pendiente"
+                            class="dcu-btn dcu-btn--outline type-btn"
+                            data-pending-link="Reglamento de Profesores (PDF)"
+                        >
+                            Consultar
+                            <span class="material-symbols-outlined" aria-hidden="true">download</span>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="dcu-doc-card" id="doc-publicacion-calificaciones" data-stagger>
+                    <div class="dcu-doc-card__main">
+                        <span class="dcu-icon dcu-icon--green" aria-hidden="true">
+                            <span class="material-symbols-outlined">grading</span>
+                        </span>
+                        <div class="dcu-doc-card__text">
+                            <h3 class="dcu-doc-card__title">Instructivo de publicación de calificaciones</h3>
+                            <p class="dcu-doc-card__desc">Guía institucional de UNPHU-RED.</p>
+                        </div>
+                    </div>
+                    <div class="dcu-doc-card__meta">
+                        <span class="dcu-doc-pill">PDF</span>
+                        <a
+                            href="#pendiente"
+                            class="dcu-btn dcu-btn--outline type-btn"
+                            data-pending-link="Instructivo de publicación de calificaciones (PDF)"
+                        >
+                            Consultar
+                            <span class="material-symbols-outlined" aria-hidden="true">download</span>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="dcu-doc-card" id="doc-institucionales" data-stagger>
+                    <div class="dcu-doc-card__main">
+                        <span class="dcu-icon dcu-icon--blue" aria-hidden="true">
+                            <span class="material-symbols-outlined">folder_open</span>
+                        </span>
+                        <div class="dcu-doc-card__text">
+                            <h3 class="dcu-doc-card__title">Documentos institucionales</h3>
+                            <p class="dcu-doc-card__desc">Políticas, reglamentos y procedimientos.</p>
+                        </div>
+                    </div>
+                    <div class="dcu-doc-card__meta">
+                        <span class="dcu-doc-pill dcu-doc-pill--blue">Portal</span>
+                        <a
+                            href="#pendiente"
+                            class="dcu-btn dcu-btn--outline type-btn"
+                            data-pending-link="Documentos institucionales"
+                        >
+                            Explorar
+                            <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ¿Necesitas ayuda? -->
+    <section
+        class="py-section-padding bg-background"
+        id="ayuda"
+        data-component="DcuHelp"
+        data-animate="fade"
+    >
+        <div class="dcu-wrap">
+            <div class="dcu-section-head">
+                <p class="dcu-badge dcu-badge--blue">Acompañamiento</p>
+                <h2 class="type-section-title type-section-title--blue">¿Necesitas ayuda?</h2>
+                <p class="type-body-lg type-body--muted">
+                    Elige el canal según tu consulta.
+                </p>
+            </div>
+
+            <div class="dcu-help-grid" data-stagger-container>
+                <article class="dcu-help-card dcu-help-card--blue" data-stagger>
+                    <div class="dcu-help-card__top">
+                        <span class="dcu-icon dcu-icon--blue" aria-hidden="true">
+                            <span class="material-symbols-outlined">support_agent</span>
+                        </span>
+                        <span class="dcu-badge dcu-badge--blue">Plataformas y accesos</span>
+                    </div>
+                    <h3 class="dcu-help-card__title">Soporte técnico</h3>
+                    <p class="dcu-help-card__desc">
+                        Para incidencias con correo, credenciales o acceso a las plataformas.
+                    </p>
+                    <div class="dcu-help-card__actions">
+                        <a
+                            href="#pendiente"
+                            class="dcu-btn dcu-btn--blue type-btn"
+                            data-pending-link="Mesa de Ayuda"
+                        >
+                            Ir a Mesa de Ayuda
+                            <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="dcu-help-card dcu-help-card--green" data-stagger>
+                    <div class="dcu-help-card__top">
+                        <span class="dcu-icon dcu-icon--green" aria-hidden="true">
+                            <span class="material-symbols-outlined">call</span>
+                        </span>
+                        <span class="dcu-badge">Vicerrectoría Académica</span>
+                    </div>
+                    <h3 class="dcu-help-card__title">Orientación académica</h3>
+                    <p class="dcu-help-card__desc">
+                        Para consultas sobre formación, evaluación y procesos académicos.
+                    </p>
+                    <div class="dcu-help-card__actions">
+                        <a href="#contacto" class="dcu-btn dcu-btn--primary type-btn">
+                            Contactar a la Vicerrectoría
+                            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Vida universitaria (tabs) -->
+    <section
+        class="dcu-life dcu-life--noticias py-section-padding bg-surface-container-lowest"
+        id="vida-universitaria"
+        data-component="DcuCampusLife"
+        data-life-tabs
+        data-animate="fade"
+    >
+        <div class="dcu-wrap">
+            <div class="dcu-section-head">
+                <p class="dcu-badge">Comunidad UNPHU</p>
+                <h2 class="type-section-title type-section-title--blue">Vida universitaria</h2>
+                <p class="type-body-lg type-body--muted">
+                    Consulta las noticias y actividades de la UNPHU.
+                </p>
+            </div>
+
+            <div class="flex justify-center">
+                <div class="dcu-tabs" role="tablist" aria-label="Vida universitaria">
+                    <button
+                        type="button"
+                        class="dcu-tabs__btn type-btn is-active"
+                        id="tab-noticias"
+                        role="tab"
+                        aria-selected="true"
+                        aria-controls="panel-noticias"
+                        data-life-tab="noticias"
+                    >
+                        <span class="material-symbols-outlined" aria-hidden="true">newspaper</span>
+                        Noticias
+                    </button>
+                    <button
+                        type="button"
+                        class="dcu-tabs__btn type-btn"
+                        id="tab-actividades"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="panel-actividades"
+                        tabindex="-1"
+                        data-life-tab="actividades"
+                    >
+                        <span class="material-symbols-outlined" aria-hidden="true">event</span>
+                        Actividades
+                    </button>
+                </div>
+            </div>
+
+            <div
+                class="dcu-life-panel"
+                id="panel-noticias"
+                role="tabpanel"
+                aria-labelledby="tab-noticias"
+                data-life-panel="noticias"
+            >
+                <div class="dcu-life-panel__grid">
+                    <div class="dcu-life-panel__lead">
+                        <span class="dcu-icon dcu-icon--green" aria-hidden="true">
+                            <span class="material-symbols-outlined">newspaper</span>
+                        </span>
+                        <h3 class="dcu-life-panel__title">Noticias institucionales</h3>
+                        <p class="dcu-life-panel__desc">
+                            Mantente al día con los comunicados oficiales, novedades académicas y logros de la comunidad universitaria en el portal institucional.
+                        </p>
+                        <a
+                            href="#pendiente"
+                            class="dcu-btn dcu-btn--primary type-btn"
+                            data-pending-link="Portal de noticias UNPHU"
+                        >
+                            Ver noticias
+                            <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+                        </a>
+                    </div>
+
+                    <div class="dcu-life-highlights">
+                        <article class="dcu-life-card">
+                            <span class="dcu-life-card__icon" aria-hidden="true">
+                                <span class="material-symbols-outlined">campaign</span>
+                            </span>
+                            <div>
+                                <h4 class="dcu-life-card__title">Comunicados institucionales</h4>
+                                <p class="dcu-life-card__desc">Disposiciones académicas y avisos relevantes para el cuerpo docente.</p>
+                            </div>
+                        </article>
+                        <article class="dcu-life-card">
+                            <span class="dcu-life-card__icon" aria-hidden="true">
+                                <span class="material-symbols-outlined">workspace_premium</span>
+                            </span>
+                            <div>
+                                <h4 class="dcu-life-card__title">Reconocimientos y logros</h4>
+                                <p class="dcu-life-card__desc">Publicaciones, investigaciones y distinciones de docentes y facultades.</p>
+                            </div>
+                        </article>
+                        <article class="dcu-life-card">
+                            <span class="dcu-life-card__icon" aria-hidden="true">
+                                <span class="material-symbols-outlined">hub</span>
+                            </span>
+                            <div>
+                                <h4 class="dcu-life-card__title">Actualidad académica</h4>
+                                <p class="dcu-life-card__desc">Acuerdos, proyectos y novedades de las escuelas y vicerrectorías.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="dcu-life-panel"
+                id="panel-actividades"
+                role="tabpanel"
+                aria-labelledby="tab-actividades"
+                data-life-panel="actividades"
+                hidden
+            >
+                <div class="dcu-life-panel__grid">
+                    <div class="dcu-life-panel__lead">
+                        <span class="dcu-icon dcu-icon--blue" aria-hidden="true">
+                            <span class="material-symbols-outlined">event</span>
+                        </span>
+                        <h3 class="dcu-life-panel__title">Actividades y agenda UNPHU</h3>
+                        <p class="dcu-life-panel__desc">
+                            Descubre conferencias, jornadas de actualización, encuentros culturales y eventos abiertos a la comunidad académica.
+                        </p>
+                        <a
+                            href="#pendiente"
+                            class="dcu-btn dcu-btn--blue type-btn"
+                            data-pending-link="Agenda de actividades UNPHU"
+                        >
+                            Ver actividades
+                            <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+                        </a>
+                    </div>
+
+                    <div class="dcu-life-highlights">
+                        <article class="dcu-life-card dcu-life-card--blue">
+                            <span class="dcu-life-card__icon" aria-hidden="true">
+                                <span class="material-symbols-outlined">co_present</span>
+                            </span>
+                            <div>
+                                <h4 class="dcu-life-card__title">Jornadas y conferencias</h4>
+                                <p class="dcu-life-card__desc">Espacios de diálogo académico, paneles y seminarios especializados.</p>
+                            </div>
+                        </article>
+                        <article class="dcu-life-card dcu-life-card--blue">
+                            <span class="dcu-life-card__icon" aria-hidden="true">
+                                <span class="material-symbols-outlined">groups</span>
+                            </span>
+                            <div>
+                                <h4 class="dcu-life-card__title">Encuentros docentes</h4>
+                                <p class="dcu-life-card__desc">Actividades de integración, talleres y acompañamiento profesoral.</p>
+                            </div>
+                        </article>
+                        <article class="dcu-life-card dcu-life-card--blue">
+                            <span class="dcu-life-card__icon" aria-hidden="true">
+                                <span class="material-symbols-outlined">calendar_today</span>
+                            </span>
+                            <div>
+                                <h4 class="dcu-life-card__title">Agenda universitaria</h4>
+                                <p class="dcu-life-card__desc">Eventos culturales, actos institucionales y conmemoraciones del campus.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Contactos y ubicación -->
+    <section
+        class="dcu-contact py-section-padding"
+        id="contacto"
+        data-component="DcuContact"
+        data-animate="fade"
+    >
+        <div class="dcu-wrap">
+            <div class="dcu-section-head">
+                <p class="dcu-badge dcu-badge--light">Contacto y ubicación</p>
+                <h2 class="type-section-title type-section-title--light">Contactos y ubicación</h2>
+                <p class="type-body-lg type-body--light">
+                    Portal Docente UNPHU · Universidad Nacional Pedro Henríquez Ureña
+                </p>
+            </div>
+
+            <div class="dcu-contact__panel">
+                <h3 class="type-section-title type-section-title--sm type-section-title--blue mb-6">
+                    Canales institucionales
+                </h3>
+
+                <div class="dcu-contact__channels">
+                    <div class="dcu-channel">
+                        <span class="dcu-icon dcu-icon--green" aria-hidden="true">
+                            <span class="material-symbols-outlined">call</span>
+                        </span>
+                        <div class="dcu-channel__text">
+                            <span class="dcu-channel__label">Teléfono</span>
+                            <a class="dcu-channel__value" href="tel:+18095626601">+1 (809) 562-6601</a>
+                        </div>
+                    </div>
+
+                    <div class="dcu-channel">
+                        <span class="dcu-icon dcu-icon--green" aria-hidden="true">
+                            <span class="material-symbols-outlined">location_on</span>
+                        </span>
+                        <div class="dcu-channel__text">
+                            <span class="dcu-channel__label">Ubicación</span>
+                            <span class="dcu-channel__value">Av. John F. Kennedy Km 7 ½, Santo Domingo</span>
+                        </div>
+                    </div>
+
+                    <div class="dcu-channel">
+                        <span class="dcu-icon dcu-icon--blue" aria-hidden="true">
+                            <span class="material-symbols-outlined">language</span>
+                        </span>
+                        <div class="dcu-channel__text">
+                            <span class="dcu-channel__label">Sitio institucional</span>
+                            <a
+                                class="dcu-channel__value"
+                                href="https://www.unphu.edu.do"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                www.unphu.edu.do
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="dcu-channel">
+                        <span class="dcu-icon dcu-icon--blue" aria-hidden="true">
+                            <span class="material-symbols-outlined">mail</span>
+                        </span>
+                        <div class="dcu-channel__text">
+                            <span class="dcu-channel__label">Vicerrectoría Académica</span>
+                            <span class="dcu-channel__value dcu-channel__value--pending">
+                                Correo y horario oficial pendientes de confirmación
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dcu-contact__footer">
+                    <a href="#inicio" class="dcu-btn dcu-btn--outline type-btn">
+                        <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
+                        Volver arriba
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<div class="dcu-toast" role="status" aria-live="polite" aria-atomic="true" data-dcu-toast hidden>
+    <span class="material-symbols-outlined" aria-hidden="true">info</span>
+    <span data-dcu-toast-text></span>
+</div>
+
+<script src="../../shared/js/config.js"></script>
+<script src="../../shared/js/utils.js"></script>
+<script src="../../shared/js/animations.js"></script>
+<script src="../../shared/js/common.js"></script>
+<script src="js/landing-docente-unphu.js"></script>
+</body>
+</html>

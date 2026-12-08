@@ -36,12 +36,13 @@ PlantillasUnphuWeb/
 │   ├── bienestar-estudiantil/       12 HTML + css/ + js/ + images/
 │   ├── internacionalizacion/        index.html, movilidad.html + css/ + js/ + images/ + PENDIENTES-MOVILIDAD.md
 │   └── unete-unphu/                 6 HTML + css/ + js/ + images/ + IMAGENES.md
-├── landings/                        12 landings autocontenidas en kebab-case
+├── landings/                        13 landings autocontenidas en kebab-case
 │   ├── acreditacion/                index.html + css/ + js/ + images/
 │   ├── banco-nacional-de-cerebros/  index.html + images/ + docs/
 │   ├── biblioteca/                  index.html + css/ + js/ + images/ + build/ + BIBLIOTECA.md
 │   ├── bolsa-de-empleo/             index.html, detalle.html + css/ + js/
 │   ├── doble-titulacion/            index.html + js/ + images/
+│   ├── docente-unphu/               index.html + css/ + js/
 │   ├── documentacion/               index.html + css/ + js/
 │   ├── error-404/                   index.html (demo 404)
 │   ├── gala-orgullo-unphu-2026/     index.html + css/ + js/
@@ -64,7 +65,7 @@ Las cantidades describen esta revisión; actualízalas al cambiar el inventario.
 - **Bienestar:** `micrositios/bienestar-estudiantil/` reúne portada, siete páginas de unidad/servicio, dos formularios, protocolo de emergencia y acceso del personal. Los servicios usan `body[data-page]` y un renderizador por bloques. Normativas, Derechos y deberes y Agrupaciones están ocultas deliberadamente.
 - **Únete:** `micrositios/unete-unphu/` reúne portada, listado, ficha, postulación, Banco de Talento y privacidad. Usa su propio contenido y no comparte el modelo de Bolsa de Empleo.
 - **Biblioteca:** `landings/biblioteca/` contiene la cronología de 49 acontecimientos de 1966–2026, siete décadas, tres tarjetas por página y detalle en diálogo. Tiene fuentes JSON y generador en `landings/biblioteca/build/`, además de versión React independiente.
-- **Otras páginas:** Acreditaciones, Documentación, Bolsa de Empleo y detalle, Doble Titulación, Inclusión, MiPYMES, Talento UNPHU, Gala Orgullo UNPHU 2026, Banco Nacional de Cerebros y `landings/error-404/index.html`.
+- **Otras páginas:** Acreditaciones, Documentación, Bolsa de Empleo y detalle, Doble Titulación, Docente UNPHU, Inclusión, MiPYMES, Talento UNPHU, Gala Orgullo UNPHU 2026, Banco Nacional de Cerebros y `landings/error-404/index.html`.
 
 El mapa técnico está en [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 

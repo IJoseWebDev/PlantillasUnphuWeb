@@ -6,6 +6,15 @@
 
     var LANDINGS = [
         {
+            title: 'Portal Docente UNPHU',
+            tag: 'Docentes',
+            description: 'Portal de la comunidad académica: accesos rápidos, desarrollo profesoral, documentos y recursos, canales de ayuda, vida universitaria y contacto.',
+            href: 'landings/docente-unphu/index.html',
+            added: '2026-12-08',
+            badge: 'green',
+            cta: 'Abrir landing'
+        },
+        {
             title: 'Biblioteca · Historia (propuesta A)',
             tag: 'Biblioteca',
             description: 'Hero de biblioteca y cronología con selector horizontal de décadas, tarjetas y archivo histórico de 1966 a 2026.',

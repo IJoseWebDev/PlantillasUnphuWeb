@@ -102,7 +102,7 @@ Los prefijos identifican responsabilidad, aunque hay reutilización y excepcione
 - `bie-*`: shell de Bienestar; `bst-*`: contenido/visual de Bienestar.
 - `une-*`: shell, formularios y páginas de Únete.
 - `bib-*`: Biblioteca; `dir-*`: directorio; `inc-*`: Inclusión.
-- `mpy-*`: MiPYMES; `tal-*`: Talento; `gol-*`: Gala.
+- `mpy-*`: MiPYMES; `tal-*`: Talento; `gol-*`: Gala; `dcu-*`: Docente UNPHU.
 - `bnc-*`: Banco Nacional de Cerebros, con estilos embebidos en su HTML (y versiones reutilizables extraídas en `catalogo/css/template.css`).
 
 `catalogo/index.html` agrupa 86 bloques reutilizables de los landings y micrositios (excepto Biblioteca, que cuenta con su entrega independiente para Next.js): heroes, navegación y shells, contenido, búsqueda/filtros, listados/tarjetas, detalle, formularios institucionales, contacto/CTA, overlays/diálogos/estados pendientes y tokens (grupos A–J). Sus etiquetas y comentarios indican el origen. Carga las hojas CSS reales de cada familia (envueltas en su respectivo `.bie-page`, `.une-page`, `.intl-page`, `.gol-page`, `.tal-page`, `.mpy-page`, `.inc-page`) además de `catalogo/css/template.css`.
@@ -208,6 +208,7 @@ Cada landing vive autocontenida en `landings/<nombre>/`:
 - **Bolsa:** `landings/bolsa-de-empleo/` (`index.html` y `detalle.html`) comparten `css/bolsa-de-empleo.css` y `js/landing-bolsa-de-empleo.js`. El script define `VACANCY_FIELDS`, `MOCK_VACANTES`, filtros, tarjetas, paginación y detalle por `?id=`. Sin ID usa un ejemplo; con ID desconocido muestra vacío. Aplicación mediante enlaces `mailto:`.
 - **Acreditaciones:** `landings/acreditacion/` (`index.html`, `css/acreditacion.css`, `js/landing-acreditacion.js`, `images/acreditadoras/`). Datos `ACREDITACIONES` en el script, filtros, resumen y modal. Los períodos mostrados no prueban vigencia institucional actual.
 - **Doble Titulación:** `landings/doble-titulacion/` (`index.html`, estilos compartidos de `shared/css/global.css`, `js/landing-doble-titulacion.js`, `images/`).
+- **Docente UNPHU:** `landings/docente-unphu/` (`index.html`, `css/docente-unphu.css`, `js/landing-docente-unphu.js`). Portal docente con hero sin botones, accesos rápidos, acordeón de Desarrollo Profesoral con botones, documentos y recursos, canales de ayuda, pestañas accesibles de Vida universitaria (`Noticias` y `Actividades`) y contacto/ubicación. Los enlaces institucionales sin URL oficial muestran un aviso no intrusivo.
 - **Inclusión:** `landings/inclusion/` (`index.html`, `css/inclusion.css`, `js/landing-inclusion.js`, `images/`).
 - **MiPYMES:** `landings/mipymes/` (`index.html`, `css/mipymes.css`, `js/landing-mipymes.js`). Alterna MIPYMES/UNPHU Emprende con `data-service-tab` y `data-service-panel`, también por teclado.
 - **Talento:** `landings/talento-unphu/` (`index.html`, `css/talento-unphu.css`, `images/`); contenido en HTML, scripts generales y enlaces de formulario genéricos pendientes de URL final.
