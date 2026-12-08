@@ -195,25 +195,14 @@
     align-items: center;
     min-height: clamp(420px, 58vh, 560px);
     overflow: hidden;
+    background: linear-gradient(120deg, #0a3859 0%, #0f4c5c 46%, #156b1d 100%);
 }
 
-.dcu-hero__media {
+.dcu-hero__pattern {
     position: absolute;
     inset: 0;
-    background-image: url("../../../shared/images/biblioteca.jpg");
-    background-size: cover;
-    background-position: center;
-}
-
-.dcu-hero__overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        115deg,
-        rgba(10, 56, 89, 0.95) 0%,
-        rgba(10, 56, 89, 0.86) 46%,
-        rgba(21, 107, 29, 0.82) 100%
-    );
+    opacity: 0.08;
+    pointer-events: none;
 }
 
 .dcu-hero__inner {
