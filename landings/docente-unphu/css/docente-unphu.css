@@ -188,21 +188,6 @@
     outline-color: #ffffff;
 }
 
-.dcu-btn--glass {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: rgba(255, 255, 255, 0.34);
-    color: #ffffff;
-    padding: 0.68rem 1.3rem;
-}
-
-.dcu-btn--glass:hover,
-.dcu-btn--glass:focus-visible {
-    background: #ffffff;
-    border-color: #ffffff;
-    color: var(--dcu-blue);
-    outline-color: #ffffff;
-}
-
 /* --- 1. Hero (subtítulo sin botones) --- */
 .dcu-hero {
     position: relative;
@@ -402,36 +387,41 @@
 }
 
 .dcu-dev__grid {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 2.5rem;
-    align-items: start;
-}
-
-@media (min-width: 1024px) {
-    .dcu-dev__grid {
-        grid-template-columns: 0.88fr 1.12fr;
-        gap: 3.5rem;
-    }
 }
 
 .dcu-dev__intro {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
     gap: 1rem;
+    max-width: 44rem;
+    margin: 0 auto;
 }
 
 .dcu-dev__cta {
-    margin-top: 0.75rem;
+    margin-top: 0.5rem;
 }
 
 .dcu-dev__list {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+    display: grid;
+    gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+    .dcu-dev__list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: stretch;
+    }
 }
 
 .dcu-dev-item {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
     border-radius: 1.25rem;
     border: 1px solid rgba(255, 255, 255, 0.16);
     background: rgba(255, 255, 255, 0.08);
@@ -455,12 +445,12 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 1.35rem 1.5rem;
+    padding: 1.35rem 1.4rem;
     border: 0;
     background: transparent;
     color: #ffffff;
     font-family: var(--font-family-base);
-    font-size: 1.1rem;
+    font-size: 1.08rem;
     font-weight: 700;
     letter-spacing: 0;
     text-align: left;
@@ -479,7 +469,10 @@
 }
 
 .dcu-dev-item__panel {
-    padding: 0 1.5rem 1.45rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 0 1.4rem 1.45rem;
 }
 
 .dcu-dev-item__panel[hidden] {
@@ -490,13 +483,14 @@
     color: rgba(255, 255, 255, 0.86);
     font-size: var(--text-body-sm-size);
     line-height: 1.65;
-    margin-bottom: 1.15rem;
+    margin-bottom: 1.25rem;
 }
 
 .dcu-dev-item__actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
+    margin-top: auto;
 }
 
 /* --- 4. Documentos y recursos --- */
@@ -811,7 +805,7 @@
 }
 
 .dcu-contact__panel {
-    max-width: 52rem;
+    max-width: 60rem;
     margin: 0 auto;
     padding: 2rem 1.4rem;
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(238, 251, 244, 0.98) 100%);
@@ -833,7 +827,7 @@
 
 @media (min-width: 768px) {
     .dcu-contact__channels {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
