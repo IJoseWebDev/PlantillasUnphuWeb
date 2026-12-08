@@ -102,11 +102,11 @@ Los prefijos identifican responsabilidad, aunque hay reutilización y excepcione
 - `une-*`: shell, formularios y páginas de Únete.
 - `bib-*`: Biblioteca; `dir-*`: directorio; `inc-*`: Inclusión.
 - `mpy-*`: MiPYMES; `tal-*`: Talento; `gol-*`: Gala.
-- `bnc-*`: Banco Nacional de Cerebros, con estilos embebidos en su HTML.
+- `bnc-*`: Banco Nacional de Cerebros, con estilos embebidos en su HTML (y versiones reutilizables extraídas en `catalogo/css/template.css`).
 
-`catalogo/index.html` agrupa ejemplos de heroes, navegación, contenido, búsqueda/filtros, tarjetas/listados, detalle, contacto/CTA, overlays y tokens (grupos A–I). Sus etiquetas y comentarios indican el origen. Carga CSS de páginas reales además de `catalogo/css/template.css`.
+`catalogo/index.html` agrupa 86 bloques reutilizables de los landings y micrositios (excepto Biblioteca, que cuenta con su entrega independiente para Next.js): heroes, navegación y shells, contenido, búsqueda/filtros, listados/tarjetas, detalle, formularios institucionales, contacto/CTA, overlays/diálogos/estados pendientes y tokens (grupos A–J). Sus etiquetas y comentarios indican el origen. Carga las hojas CSS reales de cada familia (envueltas en su respectivo `.bie-page`, `.une-page`, `.intl-page`, `.gol-page`, `.tal-page`, `.mpy-page`, `.inc-page`) además de `catalogo/css/template.css`.
 
-`catalogo/js/landing-template.js` implementa demos de búsqueda, filtros, paginación, modales, toast, carrusel y acciones. Extrae únicamente lo que necesites; retira `.tpl-catalog-header`, `.tpl-index`, `[data-doc]` y comportamiento de demostración al crear una landing. Cambiar un componente real no actualiza automáticamente su copia en el catálogo.
+`catalogo/js/landing-template.js` implementa demos interactivas de búsqueda, filtros, directorio, mapa/tabla de destinos, navegación móvil, pestañas accesibles por teclado, acordeón FAQ, carruseles (básico, autoplay y scroll-snap), modales con trampa de foco, `<dialog>` nativo, formularios con máscara de cédula/condicionales/PDF/recibo en vivo, toast y acciones. Extrae únicamente lo que necesites; retira `.tpl-catalog-header`, `.tpl-index`, `[data-doc]` y comportamiento de demostración al crear una página. Cambiar un componente real no actualiza automáticamente su copia en el catálogo.
 
 ## 6. Internacionalización y Movilidad
 

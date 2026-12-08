@@ -1,17 +1,21 @@
 /* ========================================
-   TEMPLATE — CSS base + chrome del catálogo
-   Al clonar: renombra a [nombre].css y usa un prefijo BEM propio
-   (ej. job-*, doc-*, not-found-*). Cada bloque mapea a un componente React.
+   TEMPLATE — CSS base + bloques bnc-* + chrome del catálogo
+   Al clonar: copia a landings/[nombre]/css/[nombre].css y usa un prefijo BEM propio
+   (ej. job-*, doc-*, inc-*, mpy-*, tal-*, gol-*, bnc-*, intl-*, mov-*, bie-*, bst-*, une-*).
+   Cada bloque mapea a un componente React.
 
    Contenido:
    1. Accesibilidad
    2. Componentes base (tpl-*): hero, buscador, grid, tarjeta, load-more,
       pestaña lateral, modal simple
-   3. Chrome del catálogo (portada, índice, etiquetas) — BORRAR al clonar
+   3. Componentes científicos / biobanco (bnc-*): grupos, equipo científico,
+      carrusel de infografías scroll-snap, descargas PDF, nota y contacto oscuro
+      (extraídos de landings/banco-nacional-de-cerebros/index.html para reuso externo)
+   4. Chrome y aislamiento del catálogo (portada, índice, etiquetas) — BORRAR al clonar
 
-   Nota: acreditacion.css redefine .py-section-padding (2rem / 4rem md), por lo
-   que en el catálogo el espaciado vertical de las secciones puede verse más
-   compacto que en un landing que no cargue ese archivo.
+   Nota: acreditacion.css, inclusion.css, mipymes.css y talento-unphu.css ajustan
+   .py-section-padding, por lo que en el catálogo el espaciado vertical puede verse más
+   compacto que en una página que solo cargue global.css.
    ======================================== */
 
 /* ========================================
@@ -308,10 +312,434 @@ form.tpl-search input.tpl-search__input[type="text"]::placeholder {
 }
 
 /* ========================================
-   3. CHROME DEL CATÁLOGO
-   Solo sirve para navegar template.html.
+   3. COMPONENTES BIOBANCO / CIENTÍFICOS (bnc-*)
+   Origen: landings/banco-nacional-de-cerebros/index.html
+   Listos para copiar a un CSS externo al crear páginas de investigación/laboratorio.
+   ======================================== */
+
+.bnc-eyebrow {
+    display: flex;
+    align-items: center;
+    margin: 0 0 0.625rem;
+    color: #39863a;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.6;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.bnc-eyebrow--dark {
+    color: #a0cc9f;
+}
+
+.bnc-groups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    width: 100%;
+}
+
+.bnc-group {
+    padding: 1.5rem 1.375rem 1.625rem;
+    border: 1px solid #e3e8ec;
+    border-radius: 1rem;
+    background-color: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    box-sizing: border-box;
+}
+
+.bnc-group__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: 1rem;
+    border-radius: 999px;
+    background-color: #e6ece6;
+    color: #39863a;
+}
+
+.bnc-group__icon .material-symbols-outlined {
+    font-size: 1.25rem;
+}
+
+.bnc-group__title {
+    margin: 0 0 0.5rem;
+    color: #0a3859;
+    font-family: "Montserrat", "Lato", sans-serif;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.bnc-group__text {
+    margin: 0;
+    color: #465a62;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+
+/* --- Equipo científico con ficha solapada --- */
+.bnc-team {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.bnc-team__card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.bnc-team__photo {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border-radius: 0.75rem;
+    background-color: #f1f5f9;
+}
+
+.bnc-team__photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+}
+
+.bnc-team__profile {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    margin: -2.25rem 1rem 0;
+    padding: 1.125rem;
+    border-radius: 0.75rem;
+    background-color: #f0f5f1;
+    line-height: 1.5;
+}
+
+.bnc-team__role {
+    margin: 0;
+    color: #17211d;
+    font-size: 0.9375rem;
+}
+
+.bnc-team__name {
+    margin: 0.15rem 0 0;
+    color: #0a3859;
+    font-family: "Montserrat", "Lato", sans-serif;
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* --- Carrusel de infografías con scroll-snap --- */
+.bnc-carousel {
+    max-width: 67.5rem;
+    margin: 0 auto;
+}
+
+.bnc-carousel__frame {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #e3e8ec;
+    border-radius: 1rem;
+    background-color: #ffffff;
+}
+
+.bnc-carousel__track {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    list-style: none;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.bnc-carousel__track::-webkit-scrollbar {
+    display: none;
+}
+
+.bnc-carousel__track:focus-visible {
+    outline: 2px solid #39863a;
+    outline-offset: -2px;
+}
+
+.bnc-carousel__slide {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+}
+
+.bnc-carousel__slide img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1024 / 629;
+    object-fit: contain;
+}
+
+.bnc-carousel__arrow {
+    position: absolute;
+    top: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid #e3e8ec;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.92);
+    color: #14324a;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.bnc-carousel__arrow:hover {
+    background-color: #ffffff;
+    color: #39863a;
+}
+
+.bnc-carousel__arrow:focus-visible,
+.bnc-carousel__dot:focus-visible {
+    outline: 2px solid #39863a;
+    outline-offset: 2px;
+}
+
+.bnc-carousel__arrow--prev {
+    left: 0.875rem;
+}
+
+.bnc-carousel__arrow--next {
+    right: 0.875rem;
+}
+
+.bnc-carousel__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.bnc-carousel__caption {
+    margin: 0;
+    color: #465a62;
+    font-size: 0.9375rem;
+}
+
+.bnc-carousel__dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+}
+
+.bnc-carousel__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background-color: #cfd8d2;
+    cursor: pointer;
+    transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.bnc-carousel__dot[aria-current="true"] {
+    width: 1.375rem;
+    background-color: #39863a;
+}
+
+/* --- Botones de descarga de protocolos y nota científica --- */
+.bnc-docs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.bnc-doc {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3.1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    background-color: #39863a;
+    color: #ffffff;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.bnc-doc:hover {
+    background-color: #2d6c2e;
+}
+
+.bnc-doc:focus-visible {
+    outline: 2px solid #14324a;
+    outline-offset: 2px;
+}
+
+.bnc-note {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    width: 100%;
+    padding: 1.5rem 1.75rem;
+    border: 1px solid #e3e8ec;
+    border-radius: 1.25rem;
+    background-color: #ffffff;
+}
+
+.bnc-note__icon {
+    flex-shrink: 0;
+    color: #14324a;
+    font-size: 1.5rem;
+}
+
+.bnc-note__text {
+    margin: 0;
+    color: #374151;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* --- Bloque oscuro de contactos con divisores --- */
+.bnc-contact-dark {
+    background-color: #101d23;
+    color: #ffffff;
+    padding: 4rem 1.5rem;
+}
+
+.bnc-contact-dark__inner {
+    max-width: 80rem;
+    margin: 0 auto;
+}
+
+.bnc-contact-dark__title {
+    margin: 0 0 2rem;
+    font-family: "Montserrat", "Lato", sans-serif;
+    font-size: clamp(1.85rem, 3.8vw, 3rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: #ffffff;
+}
+
+.bnc-contact-dark__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid #405157;
+}
+
+.bnc-contact-dark__col {
+    padding: 1.875rem 1.5rem 1.25rem 0;
+    border-right: 1px solid #405157;
+}
+
+.bnc-contact-dark__col + .bnc-contact-dark__col {
+    padding-left: 1.5rem;
+}
+
+.bnc-contact-dark__col:last-child {
+    border-right: 0;
+    padding-right: 0;
+}
+
+.bnc-contact-dark__unit {
+    margin: 0 0 0.75rem;
+    color: #92ca96;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.bnc-contact-dark__person {
+    margin: 0 0 0.5rem;
+    font-family: "Montserrat", "Lato", sans-serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.bnc-contact-dark__line {
+    margin: 0.15rem 0;
+    color: #b5c7d0;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 900px) {
+    .bnc-groups,
+    .bnc-team,
+    .bnc-docs,
+    .bnc-contact-dark__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bnc-contact-dark__col,
+    .bnc-contact-dark__col + .bnc-contact-dark__col {
+        padding: 1.5rem 0;
+        border-right: 0;
+        border-bottom: 1px solid #405157;
+    }
+
+    .bnc-contact-dark__col:last-child {
+        border-bottom: 0;
+    }
+
+    .bnc-carousel__footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bnc-carousel__track {
+        scroll-behavior: auto;
+    }
+
+    .bnc-carousel__dot {
+        transition: none;
+    }
+}
+
+/* ========================================
+   4. CHROME Y AISLAMIENTO DEL CATÁLOGO
+   Solo sirve para navegar catalogo/index.html.
    BORRAR al clonar (junto a los [data-doc] del HTML).
    ======================================== */
+
+/* Neutraliza html { background-color: #04180c } de gala-orgullo.css fuera de sus bloques */
+html:has(.tpl-catalog) {
+    background-color: #f8fafb;
+}
+
+/* Encapsula el fondo fijo de Gala dentro de su bloque de demostración */
+.tpl-catalog .gol-page {
+    overflow: hidden;
+}
+
+.tpl-catalog .gol-page::before {
+    position: absolute;
+}
+
+/* Garantiza visibilidad en tarjetas generadas en vivo o dentro de paneles ocultos */
+.tpl-catalog #tpl-grid [data-stagger],
+.tpl-catalog [role="tabpanel"] [data-stagger] {
+    opacity: 1;
+    transform: none;
+}
 
 /* --- Portada --- */
 .tpl-catalog-header {
@@ -524,10 +952,13 @@ form.tpl-search input.tpl-search__input[type="text"]::placeholder {
 
 /* Neutraliza sticky/fixed para poder mostrar el componente en su sitio */
 .tpl-demo-static .doc-quick-nav,
+.tpl-demo-static .intl-nav,
 .tpl-demo-static .tpl-side-tab,
 .tpl-demo-static .doc-toast {
     position: relative;
     inset: auto;
+    top: auto;
+    z-index: 1;
     transform: none;
 }
 

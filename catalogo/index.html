@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <meta name="description" content="Catálogo de componentes reutilizables de los landings UNPHU."/>
+    <meta name="description" content="Catálogo de componentes reutilizables de los landings y micrositios UNPHU."/>
     <meta name="theme-color" content="#156b1d"/>
     <link rel="icon" href="../shared/images/favicon.svg" type="image/svg+xml"/>
     <title>Catálogo de Componentes — UNPHU</title>
@@ -13,26 +13,39 @@
 
     <!-- Fuentes e iconos del sistema -->
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.cdnfonts.com/css/nexa" rel="stylesheet"/>
 
     <!-- Tokens Tailwind del proyecto -->
     <script id="tailwind-config" src="../shared/js/tailwind-config.js"></script>
 
-    <!-- CSS global (tipografía type-*, utilidades, animaciones base) -->
+    <!-- CSS global y transversales -->
     <link rel="stylesheet" href="../shared/css/global.css"/>
+    <link rel="stylesheet" href="../shared/css/directorio.css"/>
+    <link rel="stylesheet" href="../shared/css/404-unphu.css"/>
 
     <!--
-      CSS de los landings publicados.
+      CSS de landings y micrositios publicados (excepto Biblioteca).
       El catálogo los carga para mostrar cada componente con su estilo real.
       AL CLONAR: deja solo el CSS de los componentes que te llevaste.
     -->
     <link rel="stylesheet" href="../landings/documentacion/css/documentacion.css"/>
     <link rel="stylesheet" href="../landings/bolsa-de-empleo/css/bolsa-de-empleo.css"/>
     <link rel="stylesheet" href="../landings/acreditacion/css/acreditacion.css"/>
+    <link rel="stylesheet" href="../landings/inclusion/css/inclusion.css"/>
+    <link rel="stylesheet" href="../landings/mipymes/css/mipymes.css"/>
+    <link rel="stylesheet" href="../landings/talento-unphu/css/talento-unphu.css"/>
+    <link rel="stylesheet" href="../landings/gala-orgullo-unphu-2026/css/gala-orgullo.css"/>
+    <link rel="stylesheet" href="../micrositios/internacionalizacion/css/micrositio-internacionalizacion.css"/>
+    <link rel="stylesheet" href="../micrositios/internacionalizacion/css/movilidad.css"/>
+    <link rel="stylesheet" href="../micrositios/bienestar-estudiantil/css/micrositio-bienestar-estudiantil.css"/>
+    <link rel="stylesheet" href="../micrositios/bienestar-estudiantil/css/bienestar-estudiantil.css"/>
+    <link rel="stylesheet" href="../micrositios/unete-unphu/css/micrositio-unete-unphu.css"/>
+    <link rel="stylesheet" href="../micrositios/unete-unphu/css/unete-unphu.css"/>
 
     <!--
-      CSS base + chrome del catálogo (siempre al final para ganar en cascada).
-      AL CLONAR: renombra a assets/css/[nombre].css y actualiza este href.
+      CSS base + bloques bnc-* + chrome/aislamiento del catálogo (siempre al final).
+      AL CLONAR: copia solo lo necesario a landings/[nombre]/css/[nombre].css.
     -->
     <link rel="stylesheet" href="css/template.css"/>
 </head>
@@ -40,37 +53,34 @@
 
 <!--
   ══════════════════════════════════════════════════════════════════════════
-  CATÁLOGO DE COMPONENTES — UNPHU LANDINGS
-  Inventario de todos los bloques usados en los landings publicados.
+  CATÁLOGO DE COMPONENTES — UNPHU LANDINGS Y MICROSITIOS
+  Inventario vivo de los bloques HTML, CSS y JS del repositorio (excepto Biblioteca).
   ══════════════════════════════════════════════════════════════════════════
 
-  CÓMO CREAR UN LANDING NUEVO
-  1. Copiar: landings/template.html → landings/[nombre].html
-  2. Copiar CSS: assets/css/template.css → assets/css/[nombre].css
-  3. Copiar JS:  assets/js/landing-template.js → assets/js/landing-[nombre].js
-  4. Borrar del HTML: <header class="tpl-catalog-header">, <nav class="tpl-index">,
-     todos los elementos [data-doc] y los componentes que no uses
-  5. Por cada componente que conserves, copiar su bloque CSS al CSS de tu página
-     (la etiqueta de cada componente indica archivo y clase de origen)
-  6. Renombrar el prefijo BEM: tpl-* / doc-* / job-* / acr-* → [tu-prefijo]-*
-  7. Actualizar title, meta, hrefs de CSS/JS y los data-component
+  CÓMO CREAR UN LANDING O MICROSITIO NUEVO
+  1. Crear carpeta en kebab-case: landings/[nombre]/ (o micrositios/[nombre]/)
+  2. Crear index.html, css/[nombre].css, js/landing-[nombre].js e images/
+  3. Elegir bloques de este catálogo y copiar solo su HTML, CSS y handlers JS
+  4. Borrar cualquier etiqueta [data-doc], .tpl-catalog-header y .tpl-index
+  5. Renombrar el prefijo BEM al de tu página: [tu-prefijo]-*
+  6. Enlazar recursos globales desde ../../shared/ y registrar en shared/js/directorio.js
 
-  CONVENCIONES
-  - Sin header/footer globales (los pone el sitio principal)
-  - Sin CSS/JS inline; solo archivos externos
-  - data-component="NombreReact" → facilita migración a Next.js
-  - data-animate / data-stagger / data-timeline-item → animations.js
-  - data-cta → common.js
-  - Tipografía: type-display, type-lead, type-section-title, type-body-*, type-eyebrow
-  - Inputs: el plugin forms de Tailwind pinta fondos blancos; resetea en el CSS
-    de página con alta especificidad (ver .tpl-search / .doc-search)
-
-  ORIGEN DE LOS COMPONENTES
-  - template.css      → tpl-*  (versiones neutras, listas para renombrar)
-  - documentacion.css → doc-*  (documentacion.html)
-  - bolsa-de-empleo.css → job-* (bolsa-de-empleo.html, bolsa-de-empleo-detalle.html)
-  - acreditacion.css  → acr-*  (acreditacion.html)
-  - global.css        → glass-card, requisitos-*, gradient-overlay, pattern-grid, card-hover
+  ORIGEN Y PREFIJOS BEM
+  - template.css                        → tpl-* (base) y bnc-* (Banco Nacional de Cerebros)
+  - global.css                          → type-*, glass-card, requisitos-*, gradient-overlay, pattern-grid
+  - directorio.css                      → dir-* (index.html raíz)
+  - 404-unphu.css                       → not-found-* (404.html / landings/error-404/)
+  - documentacion.css                   → doc-* (landings/documentacion/)
+  - bolsa-de-empleo.css                 → job-* (landings/bolsa-de-empleo/)
+  - acreditacion.css                    → acr-* (landings/acreditacion/)
+  - inclusion.css                       → inc-* (landings/inclusion/)
+  - mipymes.css                         → mpy-* (landings/mipymes/)
+  - talento-unphu.css                   → tal-* (landings/talento-unphu/)
+  - gala-orgullo.css                    → gol-* (landings/gala-orgullo-unphu-2026/)
+  - micrositio-internacionalizacion.css → intl-* (micrositios/internacionalizacion/)
+  - movilidad.css                       → mov-* (micrositios/internacionalizacion/movilidad.html)
+  - micrositio-bienestar-estudiantil.css / bienestar-estudiantil.css → bie-* / bst-*
+  - micrositio-unete-unphu.css / unete-unphu.css                     → une-*
 -->
 
 <!-- ══ CATÁLOGO: portada (borrar al clonar) ══ -->
@@ -79,14 +89,14 @@
         <p class="type-eyebrow type-eyebrow--dot type-eyebrow--light mb-4">Design system · UNPHU</p>
         <h1 class="type-display text-white mb-5">Catálogo de componentes</h1>
         <p class="type-lead type-body--light mb-8 max-w-3xl">
-            Todos los bloques usados en los landings publicados, en un solo lugar. Elige el que
-            necesites, copia su HTML, copia su bloque CSS y personaliza el contenido.
+            Todos los bloques HTML, CSS e interacciones JS usados en los landings y micrositios del proyecto,
+            reunidos en un solo lugar para copiar, adaptar y escalar con consistencia.
         </p>
         <ol class="tpl-steps">
-            <li class="tpl-steps__item"><span class="tpl-steps__num">1</span> Copia este archivo como <code>landings/[nombre].html</code></li>
-            <li class="tpl-steps__item"><span class="tpl-steps__num">2</span> Borra la portada, el índice, los <code>[data-doc]</code> y lo que no uses</li>
-            <li class="tpl-steps__item"><span class="tpl-steps__num">3</span> Copia el CSS de cada componente a <code>assets/css/[nombre].css</code></li>
-            <li class="tpl-steps__item"><span class="tpl-steps__num">4</span> Renombra el prefijo BEM y reemplaza el contenido</li>
+            <li class="tpl-steps__item"><span class="tpl-steps__num">1</span> Crea tu carpeta en <code>landings/[nombre]/index.html</code></li>
+            <li class="tpl-steps__item"><span class="tpl-steps__num">2</span> Elige los bloques y retira la portada, el índice y los <code>[data-doc]</code></li>
+            <li class="tpl-steps__item"><span class="tpl-steps__num">3</span> Copia solo el CSS y JS de tus bloques a <code>css/</code> y <code>js/</code> locales</li>
+            <li class="tpl-steps__item"><span class="tpl-steps__num">4</span> Usa <code>../../shared/</code> para lo global y regístralo en <code>directorio.js</code></li>
         </ol>
         <button type="button" class="tpl-toggle-docs" data-action="toggle-docs">
             <span class="material-symbols-outlined" aria-hidden="true">label_off</span>
@@ -106,72 +116,113 @@
             <a class="tpl-index__link" href="#c04">04 HeroWithSearch</a>
             <a class="tpl-index__link" href="#c05">05 HeroImageOverlay</a>
             <a class="tpl-index__link" href="#c06">06 HeroGradient</a>
+            <a class="tpl-index__link" href="#c07">07 HeroCollage</a>
+            <a class="tpl-index__link" href="#c08">08 HeroDualPhoto + Marquee</a>
+            <a class="tpl-index__link" href="#c09">09 HeroCommemorative</a>
+            <a class="tpl-index__link" href="#c10">10 PageHeroPhoto</a>
         </div>
         <div class="tpl-index__group">
             <p class="tpl-index__title">B · Navegación</p>
-            <a class="tpl-index__link" href="#c07">07 QuickNav</a>
-            <a class="tpl-index__link" href="#c08">08 Breadcrumb</a>
-            <a class="tpl-index__link" href="#c09">09 SideTab</a>
-            <a class="tpl-index__link" href="#c10">10 BackLink</a>
+            <a class="tpl-index__link" href="#c11">11 QuickNav</a>
+            <a class="tpl-index__link" href="#c12">12 Breadcrumb</a>
+            <a class="tpl-index__link" href="#c13">13 SideTab</a>
+            <a class="tpl-index__link" href="#c14">14 BackLink</a>
+            <a class="tpl-index__link" href="#c15">15 MicrositeHeaderNav</a>
+            <a class="tpl-index__link" href="#c16">16 ServiceThemeTabs</a>
+            <a class="tpl-index__link" href="#c17">17 TrackTabs + DocList</a>
+            <a class="tpl-index__link" href="#c18">18 RomanPillarTabs</a>
+            <a class="tpl-index__link" href="#c19">19 InstitutionalFooter</a>
         </div>
         <div class="tpl-index__group">
             <p class="tpl-index__title">C · Contenido</p>
-            <a class="tpl-index__link" href="#c11">11 FeatureGrid</a>
-            <a class="tpl-index__link" href="#c12">12 GlassCardGrid</a>
-            <a class="tpl-index__link" href="#c13">13 IntroBenefits</a>
-            <a class="tpl-index__link" href="#c14">14 TextChecklist</a>
-            <a class="tpl-index__link" href="#c15">15 SplitPanel</a>
-            <a class="tpl-index__link" href="#c16">16 StatsBand</a>
-            <a class="tpl-index__link" href="#c17">17 ProcessTimeline</a>
-            <a class="tpl-index__link" href="#c18">18 InfoPanelList</a>
-            <a class="tpl-index__link" href="#c19">19 HighlightBanner</a>
-            <a class="tpl-index__link" href="#c20">20 Carousel</a>
+            <a class="tpl-index__link" href="#c20">20 FeatureGrid</a>
+            <a class="tpl-index__link" href="#c21">21 GlassCardGrid</a>
+            <a class="tpl-index__link" href="#c22">22 IntroBenefits</a>
+            <a class="tpl-index__link" href="#c23">23 TextChecklist</a>
+            <a class="tpl-index__link" href="#c24">24 SplitPanel</a>
+            <a class="tpl-index__link" href="#c25">25 StatsBand</a>
+            <a class="tpl-index__link" href="#c26">26 ProcessTimeline</a>
+            <a class="tpl-index__link" href="#c27">27 InfoPanelList</a>
+            <a class="tpl-index__link" href="#c28">28 HighlightBanner</a>
+            <a class="tpl-index__link" href="#c29">29 Carousel</a>
+            <a class="tpl-index__link" href="#c30">30 DualUnits + RouteBanner</a>
+            <a class="tpl-index__link" href="#c31">31 PhotoBentoGrid</a>
+            <a class="tpl-index__link" href="#c32">32 ManifestoSplit + ValuesBand</a>
+            <a class="tpl-index__link" href="#c33">33 SpeechCards</a>
+            <a class="tpl-index__link" href="#c34">34 HorizontalProcess + Alert</a>
+            <a class="tpl-index__link" href="#c35">35 ServiceSteps + Table + Note</a>
+            <a class="tpl-index__link" href="#c36">36 FaqAccordion</a>
+            <a class="tpl-index__link" href="#c37">37 AutoplayAlliesCarousel</a>
+            <a class="tpl-index__link" href="#c38">38 InfographicSnapCarousel</a>
+            <a class="tpl-index__link" href="#c39">39 DarkSplitProgram</a>
         </div>
         <div class="tpl-index__group">
             <p class="tpl-index__title">D · Búsqueda y filtros</p>
-            <a class="tpl-index__link" href="#c21">21 SearchLight</a>
-            <a class="tpl-index__link" href="#c22">22 MultiFieldSearchBar</a>
-            <a class="tpl-index__link" href="#c23">23 FilterPills + Sort</a>
-            <a class="tpl-index__link" href="#c24">24 FilterChips</a>
+            <a class="tpl-index__link" href="#c40">40 SearchLight</a>
+            <a class="tpl-index__link" href="#c41">41 MultiFieldSearchBar</a>
+            <a class="tpl-index__link" href="#c42">42 FilterPills + Sort</a>
+            <a class="tpl-index__link" href="#c43">43 FilterChips</a>
+            <a class="tpl-index__link" href="#c44">44 DirectorySearch + Sort</a>
+            <a class="tpl-index__link" href="#c45">45 DestinationsFilterMap</a>
         </div>
         <div class="tpl-index__group">
             <p class="tpl-index__title">E · Listados y tarjetas</p>
-            <a class="tpl-index__link" href="#c25">25 ResourceGrid</a>
-            <a class="tpl-index__link" href="#c26">26 CategorySection + DocCard</a>
-            <a class="tpl-index__link" href="#c27">27 JobCard</a>
-            <a class="tpl-index__link" href="#c28">28 Pagination</a>
-            <a class="tpl-index__link" href="#c29">29 EmptyState</a>
-            <a class="tpl-index__link" href="#c30">30 AccreditationCard</a>
+            <a class="tpl-index__link" href="#c46">46 ResourceGrid</a>
+            <a class="tpl-index__link" href="#c47">47 CategorySection + DocCard</a>
+            <a class="tpl-index__link" href="#c48">48 JobCard</a>
+            <a class="tpl-index__link" href="#c49">49 Pagination</a>
+            <a class="tpl-index__link" href="#c50">50 EmptyState</a>
+            <a class="tpl-index__link" href="#c51">51 AccreditationCard</a>
+            <a class="tpl-index__link" href="#c52">52 DirectoryCardGrid</a>
+            <a class="tpl-index__link" href="#c53">53 EditorialFeatureCard</a>
+            <a class="tpl-index__link" href="#c54">54 AuthorityProfileCard</a>
+            <a class="tpl-index__link" href="#c55">55 ScientificTeam + Committees</a>
+            <a class="tpl-index__link" href="#c56">56 HonoreeCard + ProgramOrder</a>
+            <a class="tpl-index__link" href="#c57">57 VacancyOpeningList</a>
+            <a class="tpl-index__link" href="#c58">58 PartnerLogoGrid</a>
         </div>
         <div class="tpl-index__group">
             <p class="tpl-index__title">F · Página de detalle</p>
-            <a class="tpl-index__link" href="#c31">31 DetailHeader</a>
-            <a class="tpl-index__link" href="#c32">32 QuickInfoGrid</a>
-            <a class="tpl-index__link" href="#c33">33 DetailSection</a>
-            <a class="tpl-index__link" href="#c34">34 SidebarCard</a>
-            <a class="tpl-index__link" href="#c35">35 CompensationCard</a>
-            <a class="tpl-index__link" href="#c36">36 ApplyCard</a>
+            <a class="tpl-index__link" href="#c59">59 DetailHeader</a>
+            <a class="tpl-index__link" href="#c60">60 QuickInfoGrid</a>
+            <a class="tpl-index__link" href="#c61">61 DetailSection</a>
+            <a class="tpl-index__link" href="#c62">62 SidebarCard</a>
+            <a class="tpl-index__link" href="#c63">63 CompensationCard</a>
+            <a class="tpl-index__link" href="#c64">64 ApplyCard</a>
+            <a class="tpl-index__link" href="#c65">65 VacancyDossier + ApplyAside</a>
+            <a class="tpl-index__link" href="#c66">66 ProtocolDownloadPair + Note</a>
         </div>
         <div class="tpl-index__group">
-            <p class="tpl-index__title">G · Contacto y CTA</p>
-            <a class="tpl-index__link" href="#c37">37 ContactCards</a>
-            <a class="tpl-index__link" href="#c38">38 ContactGlassPanel</a>
-            <a class="tpl-index__link" href="#c39">39 ContactPanelWhite</a>
-            <a class="tpl-index__link" href="#c40">40 CtaBanner</a>
-            <a class="tpl-index__link" href="#c41">41 CtaStrip</a>
-            <a class="tpl-index__link" href="#c42">42 Newsletter</a>
+            <p class="tpl-index__title">G · Formularios institucionales</p>
+            <a class="tpl-index__link" href="#c67">67 AppointmentForm + UrgentAside</a>
+            <a class="tpl-index__link" href="#c68">68 RecruitmentForm + CedulaMask + PdfUpload</a>
         </div>
         <div class="tpl-index__group">
-            <p class="tpl-index__title">H · Overlays y feedback</p>
-            <a class="tpl-index__link" href="#c43">43 ModalDetail</a>
-            <a class="tpl-index__link" href="#c44">44 ModalSimple</a>
-            <a class="tpl-index__link" href="#c45">45 Toast</a>
-            <a class="tpl-index__link" href="#c46">46 ErrorState</a>
+            <p class="tpl-index__title">H · Contacto y CTA</p>
+            <a class="tpl-index__link" href="#c69">69 ContactCards</a>
+            <a class="tpl-index__link" href="#c70">70 ContactGlassPanel</a>
+            <a class="tpl-index__link" href="#c71">71 ContactPanelWhite</a>
+            <a class="tpl-index__link" href="#c72">72 CtaBanner</a>
+            <a class="tpl-index__link" href="#c73">73 CtaStrip</a>
+            <a class="tpl-index__link" href="#c74">74 Newsletter</a>
+            <a class="tpl-index__link" href="#c75">75 EventInfoCards + ClosingBanner</a>
+            <a class="tpl-index__link" href="#c76">76 OfficeCards + PatternCta</a>
+            <a class="tpl-index__link" href="#c77">77 DarkColumnsContact</a>
         </div>
         <div class="tpl-index__group">
-            <p class="tpl-index__title">I · Tokens</p>
-            <a class="tpl-index__link" href="#c47">47 Tipografía</a>
-            <a class="tpl-index__link" href="#c48">48 Botones</a>
+            <p class="tpl-index__title">I · Overlays, diálogos y estados</p>
+            <a class="tpl-index__link" href="#c78">78 ModalDetail</a>
+            <a class="tpl-index__link" href="#c79">79 ModalSimple</a>
+            <a class="tpl-index__link" href="#c80">80 Toast</a>
+            <a class="tpl-index__link" href="#c81">81 ErrorState</a>
+            <a class="tpl-index__link" href="#c82">82 NativeSpeechDialog</a>
+            <a class="tpl-index__link" href="#c83">83 EmergencyProtocolModal</a>
+            <a class="tpl-index__link" href="#c84">84 PendingPlaceholders</a>
+        </div>
+        <div class="tpl-index__group">
+            <p class="tpl-index__title">J · Tokens</p>
+            <a class="tpl-index__link" href="#c85">85 Tipografía</a>
+            <a class="tpl-index__link" href="#c86">86 Botones</a>
         </div>
     </div>
 </nav>
@@ -388,6 +439,189 @@
         </div>
     </section>
 
+
+    <!--
+      COMPONENT · BstHeroCollage (hero con collage fotográfico)
+      Origen : micrositios/bienestar-estudiantil/index.html
+      CSS    : micrositio-bienestar-estudiantil.css + bienestar-estudiantil.css → .bie-page, .bst-hero--visual
+      JS     : data-bie-emergency-open abre el modal de protocolo de emergencia
+      Uso    : micrositios o servicios con tono humano y collage de 3 fotos del campus
+    -->
+    <div class="tpl-doc" id="c07" data-doc>
+        <span class="tpl-doc__id">07</span>
+        <span class="tpl-doc__name">HeroCollage</span>
+        <code class="tpl-doc__src">bienestar-estudiantil.css · .bst-hero--visual</code>
+    </div>
+    <div class="bie-page">
+        <section class="bst-hero bst-hero--visual" data-component="BstHeroCollage">
+            <div class="bst-hero__pattern" aria-hidden="true"></div>
+            <div class="bst-hero__glow" aria-hidden="true"></div>
+            <div class="bie-wrap bst-hero__layout">
+                <div class="bst-hero__copy">
+                    <p class="bie-eyebrow bie-eyebrow--light">Decanato · UNPHU</p>
+                    <h2 class="bst-hero__title">Bienestar y acompañamiento estudiantil</h2>
+                    <p class="bst-hero__lead">
+                        Orientación vocacional, apoyo emocional, progreso académico y participación estudiantil durante toda tu vida universitaria.
+                    </p>
+                    <div class="bst-hero__actions">
+                        <a class="bie-btn bie-btn--light" href="#g-forms">
+                            Solicitar una cita
+                            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                        </a>
+                        <a class="bie-btn bie-btn--urgent" href="#g-overlays" data-bie-emergency-open>
+                            <span class="material-symbols-outlined" aria-hidden="true">emergency_home</span>
+                            Emergencia psicológica
+                        </a>
+                    </div>
+                </div>
+                <div class="bst-hero__collage">
+                    <figure class="bst-hero__photo bst-hero__photo--main">
+                        <img class="bst-photo" src="../micrositios/bienestar-estudiantil/images/IMG_1532.JPG.jpeg" alt="Estudiantes reunidos en el campus UNPHU" loading="lazy"/>
+                    </figure>
+                    <figure class="bst-hero__photo">
+                        <img class="bst-photo" src="../micrositios/bienestar-estudiantil/images/IMG_1529.JPG.jpeg" alt="Estudiantes colaborando con una portátil" loading="lazy"/>
+                    </figure>
+                    <figure class="bst-hero__photo">
+                        <img class="bst-photo" src="../micrositios/bienestar-estudiantil/images/IMG_1517.JPG.jpeg" alt="Grupo estudiando al aire libre" loading="lazy"/>
+                    </figure>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!--
+      COMPONENT · UneHero + UneMarquee (hero doble foto + cinta continua)
+      Origen : micrositios/unete-unphu/index.html
+      CSS    : micrositio-unete-unphu.css + unete-unphu.css → .une-hero, .une-marquee
+      JS     : —
+      Uso    : portales de talento, atracción o cultura institucional
+    -->
+    <div class="tpl-doc" id="c08" data-doc>
+        <span class="tpl-doc__id">08</span>
+        <span class="tpl-doc__name">HeroDualPhoto + Marquee</span>
+        <code class="tpl-doc__src">unete-unphu.css · .une-hero + .une-marquee</code>
+    </div>
+    <div class="une-page">
+        <section class="une-hero" data-component="UneHero">
+            <div class="une-hero__copy">
+                <h2 class="une-hero__title">Únete <span>a UNPHU</span></h2>
+                <p class="une-hero__lead">Construye tu futuro. Sé parte de nuestra comunidad académica y administrativa.</p>
+                <p class="une-hero__count"><strong>4</strong> vacantes activas</p>
+                <div class="une-hero__actions">
+                    <a class="une-btn une-btn--primary" href="#g-lists">Ver vacantes</a>
+                    <a class="une-btn une-btn--ghost" href="#g-forms">Banco de Talento</a>
+                </div>
+            </div>
+            <div class="une-hero__media">
+                <img class="une-hero__photo-main" src="../micrositios/unete-unphu/images/equipo.jpg" alt="Equipo de trabajo reunido" loading="lazy"/>
+                <img class="une-hero__photo-float" src="../micrositios/unete-unphu/images/profesional.jpg" alt="Profesional en entorno universitario" loading="lazy"/>
+            </div>
+        </section>
+        <div class="une-marquee" aria-hidden="true">
+            <div class="une-marquee__track">
+                <div class="une-marquee__group">
+                    <span>Tu talento. Nuestro propósito. Juntos construimos el futuro.</span>
+                    <span>Únete a UNPHU</span>
+                    <span>Dirección de Gestión Humana</span>
+                    <span>Excelencia académica y humana</span>
+                </div>
+                <div class="une-marquee__group">
+                    <span>Tu talento. Nuestro propósito. Juntos construimos el futuro.</span>
+                    <span>Únete a UNPHU</span>
+                    <span>Dirección de Gestión Humana</span>
+                    <span>Excelencia académica y humana</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--
+      COMPONENT · GolHero (hero conmemorativo oscuro con métricas y marco audiovisual)
+      Origen : landings/gala-orgullo-unphu-2026/index.html
+      CSS    : gala-orgullo.css → .gol-page, .gol-hero
+      JS     : —
+      Uso    : galas, aniversarios, eventos institucionales de alto perfil
+    -->
+    <div class="tpl-doc" id="c09" data-doc>
+        <span class="tpl-doc__id">09</span>
+        <span class="tpl-doc__name">HeroCommemorative</span>
+        <code class="tpl-doc__src">gala-orgullo.css · .gol-hero</code>
+    </div>
+    <div class="gol-page">
+        <section class="gol-hero" data-component="GolHero">
+            <div class="gol-hero__inner">
+                <div class="gol-hero__layout">
+                    <div class="gol-hero__copy">
+                        <h2 class="gol-hero__title">Orgullo <strong>UNPHU</strong> 2026</h2>
+                        <p class="gol-hero__lead">
+                            Una noche para celebrar seis décadas de historia y rendir homenaje a egresados distinguidos que llevan el nombre de nuestra universidad a lo más alto.
+                        </p>
+                        <div class="gol-hero__actions">
+                            <a class="gol-btn gol-btn--primary" href="#g-lists">
+                                Conoce a los galardonados
+                                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                            </a>
+                            <a class="gol-btn gol-btn--ghost" href="#g-content">
+                                Palabras de la noche
+                                <span class="material-symbols-outlined" aria-hidden="true">article</span>
+                            </a>
+                        </div>
+                        <ul class="gol-hero__stats">
+                            <li class="gol-hero__stat">
+                                <span class="gol-hero__stat-value">60</span>
+                                <span class="gol-hero__stat-label">Años de historia</span>
+                            </li>
+                            <li class="gol-hero__stat">
+                                <span class="gol-hero__stat-value">18</span>
+                                <span class="gol-hero__stat-label">Egresados galardonados</span>
+                            </li>
+                            <li class="gol-hero__stat">
+                                <span class="gol-hero__stat-value">5</span>
+                                <span class="gol-hero__stat-label">Pilares de excelencia</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <figure class="gol-hero__video">
+                        <img src="../shared/images/biblioteca.jpg" alt="Vista conmemorativa del campus UNPHU" class="w-full h-full object-cover" loading="lazy"/>
+                    </figure>
+                </div>
+                <p class="gol-hero__anniversary">60 aniversario · 1966 · 2026</p>
+            </div>
+        </section>
+    </div>
+
+    <!--
+      COMPONENT · PageHeroPhoto (hero compacto de subpágina con retorno)
+      Origen : micrositios/bienestar-estudiantil/solicitar-cita.html
+      CSS    : bienestar-estudiantil.css → .bst-page-hero--photo, .bst-back
+      JS     : —
+      Uso    : páginas internas de servicio o formulario dentro de un micrositio
+    -->
+    <div class="tpl-doc" id="c10" data-doc>
+        <span class="tpl-doc__id">10</span>
+        <span class="tpl-doc__name">PageHeroPhoto</span>
+        <code class="tpl-doc__src">bienestar-estudiantil.css · .bst-page-hero--photo</code>
+    </div>
+    <div class="bie-page">
+        <section class="bst-page-hero bst-page-hero--photo" data-component="PageHeroPhoto">
+            <div class="bst-page-hero__bg">
+                <img class="bst-photo" src="../micrositios/bienestar-estudiantil/images/IMG_1522.JPG.jpeg" alt="Estudiante revisando apuntes en el campus" style="object-position:center 22%" loading="lazy"/>
+            </div>
+            <div class="bst-page-hero__scrim" aria-hidden="true"></div>
+            <div class="bst-page-hero__pattern" aria-hidden="true"></div>
+            <div class="bie-wrap bst-page-hero__inner">
+                <a class="bst-back" href="#g-heroes">
+                    <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+                    Volver a portada del micrositio
+                </a>
+                <h2 class="bst-page-hero__title">Título de página interna</h2>
+                <p class="bst-page-hero__lead">
+                    Introducción concisa para orientar al visitante antes de presentar bloques de servicio o un formulario.
+                </p>
+            </div>
+        </section>
+    </div>
+
     <!-- ══════════════════════════════════════════════════════════════════
       GRUPO B · NAVEGACIÓN
     ═══════════════════════════════════════════════════════════════════ -->
@@ -401,8 +635,8 @@
       Uso    : saltar entre secciones largas de la misma página
       Nota   : en el catálogo el sticky está desactivado por .tpl-demo-static
     -->
-    <div class="tpl-doc" id="c07" data-doc>
-        <span class="tpl-doc__id">07</span>
+    <div class="tpl-doc" id="c11" data-doc>
+        <span class="tpl-doc__id">11</span>
         <span class="tpl-doc__name">QuickNav</span>
         <code class="tpl-doc__src">documentacion.css · .doc-quick-nav</code>
     </div>
@@ -423,8 +657,8 @@
       JS     : landing-bolsa-de-empleo.js rellena el elemento actual
       Uso    : páginas de detalle (segundo nivel de navegación)
     -->
-    <div class="tpl-doc" id="c08" data-doc>
-        <span class="tpl-doc__id">08</span>
+    <div class="tpl-doc" id="c12" data-doc>
+        <span class="tpl-doc__id">12</span>
         <span class="tpl-doc__name">Breadcrumb</span>
         <code class="tpl-doc__src">bolsa-de-empleo.css · .job-breadcrumb</code>
     </div>
@@ -445,8 +679,8 @@
       JS     : common.js → data-cta
       Uso    : acceso permanente a una acción secundaria (staff, ayuda, contacto)
     -->
-    <div class="tpl-doc" id="c09" data-doc>
-        <span class="tpl-doc__id">09</span>
+    <div class="tpl-doc" id="c13" data-doc>
+        <span class="tpl-doc__id">13</span>
         <span class="tpl-doc__name">SideTab</span>
         <code class="tpl-doc__src">template.css · .tpl-side-tab</code>
     </div>
@@ -461,8 +695,8 @@
       JS     : —
       Uso    : cierre de páginas de detalle
     -->
-    <div class="tpl-doc" id="c10" data-doc>
-        <span class="tpl-doc__id">10</span>
+    <div class="tpl-doc" id="c14" data-doc>
+        <span class="tpl-doc__id">14</span>
         <span class="tpl-doc__name">BackLink</span>
         <code class="tpl-doc__src">bolsa-de-empleo.css · .job-back-link</code>
     </div>
@@ -474,6 +708,272 @@
             </a>
         </div>
     </div>
+
+    <!--
+      COMPONENT · MicrositeHeaderNav (barra de navegación de micrositio)
+      Origen : micrositios/internacionalizacion/css/micrositio-internacionalizacion.css
+      CSS    : micrositio-internacionalizacion.css → .intl-nav
+      JS     : landing-template.js → initMicrositeNav() (menú móvil y enlace activo)
+      Uso    : cabecera propia de micrositios con scroll-spy y menú colapsable
+    -->
+    <div class="tpl-doc" id="c15" data-doc>
+        <span class="tpl-doc__id">15</span>
+        <span class="tpl-doc__name">MicrositeHeaderNav</span>
+        <code class="tpl-doc__src">micrositio-internacionalizacion.css · .intl-nav</code>
+    </div>
+    <div class="intl-page tpl-demo-static">
+        <header class="intl-nav" data-component="MicrositeHeaderNav">
+            <div class="intl-wrap intl-nav__inner">
+                <a class="intl-nav__brand" href="#g-nav">
+                    <span class="intl-nav__brand-mark" aria-hidden="true">
+                        <span class="material-symbols-outlined">public</span>
+                    </span>
+                    <span class="intl-nav__brand-text">
+                        <span class="intl-nav__brand-kicker">UNPHU</span>
+                        <span class="intl-nav__brand-title">Internacionalización</span>
+                    </span>
+                </a>
+                <button type="button" class="intl-nav__toggle lg:hidden" data-tpl-nav-toggle aria-expanded="false" aria-controls="tpl-intl-nav-menu">
+                    <span class="material-symbols-outlined" data-tpl-nav-icon aria-hidden="true">menu</span>
+                    <span>Secciones</span>
+                </button>
+                <nav class="intl-nav__menu" id="tpl-intl-nav-menu" aria-label="Navegación del micrositio (demo)">
+                    <ul class="intl-nav__list">
+                        <li><a class="intl-nav__link is-active" href="#g-nav" data-tpl-nav-link aria-current="true">Inicio</a></li>
+                        <li><a class="intl-nav__link" href="#g-content" data-tpl-nav-link>Modalidades</a></li>
+                        <li><a class="intl-nav__link" href="#g-search" data-tpl-nav-link>Destinos</a></li>
+                        <li><a class="intl-nav__link" href="#g-lists" data-tpl-nav-link>Socios</a></li>
+                        <li><a class="intl-nav__link" href="#g-cta" data-tpl-nav-link>Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+    </div>
+
+    <!--
+      COMPONENT · ServiceThemeTabs (pestañas con cambio de tema cromático)
+      Origen : landings/mipymes/index.html
+      CSS    : mipymes.css → .mpy-services, .mpy-tabs, .mpy-service-grid, .mpy-service-card
+      JS     : landing-template.js → initServiceTabs() (clic + flechas/Home/End)
+      Uso    : alternar catálogos de servicios entre dos unidades (verde / azul)
+    -->
+    <div class="tpl-doc" id="c16" data-doc>
+        <span class="tpl-doc__id">16</span>
+        <span class="tpl-doc__name">ServiceThemeTabs</span>
+        <code class="tpl-doc__src">mipymes.css · .mpy-tabs + .mpy-service-grid</code>
+    </div>
+    <div class="mpy-page">
+        <section class="mpy-services mpy-services--mipymes py-12 bg-surface-container-lowest" data-services data-component="ServiceThemeTabs">
+            <div class="mpy-wrap">
+                <div class="flex justify-center">
+                    <div class="mpy-tabs" role="tablist" aria-label="Unidad de servicios (demo)">
+                        <button type="button" class="mpy-tabs__btn type-btn is-active" id="tpl-tab-mipymes" role="tab" aria-selected="true" aria-controls="tpl-panel-mipymes" data-service-tab="mipymes">
+                            Centro MIPYMES
+                        </button>
+                        <button type="button" class="mpy-tabs__btn type-btn" id="tpl-tab-emprende" role="tab" aria-selected="false" aria-controls="tpl-panel-emprende" tabindex="-1" data-service-tab="emprende">
+                            UNPHU Emprende
+                        </button>
+                    </div>
+                </div>
+                <div class="mpy-service-grid" id="tpl-panel-mipymes" role="tabpanel" aria-labelledby="tpl-tab-mipymes" data-service-panel="mipymes">
+                    <article class="mpy-service-card">
+                        <span class="mpy-icon mpy-service-card__icon" aria-hidden="true"><span class="material-symbols-outlined">work</span></span>
+                        <h3 class="mpy-service-card__title">Gestión Empresarial</h3>
+                        <p class="mpy-service-card__desc">Optimiza la operación y dirección estratégica de tu empresa.</p>
+                    </article>
+                    <article class="mpy-service-card">
+                        <span class="mpy-icon mpy-service-card__icon" aria-hidden="true"><span class="material-symbols-outlined">trending_up</span></span>
+                        <h3 class="mpy-service-card__title">Marketing Digital</h3>
+                        <p class="mpy-service-card__desc">Posiciona tu negocio en el entorno digital con estrategias efectivas.</p>
+                    </article>
+                    <article class="mpy-service-card">
+                        <span class="mpy-icon mpy-service-card__icon" aria-hidden="true"><span class="material-symbols-outlined">verified</span></span>
+                        <h3 class="mpy-service-card__title">Formalización</h3>
+                        <p class="mpy-service-card__desc">Acompañamiento en procesos legales y estructurales del negocio.</p>
+                    </article>
+                </div>
+                <div class="mpy-service-grid" id="tpl-panel-emprende" role="tabpanel" aria-labelledby="tpl-tab-emprende" data-service-panel="emprende" hidden>
+                    <article class="mpy-service-card">
+                        <span class="mpy-icon mpy-service-card__icon" aria-hidden="true"><span class="material-symbols-outlined">lightbulb</span></span>
+                        <h3 class="mpy-service-card__title">Pre-Incubación Empresarial</h3>
+                        <p class="mpy-service-card__desc">Acompañamiento desde la idea hasta el modelo de negocio validado.</p>
+                    </article>
+                    <article class="mpy-service-card">
+                        <span class="mpy-icon mpy-service-card__icon" aria-hidden="true"><span class="material-symbols-outlined">star</span></span>
+                        <h3 class="mpy-service-card__title">Mentorías Especializadas</h3>
+                        <p class="mpy-service-card__desc">Conexión con mentores del ecosistema emprendedor nacional e internacional.</p>
+                    </article>
+                    <article class="mpy-service-card">
+                        <span class="mpy-icon mpy-service-card__icon" aria-hidden="true"><span class="material-symbols-outlined">menu_book</span></span>
+                        <h3 class="mpy-service-card__title">Propiedad Intelectual</h3>
+                        <p class="mpy-service-card__desc">Orientación para la gestión y protección de ideas, marcas e innovaciones.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!--
+      COMPONENT · TrackTabs + DocList (pestañas por perfil con requisitos numerados)
+      Origen : micrositios/internacionalizacion/movilidad.html
+      CSS    : movilidad.css → .mov-tabs, .mov-tab, .mov-panel-doc, .mov-doclist
+      JS     : landing-template.js → initTrackTabs() (clic + flechas/Home/End)
+      Uso    : requisitos o documentación diferenciada por pista o tipo de usuario
+    -->
+    <div class="tpl-doc" id="c17" data-doc>
+        <span class="tpl-doc__id">17</span>
+        <span class="tpl-doc__name">TrackTabs + DocList</span>
+        <code class="tpl-doc__src">movilidad.css · .mov-tabs + .mov-panel-doc</code>
+    </div>
+    <div class="intl-page">
+        <div class="tpl-demo" data-tpl-tracks data-component="TrackTabs">
+            <div class="mov-tabs" role="tablist" aria-label="Tipos de movilidad estudiantil (demo)">
+                <button type="button" role="tab" class="mov-tab" id="tpl-track-tab-1" aria-selected="true" aria-controls="tpl-track-panel-1" tabindex="0" data-tpl-track="saliente-intl">
+                    <span class="material-symbols-outlined" aria-hidden="true">flight_takeoff</span>
+                    Saliente internacional
+                </button>
+                <button type="button" role="tab" class="mov-tab" id="tpl-track-tab-2" aria-selected="false" aria-controls="tpl-track-panel-2" tabindex="-1" data-tpl-track="saliente-nac">
+                    <span class="material-symbols-outlined" aria-hidden="true">swap_horiz</span>
+                    Saliente nacional (MOVENI)
+                </button>
+                <button type="button" role="tab" class="mov-tab" id="tpl-track-tab-3" aria-selected="false" aria-controls="tpl-track-panel-3" tabindex="-1" data-tpl-track="entrante-intl">
+                    <span class="material-symbols-outlined" aria-hidden="true">flight_land</span>
+                    Entrante internacional
+                </button>
+            </div>
+            <div class="mov-panel-doc" role="tabpanel" id="tpl-track-panel-1" aria-labelledby="tpl-track-tab-1" tabindex="0" data-tpl-track-panel="saliente-intl">
+                <h3 class="mov-panel-doc__title">Documentación · Movilidad saliente internacional</h3>
+                <p class="mov-panel-doc__intro">Expediente base requerido para postular a una universidad socia en el exterior.</p>
+                <ul class="mov-doclist">
+                    <li class="mov-doclist__item"><span class="mov-doclist__key">01</span><span>Formulario institucional de solicitud completado y firmado por la dirección de escuela.</span></li>
+                    <li class="mov-doclist__item"><span class="mov-doclist__key">02</span><span>Récord de notas oficial con índice acumulado mínimo requerido por el programa.</span></li>
+                    <li class="mov-doclist__item"><span class="mov-doclist__key">03</span><span>Copia de pasaporte vigente, carta de motivación y seguro médico internacional.</span></li>
+                </ul>
+            </div>
+            <div class="mov-panel-doc" role="tabpanel" id="tpl-track-panel-2" aria-labelledby="tpl-track-tab-2" tabindex="0" data-tpl-track-panel="saliente-nac" hidden>
+                <h3 class="mov-panel-doc__title">Documentación · Red nacional MOVENI</h3>
+                <p class="mov-panel-doc__intro">Requisitos para cursar asignaturas en universidades dominicanas miembros de MOVENI.</p>
+                <ul class="mov-doclist">
+                    <li class="mov-doclist__item"><span class="mov-doclist__key">01</span><span>Carta de postulación emitida por la escuela correspondiente en la UNPHU.</span></li>
+                    <li class="mov-doclist__item"><span class="mov-doclist__key">02</span><span>Acuerdo de reconocimiento de créditos académicos preaprobado.</span></li>
+                </ul>
+            </div>
+            <div class="mov-panel-doc" role="tabpanel" id="tpl-track-panel-3" aria-labelledby="tpl-track-tab-3" tabindex="0" data-tpl-track-panel="entrante-intl" hidden>
+                <h3 class="mov-panel-doc__title">Documentación · Estudiantes visitantes internacionales</h3>
+                <p class="mov-panel-doc__intro">Documentos remitidos por la oficina de relaciones internacionales de la universidad de origen.</p>
+                <ul class="mov-doclist">
+                    <li class="mov-doclist__item"><span class="mov-doclist__key">01</span><span>Carta oficial de nominación de la institución socia de origen.</span></li>
+                    <li class="mov-doclist__item"><span class="mov-doclist__key">02</span><span>Historial académico, copia de pasaporte, visado estudiantil y póliza de salud.</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!--
+      COMPONENT · RomanPillarTabs (pestañas oscuras numeradas en romano)
+      Origen : landings/gala-orgullo-unphu-2026/index.html
+      CSS    : gala-orgullo.css → .gol-pill-list, .gol-pill, .gol-panel
+      JS     : landing-template.js → initPillarTabs() (clic + flechas/Home/End)
+      Uso    : explorar ejes temáticos, capítulos o pilares conmemorativos
+    -->
+    <div class="tpl-doc" id="c18" data-doc>
+        <span class="tpl-doc__id">18</span>
+        <span class="tpl-doc__name">RomanPillarTabs</span>
+        <code class="tpl-doc__src">gala-orgullo.css · .gol-pill-list + .gol-panel</code>
+    </div>
+    <div class="gol-page py-12">
+        <div class="gol-wrap" data-tpl-pillars data-component="RomanPillarTabs">
+            <div class="gol-pill-list" role="tablist" aria-label="Pilares conmemorativos (demo)">
+                <button type="button" class="gol-pill is-selected" role="tab" id="tpl-gol-tab-0" aria-selected="true" aria-controls="tpl-gol-panel-0" tabindex="0" data-tpl-pillar="0">
+                    <span class="gol-pill__numeral">I</span>
+                    <span>Excelencia con Evidencia</span>
+                </button>
+                <button type="button" class="gol-pill" role="tab" id="tpl-gol-tab-1" aria-selected="false" aria-controls="tpl-gol-panel-1" tabindex="-1" data-tpl-pillar="1">
+                    <span class="gol-pill__numeral">II</span>
+                    <span>Humanismo Sostenible</span>
+                </button>
+                <button type="button" class="gol-pill" role="tab" id="tpl-gol-tab-2" aria-selected="false" aria-controls="tpl-gol-panel-2" tabindex="-1" data-tpl-pillar="2">
+                    <span class="gol-pill__numeral">III</span>
+                    <span>Innovación con Propósito</span>
+                </button>
+            </div>
+            <div class="gol-panel" role="tabpanel" id="tpl-gol-panel-0" aria-labelledby="tpl-gol-tab-0" tabindex="0" data-tpl-pillar-panel="0">
+                <div class="gol-panel__intro">
+                    <p class="gol-panel__summary">Trayectorias respaldadas por logros científicos, clínicos, académicos o técnicos verificables de impacto nacional e internacional.</p>
+                    <p class="gol-panel__presenter">Pilar I · Reconocimiento institucional</p>
+                </div>
+            </div>
+            <div class="gol-panel" role="tabpanel" id="tpl-gol-panel-1" aria-labelledby="tpl-gol-tab-1" tabindex="0" data-tpl-pillar-panel="1" hidden>
+                <div class="gol-panel__intro">
+                    <p class="gol-panel__summary">Ejercicio profesional orientado a la dignidad humana, la protección ambiental y la reducción de brechas sociales.</p>
+                    <p class="gol-panel__presenter">Pilar II · Compromiso ético y social</p>
+                </div>
+            </div>
+            <div class="gol-panel" role="tabpanel" id="tpl-gol-panel-2" aria-labelledby="tpl-gol-tab-2" tabindex="0" data-tpl-pillar-panel="2" hidden>
+                <div class="gol-panel__intro">
+                    <p class="gol-panel__summary">Soluciones creativas, tecnológicas y empresariales que modernizan sectores productivos con sentido humano.</p>
+                    <p class="gol-panel__presenter">Pilar III · Transformación y futuro</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--
+      COMPONENT · InstitutionalFooter (footer compartido de micrositio)
+      Origen : micrositios/internacionalizacion/js/micrositio-internacionalizacion.js
+      CSS    : micrositio-internacionalizacion.css → .intl-footer
+      JS     : micrositio-internacionalizacion.js monta [data-intl-footer] (aquí prerenderizado)
+      Uso    : pie institucional únicamente en micrositios autónomos que no heredan el shell principal
+    -->
+    <div class="tpl-doc" id="c19" data-doc>
+        <span class="tpl-doc__id">19</span>
+        <span class="tpl-doc__name">InstitutionalFooter</span>
+        <code class="tpl-doc__src">micrositio-internacionalizacion.css · .intl-footer</code>
+    </div>
+    <div class="intl-page">
+        <footer class="intl-footer" data-component="InstitutionalFooter">
+            <div class="intl-wrap intl-footer__inner">
+                <div>
+                    <img class="intl-footer__logo" src="../shared/images/logo-unphu-60-aniversario.png" alt="Universidad Nacional Pedro Henríquez Ureña — 60 aniversario" width="220" height="72" loading="lazy"/>
+                    <p class="mt-4 text-sm leading-relaxed">Universidad Nacional Pedro Henríquez Ureña</p>
+                </div>
+                <div>
+                    <h2 class="intl-footer__title">Contacto UNPHU</h2>
+                    <ul class="intl-footer__list">
+                        <li class="intl-footer__item">
+                            <span class="material-symbols-outlined" aria-hidden="true">phone</span>
+                            <a class="intl-footer__link" href="tel:+18095626601">(809) 562-6601</a>
+                        </li>
+                        <li class="intl-footer__item">
+                            <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+                            <a class="intl-footer__link" href="mailto:info@unphu.edu.do">info@unphu.edu.do</a>
+                        </li>
+                        <li class="intl-footer__item">
+                            <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+                            <span>Av. John F. Kennedy Km 7½<br/>Santo Domingo, República Dominicana</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="intl-footer__title">Micrositio</h2>
+                    <ul class="intl-footer__list">
+                        <li class="intl-footer__item">
+                            <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+                            <a class="intl-footer__link" href="#g-heroes">Portada del micrositio</a>
+                        </li>
+                        <li class="intl-footer__item">
+                            <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+                            <a class="intl-footer__link" href="#g-search">Destinos y convenios</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="intl-wrap intl-footer__bottom">
+                <p>© 2026 Universidad Nacional Pedro Henríquez Ureña.</p>
+            </div>
+        </footer>
+    </div>
+
 
     <!-- ══════════════════════════════════════════════════════════════════
       GRUPO C · CONTENIDO
@@ -487,8 +987,8 @@
       JS     : animations.js → data-stagger-container / data-stagger
       Uso    : 3 a 6 beneficios con icono
     -->
-    <div class="tpl-doc" id="c11" data-doc>
-        <span class="tpl-doc__id">11</span>
+    <div class="tpl-doc" id="c20" data-doc>
+        <span class="tpl-doc__id">20</span>
         <span class="tpl-doc__name">FeatureGrid</span>
         <code class="tpl-doc__src">Tailwind + global.css · .card-hover</code>
     </div>
@@ -534,8 +1034,8 @@
       JS     : animations.js → data-stagger
       Uso    : requisitos, condiciones o pasos breves (6 tarjetas cortas)
     -->
-    <div class="tpl-doc" id="c12" data-doc>
-        <span class="tpl-doc__id">12</span>
+    <div class="tpl-doc" id="c21" data-doc>
+        <span class="tpl-doc__id">21</span>
         <span class="tpl-doc__name">GlassCardGrid</span>
         <code class="tpl-doc__src">global.css · .requisitos-glass-section + .glass-card</code>
     </div>
@@ -578,8 +1078,8 @@
       JS     : animations.js → data-stagger
       Uso    : explicar un compromiso o enfoque y su impacto por público
     -->
-    <div class="tpl-doc" id="c13" data-doc>
-        <span class="tpl-doc__id">13</span>
+    <div class="tpl-doc" id="c22" data-doc>
+        <span class="tpl-doc__id">22</span>
         <span class="tpl-doc__name">IntroBenefits</span>
         <code class="tpl-doc__src">acreditacion.css · .acr-benefit</code>
     </div>
@@ -628,8 +1128,8 @@
       JS     : —
       Uso    : descripción extensa de un programa
     -->
-    <div class="tpl-doc" id="c14" data-doc>
-        <span class="tpl-doc__id">14</span>
+    <div class="tpl-doc" id="c23" data-doc>
+        <span class="tpl-doc__id">23</span>
         <span class="tpl-doc__name">TextChecklist</span>
         <code class="tpl-doc__src">Tailwind + global.css (type-*)</code>
     </div>
@@ -674,8 +1174,8 @@
       JS     : —
       Uso    : destacar ventajas junto a un logo, imagen o dato de aliado
     -->
-    <div class="tpl-doc" id="c15" data-doc>
-        <span class="tpl-doc__id">15</span>
+    <div class="tpl-doc" id="c24" data-doc>
+        <span class="tpl-doc__id">24</span>
         <span class="tpl-doc__name">SplitPanel</span>
         <code class="tpl-doc__src">Tailwind (shadow-premium, rounded-4xl)</code>
     </div>
@@ -749,8 +1249,8 @@
       JS     : animations.js → data-animate-number + data-target (contador)
       Uso    : trayectoria, cifras institucionales, resultados
     -->
-    <div class="tpl-doc" id="c16" data-doc>
-        <span class="tpl-doc__id">16</span>
+    <div class="tpl-doc" id="c25" data-doc>
+        <span class="tpl-doc__id">25</span>
         <span class="tpl-doc__name">StatsBand</span>
         <code class="tpl-doc__src">acreditacion.css · .acr-stats</code>
     </div>
@@ -788,8 +1288,8 @@
       JS     : animations.js → data-timeline-item (añade .is-active al entrar en viewport)
       Uso    : procesos de 3 a 5 pasos ordenados
     -->
-    <div class="tpl-doc" id="c17" data-doc>
-        <span class="tpl-doc__id">17</span>
+    <div class="tpl-doc" id="c26" data-doc>
+        <span class="tpl-doc__id">26</span>
         <span class="tpl-doc__name">ProcessTimeline</span>
         <code class="tpl-doc__src">Tailwind · data-timeline-item</code>
     </div>
@@ -841,8 +1341,8 @@
       JS     : —
       Uso    : describir instalaciones, servicios o áreas con un panel de apoyo
     -->
-    <div class="tpl-doc" id="c18" data-doc>
-        <span class="tpl-doc__id">18</span>
+    <div class="tpl-doc" id="c27" data-doc>
+        <span class="tpl-doc__id">27</span>
         <span class="tpl-doc__name">InfoPanelList</span>
         <code class="tpl-doc__src">Tailwind + global.css (type-*)</code>
     </div>
@@ -899,8 +1399,8 @@
       JS     : —
       Uso    : remate de una sección con una idea fuerza
     -->
-    <div class="tpl-doc" id="c19" data-doc>
-        <span class="tpl-doc__id">19</span>
+    <div class="tpl-doc" id="c28" data-doc>
+        <span class="tpl-doc__id">28</span>
         <span class="tpl-doc__name">HighlightBanner</span>
         <code class="tpl-doc__src">Tailwind + global.css (type-*)</code>
     </div>
@@ -920,8 +1420,8 @@
       JS     : landing-template.js → initCarousel()
       Uso    : mostrar muchas tarjetas cortas sin alargar la página
     -->
-    <div class="tpl-doc" id="c20" data-doc>
-        <span class="tpl-doc__id">20</span>
+    <div class="tpl-doc" id="c29" data-doc>
+        <span class="tpl-doc__id">29</span>
         <span class="tpl-doc__name">Carousel</span>
         <code class="tpl-doc__src">global.css · .requisitos-carousel</code>
     </div>
@@ -972,6 +1472,491 @@
         </div>
     </section>
 
+    <!--
+      COMPONENT · DualUnits + RouteBanner (dos unidades complementarias + ruta)
+      Origen : landings/mipymes/index.html
+      CSS    : mipymes.css → .mpy-units, .mpy-unit, .mpy-check-list, .mpy-route
+      JS     : —
+      Uso    : comparar dos programas o unidades que trabajan articuladas
+    -->
+    <div class="tpl-doc" id="c30" data-doc>
+        <span class="tpl-doc__id">30</span>
+        <span class="tpl-doc__name">DualUnits + RouteBanner</span>
+        <code class="tpl-doc__src">mipymes.css · .mpy-units + .mpy-route</code>
+    </div>
+    <div class="mpy-page py-12 bg-background">
+        <div class="mpy-wrap" data-component="DualUnits">
+            <div class="mpy-units">
+                <article class="mpy-unit mpy-unit--emprende">
+                    <div class="mpy-unit__top">
+                        <span class="mpy-icon mpy-icon--blue" aria-hidden="true"><span class="material-symbols-outlined">rocket_launch</span></span>
+                        <span class="mpy-badge mpy-badge--blue">Etapa temprana</span>
+                    </div>
+                    <h3 class="mpy-unit__title">UNPHU Emprende</h3>
+                    <p class="mpy-unit__desc">Promoción de cultura emprendedora, validación de ideas e incubación de proyectos universitarios.</p>
+                    <ul class="mpy-check-list">
+                        <li><span class="mpy-check mpy-check--blue" aria-hidden="true"><span class="material-symbols-outlined">check</span></span>Estudiantes de grado y postgrado</li>
+                        <li><span class="mpy-check mpy-check--blue" aria-hidden="true"><span class="material-symbols-outlined">check</span></span>Egresados, docentes e investigadores</li>
+                    </ul>
+                </article>
+                <article class="mpy-unit mpy-unit--mipymes">
+                    <div class="mpy-unit__top">
+                        <span class="mpy-icon mpy-icon--green" aria-hidden="true"><span class="material-symbols-outlined">apartment</span></span>
+                        <span class="mpy-badge">Consolidación</span>
+                    </div>
+                    <h3 class="mpy-unit__title">Centro MIPYMES UNPHU</h3>
+                    <p class="mpy-unit__desc">Asesoría técnica, financiera, comercial y transformación digital mediante alianza MICM—UNPHU.</p>
+                    <ul class="mpy-check-list">
+                        <li><span class="mpy-check mpy-check--green" aria-hidden="true"><span class="material-symbols-outlined">check</span></span>Micro, pequeñas y medianas empresas</li>
+                        <li><span class="mpy-check mpy-check--green" aria-hidden="true"><span class="material-symbols-outlined">check</span></span>Empresas familiares y asociaciones</li>
+                    </ul>
+                </article>
+            </div>
+            <div class="mpy-route">
+                <span class="mpy-icon mpy-icon--blue" aria-hidden="true"><span class="material-symbols-outlined">lightbulb</span></span>
+                <p class="mpy-route__text">Tu idea nace en UNPHU Emprende y crece con el Centro MIPYMES UNPHU</p>
+            </div>
+        </div>
+    </div>
+
+    <!--
+      COMPONENT · PhotoBentoGrid (mosaico fotográfico de áreas)
+      Origen : micrositios/unete-unphu/index.html
+      CSS    : unete-unphu.css → .une-bento, .une-tile--photo, .une-tile--wide
+      JS     : —
+      Uso    : mostrar áreas, facultades o líneas de trabajo con impacto visual
+    -->
+    <div class="tpl-doc" id="c31" data-doc>
+        <span class="tpl-doc__id">31</span>
+        <span class="tpl-doc__name">PhotoBentoGrid</span>
+        <code class="tpl-doc__src">unete-unphu.css · .une-bento + .une-tile--photo</code>
+    </div>
+    <div class="une-page">
+        <section class="une-section une-section--paper" data-component="PhotoBentoGrid">
+            <div class="une-wrap">
+                <div class="une-bento">
+                    <article class="une-tile une-tile--photo une-tile--wide">
+                        <img src="../micrositios/unete-unphu/images/conversacion.jpg" alt="Conversación de equipo en la universidad" loading="lazy"/>
+                        <div class="une-tile__shade"></div>
+                        <p class="une-tile__label">El espacio donde tu talento puede hacer la diferencia.</p>
+                    </article>
+                    <article class="une-tile une-tile--photo">
+                        <img src="../micrositios/unete-unphu/images/aula-magna.jpg" alt="Sesión académica universitaria" loading="lazy"/>
+                        <div class="une-tile__shade"></div>
+                        <p class="une-tile__label">Académica / Docencia universitaria</p>
+                    </article>
+                    <article class="une-tile une-tile--photo">
+                        <img src="../micrositios/unete-unphu/images/equipo.jpg" alt="Equipo trabajando con tecnología" loading="lazy"/>
+                        <div class="une-tile__shade"></div>
+                        <p class="une-tile__label">Tecnología y Sistemas</p>
+                    </article>
+                    <article class="une-tile une-tile--photo">
+                        <img src="../micrositios/unete-unphu/images/taller.jpg" alt="Taller colaborativo" loading="lazy"/>
+                        <div class="une-tile__shade"></div>
+                        <p class="une-tile__label">Mercadeo y Comunicaciones</p>
+                    </article>
+                    <article class="une-tile une-tile--photo">
+                        <img src="../micrositios/unete-unphu/images/campus-urbano.jpg" alt="Campus universitario" loading="lazy"/>
+                        <div class="une-tile__shade"></div>
+                        <p class="une-tile__label">Administración y Gestión</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!--
+      COMPONENT · ManifestoSplit + ValuesBand (manifiesto editorial + franja de valores)
+      Origen : micrositios/unete-unphu/index.html
+      CSS    : unete-unphu.css → .une-manifest, .une-prose, .une-values, .une-value
+      JS     : —
+      Uso    : propósito institucional con cita destacada y pilares culturales
+    -->
+    <div class="tpl-doc" id="c32" data-doc>
+        <span class="tpl-doc__id">32</span>
+        <span class="tpl-doc__name">ManifestoSplit + ValuesBand</span>
+        <code class="tpl-doc__src">unete-unphu.css · .une-manifest + .une-values</code>
+    </div>
+    <div class="une-page">
+        <section class="une-section une-section--white" data-component="ManifestoSplit">
+            <div class="une-wrap une-manifest">
+                <div class="une-manifest__frame">
+                    <img src="../micrositios/bienestar-estudiantil/images/web/biblioteca.jpg" alt="Biblioteca universitaria" loading="lazy"/>
+                    <p class="une-manifest__quote">Tu talento. Nuestro propósito. Juntos construimos el futuro.</p>
+                </div>
+                <div>
+                    <h2 class="une-section__title">Construye tu futuro. Sé parte de UNPHU.</h2>
+                    <div class="une-prose mt-5">
+                        <p>En la Universidad Nacional Pedro Henríquez Ureña creemos que nuestro talento humano es uno de los pilares fundamentales para el cumplimiento de nuestra misión educativa y social.</p>
+                        <p>Buscamos personas comprometidas, íntegras, innovadoras y orientadas a la excelencia que deseen crecer junto a nuestra comunidad universitaria.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="une-values">
+            <article class="une-value"><strong>Comprometidas</strong><span>Con la educación y con la comunidad universitaria.</span></article>
+            <article class="une-value"><strong>Íntegras</strong><span>Personas que cuidan la confianza institucional.</span></article>
+            <article class="une-value"><strong>Innovadoras</strong><span>Dispuestas a aportar ideas y asumir nuevos retos.</span></article>
+            <article class="une-value"><strong>Excelencia</strong><span>Orientadas a formar profesionales que transformen la sociedad.</span></article>
+        </div>
+    </div>
+
+    <!--
+      COMPONENT · SpeechCards (citas de discursos con lectura completa en <dialog>)
+      Origen : landings/gala-orgullo-unphu-2026/index.html
+      CSS    : gala-orgullo.css → .gol-speech-grid, .gol-speech
+      JS     : landing-template.js → initSpeechDialog() abre #tpl-gol-dialog desde <template>
+      Uso    : mensajes de autoridades, discursos o cartas institucionales extensas
+    -->
+    <div class="tpl-doc" id="c33" data-doc>
+        <span class="tpl-doc__id">33</span>
+        <span class="tpl-doc__name">SpeechCards</span>
+        <code class="tpl-doc__src">gala-orgullo.css · .gol-speech-grid + .gol-speech</code>
+    </div>
+    <div class="gol-page py-12">
+        <div class="gol-wrap" data-component="SpeechCards">
+            <div class="gol-speech-grid">
+                <article class="gol-speech">
+                    <span class="gol-speech__icon" aria-hidden="true"><span class="material-symbols-outlined">format_quote</span></span>
+                    <h3>Arq. Miguel Fiallo Calderón</h3>
+                    <p class="gol-speech__role">Rector de la Universidad Nacional Pedro Henríquez Ureña</p>
+                    <p class="gol-speech__excerpt">«La Universidad va como van sus egresados».</p>
+                    <button type="button" class="gol-btn gol-btn--primary gol-speech__open" data-gol-speech="demo-rector" aria-haspopup="dialog">
+                        Leer discurso
+                        <span class="material-symbols-outlined" aria-hidden="true">article</span>
+                    </button>
+                </article>
+                <article class="gol-speech">
+                    <span class="gol-speech__icon" aria-hidden="true"><span class="material-symbols-outlined">format_quote</span></span>
+                    <h3>Lic. Rosa Milagros Abreu Debord</h3>
+                    <p class="gol-speech__role">Presidenta de la Fundación Universitaria Dominicana Pedro Henríquez Ureña</p>
+                    <p class="gol-speech__excerpt">«Esta es su casa. Esta es nuestra historia. Y queremos seguir construyéndola juntos.»</p>
+                    <button type="button" class="gol-btn gol-btn--primary gol-speech__open" data-gol-speech="demo-fundacion" aria-haspopup="dialog">
+                        Leer discurso
+                        <span class="material-symbols-outlined" aria-hidden="true">article</span>
+                    </button>
+                </article>
+            </div>
+            <template id="gol-speech-source-demo-rector" data-title="Arq. Miguel Fiallo Calderón" data-role="Rector de la Universidad Nacional Pedro Henríquez Ureña">
+                <p>Celebramos sesenta años de historia académica, institucional y humana al servicio de la República Dominicana. Una historia que adquiere su verdadero significado en el aporte de las generaciones que han contribuido al desarrollo de nuestro país.</p>
+                <p>Nuestro modelo educativo se sustenta en el humanismo sostenible: entendemos que el progreso técnico y económico solo es verdadero desarrollo cuando respeta la dignidad humana, protege nuestros recursos naturales y reduce las brechas sociales.</p>
+                <p>Nadie camina solo, si su universidad camina con él.</p>
+            </template>
+            <template id="gol-speech-source-demo-fundacion" data-title="Lic. Rosa Milagros Abreu Debord" data-role="Presidenta de la Fundación Universitaria Dominicana Pedro Henríquez Ureña">
+                <p>Proteger una universidad no significa solamente sostener sus finanzas. Significa defender sus principios, preservar su identidad, cuidar su patrimonio y garantizar que las generaciones que vienen encuentren abiertas las mismas puertas de oportunidades.</p>
+                <p>Esta es su casa. Esta es nuestra historia. Y queremos seguir construyéndola juntos.</p>
+            </template>
+        </div>
+    </div>
+
+    <!--
+      COMPONENT · HorizontalProcess + Alert (pasos horizontales con flechas y aviso)
+      Origen : landings/talento-unphu/index.html
+      CSS    : talento-unphu.css → .tal-process, .tal-alert
+      JS     : animations.js → data-timeline-item / data-stagger
+      Uso    : procesos de inscripción, admisión o reserva en 3–4 pasos cortos
+    -->
+    <div class="tpl-doc" id="c34" data-doc>
+        <span class="tpl-doc__id">34</span>
+        <span class="tpl-doc__name">HorizontalProcess + Alert</span>
+        <code class="tpl-doc__src">talento-unphu.css · .tal-process + .tal-alert</code>
+    </div>
+    <div class="tal-page py-12 bg-background">
+        <div class="tal-wrap" data-component="HorizontalProcess">
+            <div class="max-w-4xl mx-auto">
+                <div class="tal-process">
+                    <article class="tal-process__step">
+                        <span class="tal-process__num">1</span>
+                        <h3 class="tal-process__title">Registro</h3>
+                        <p class="type-body-sm type-body--muted">Completa el formulario en línea</p>
+                    </article>
+                    <span class="tal-process__arrow" aria-hidden="true"><span class="material-symbols-outlined">arrow_forward</span></span>
+                    <article class="tal-process__step">
+                        <span class="tal-process__num">2</span>
+                        <h3 class="tal-process__title">Revisión</h3>
+                        <p class="type-body-sm type-body--muted">Validación de requisitos</p>
+                    </article>
+                    <span class="tal-process__arrow" aria-hidden="true"><span class="material-symbols-outlined">arrow_forward</span></span>
+                    <article class="tal-process__step">
+                        <span class="tal-process__num">3</span>
+                        <h3 class="tal-process__title">Confirmación</h3>
+                        <p class="type-body-sm type-body--muted">Asignación oficial de espacio</p>
+                    </article>
+                </div>
+                <div class="tal-alert">
+                    <span class="material-symbols-outlined" aria-hidden="true">info</span>
+                    <p><strong>Importante:</strong> La participación queda formalizada al recibir el correo de confirmación de la unidad coordinadora.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--
+      COMPONENT · ServiceBlocks: Steps + Table + Note (bloques de página de servicio)
+      Origen : micrositios/bienestar-estudiantil/js/landing-bienestar-servicios.js
+      CSS    : bienestar-estudiantil.css → .bst-steps, .bst-table-wrap, .bst-table, .bst-note
+      JS     : —
+      Uso    : páginas internas con procedimientos paso a paso, tablas comparativas y avisos
+    -->
+    <div class="tpl-doc" id="c35" data-doc>
+        <span class="tpl-doc__id">35</span>
+        <span class="tpl-doc__name">ServiceSteps + Table + Note</span>
+        <code class="tpl-doc__src">bienestar-estudiantil.css · .bst-steps + .bst-table + .bst-note</code>
+    </div>
+    <div class="bie-page py-12 bg-background">
+        <div class="bie-wrap space-y-8" data-component="ServiceBlocks">
+            <ol class="bst-steps">
+                <li class="bst-steps__item">
+                    <span class="bst-steps__num">1</span>
+                    <div>
+                        <p class="bst-steps__title">Solicita orientación inicial</p>
+                        <p class="bst-steps__text">Agenda una entrevista individual presencial o virtual desde el formulario del decanato.</p>
+                    </div>
+                </li>
+                <li class="bst-steps__item">
+                    <span class="bst-steps__num">2</span>
+                    <div>
+                        <p class="bst-steps__title">Plan de acompañamiento</p>
+                        <p class="bst-steps__text">Definimos contigo las sesiones, tutorías o talleres según tu momento académico.</p>
+                    </div>
+                </li>
+            </ol>
+
+            <div class="bst-table-wrap">
+                <table class="bst-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Servicio</th>
+                            <th scope="col">Modalidad</th>
+                            <th scope="col">Horario de atención</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Orientación y Vida Estudiantil</th>
+                            <td>Presencial y virtual</td>
+                            <td>Lunes a viernes, 8:00 a. m. – 5:00 p. m.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Unidad de Progreso Académico (UPA)</th>
+                            <td>Tutorías individuales y grupales</td>
+                            <td>Según disponibilidad académica</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <aside class="bst-note bst-note--info">
+                <h3 class="bst-note__title">Confidencialidad institucional</h3>
+                <p>Toda consulta individual es gratuita para estudiantes activos y se maneja bajo estricta reserva profesional.</p>
+            </aside>
+        </div>
+    </div>
+
+    <!--
+      COMPONENT · FaqAccordion (acordeón accesible de preguntas frecuentes)
+      Origen : micrositios/bienestar-estudiantil/js/micrositio-bienestar-estudiantil.js
+      CSS    : bienestar-estudiantil.css → .bst-faq, .bst-faq__item, .is-open
+      JS     : landing-template.js → initFaqAccordions() (una respuesta abierta a la vez)
+      Uso    : resolver dudas frecuentes manteniendo limpia la altura de página
+    -->
+    <div class="tpl-doc" id="c36" data-doc>
+        <span class="tpl-doc__id">36</span>
+        <span class="tpl-doc__name">FaqAccordion</span>
+        <code class="tpl-doc__src">bienestar-estudiantil.css · .bst-faq</code>
+    </div>
+    <div class="bie-page py-12 bg-surface-container-lowest">
+        <div class="bie-wrap" data-component="FaqAccordion">
+            <div class="bst-faq bst-faq--center" data-tpl-faq>
+                <div class="bst-faq__item is-open">
+                    <h3>
+                        <button type="button" class="bst-faq__question" aria-expanded="true" aria-controls="tpl-faq-p1">
+                            <span id="tpl-faq-q1">¿Los servicios de orientación tienen algún costo adicional?</span>
+                            <span class="material-symbols-outlined bst-faq__chevron" aria-hidden="true">expand_more</span>
+                        </button>
+                    </h3>
+                    <div class="bst-faq__answer" id="tpl-faq-p1" role="region" aria-labelledby="tpl-faq-q1">
+                        No. Todos los servicios de orientación vocacional, apoyo emocional y tutorías académicas están incluidos para estudiantes activos de la UNPHU.
+                    </div>
+                </div>
+                <div class="bst-faq__item">
+                    <h3>
+                        <button type="button" class="bst-faq__question" aria-expanded="false" aria-controls="tpl-faq-p2">
+                            <span id="tpl-faq-q2">¿Necesito autorización de mi escuela para solicitar una cita?</span>
+                            <span class="material-symbols-outlined bst-faq__chevron" aria-hidden="true">expand_more</span>
+                        </button>
+                    </h3>
+                    <div class="bst-faq__answer" id="tpl-faq-p2" role="region" aria-labelledby="tpl-faq-q2" hidden>
+                        No. Puedes solicitar tu cita directamente y recibirás confirmación a través de tu correo institucional.
+                    </div>
+                </div>
+                <div class="bst-faq__item">
+                    <h3>
+                        <button type="button" class="bst-faq__question" aria-expanded="false" aria-controls="tpl-faq-p3">
+                            <span id="tpl-faq-q3">¿Qué hago ante una urgencia emocional dentro del campus?</span>
+                            <span class="material-symbols-outlined bst-faq__chevron" aria-hidden="true">expand_more</span>
+                        </button>
+                    </h3>
+                    <div class="bst-faq__answer" id="tpl-faq-p3" role="region" aria-labelledby="tpl-faq-q3" hidden>
+                        Las emergencias psicológicas se atienden sin cita previa en el Edificio 8, primera planta, o activando el protocolo de emergencia.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--
+      COMPONENT · AutoplayAlliesCarousel (carrusel responsive de logos con autoplay)
+      Origen : landings/inclusion/index.html
+      CSS    : inclusion.css → .inc-allies-carousel, .inc-ally-card
+      JS     : landing-template.js → initAlliesCarousels() (1/2/3 visibles + pausa en hover)
+      Uso    : mostrar instituciones aliadas, acreditadoras o convenios
+    -->
+    <div class="tpl-doc" id="c37" data-doc>
+        <span class="tpl-doc__id">37</span>
+        <span class="tpl-doc__name">AutoplayAlliesCarousel</span>
+        <code class="tpl-doc__src">inclusion.css · .inc-allies-carousel + .inc-ally-card</code>
+    </div>
+    <div class="inc-page py-12 bg-background">
+        <div class="inc-wrap" data-component="AutoplayAlliesCarousel">
+            <div class="inc-allies-carousel" data-allies-carousel data-carousel-interval="4500">
+                <button type="button" class="inc-allies-carousel__btn inc-allies-carousel__btn--prev" data-carousel-prev aria-label="Alianza anterior">
+                    <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+                </button>
+                <div class="inc-allies-carousel__viewport" data-carousel-viewport>
+                    <div class="inc-allies-carousel__track" data-carousel-track>
+                        <div class="inc-allies-carousel__slide">
+                            <article class="inc-ally-card">
+                                <img src="../landings/inclusion/images/alianzas/CAID-LOGOS-EN-PNG_Mesa-de-trabajo-1.png" alt="Logo de CAID" width="220" height="88" loading="lazy"/>
+                                <h3 class="inc-ally-card__name">CAID</h3>
+                            </article>
+                        </div>
+                        <div class="inc-allies-carousel__slide">
+                            <article class="inc-ally-card">
+                                <img src="../landings/inclusion/images/alianzas/conadis.png" alt="Logo de CONADIS" width="220" height="88" loading="lazy"/>
+                                <h3 class="inc-ally-card__name">CONADIS</h3>
+                            </article>
+                        </div>
+                        <div class="inc-allies-carousel__slide">
+                            <article class="inc-ally-card">
+                                <img src="../landings/inclusion/images/alianzas/abraza.png" alt="Logo de Abraza" width="220" height="88" loading="lazy"/>
+                                <h3 class="inc-ally-card__name">Abraza</h3>
+                            </article>
+                        </div>
+                        <div class="inc-allies-carousel__slide">
+                            <article class="inc-ally-card">
+                                <img src="../landings/inclusion/images/alianzas/adosid.png" alt="Logo de ADOSID" width="220" height="88" loading="lazy"/>
+                                <h3 class="inc-ally-card__name">ADOSID</h3>
+                            </article>
+                        </div>
+                        <div class="inc-allies-carousel__slide">
+                            <article class="inc-ally-card">
+                                <img src="../landings/inclusion/images/alianzas/aspire-logo.svg" alt="Logo de ASPIRE" width="220" height="88" loading="lazy"/>
+                                <h3 class="inc-ally-card__name">ASPIRE</h3>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="inc-allies-carousel__btn inc-allies-carousel__btn--next" data-carousel-next aria-label="Siguiente alianza">
+                    <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!--
+      COMPONENT · InfographicSnapCarousel (visor de láminas con scroll-snap, leyenda y puntos)
+      Origen : landings/banco-nacional-de-cerebros/index.html
+      CSS    : template.css → .bnc-carousel
+      JS     : landing-template.js → initSnapCarousels() (flechas, puntos, teclado y leyenda viva)
+      Uso    : galerías educativas, infografías científicas o presentaciones paso a paso
+    -->
+    <div class="tpl-doc" id="c38" data-doc>
+        <span class="tpl-doc__id">38</span>
+        <span class="tpl-doc__name">InfographicSnapCarousel</span>
+        <code class="tpl-doc__src">template.css · .bnc-carousel</code>
+    </div>
+    <div class="tpl-demo">
+        <div class="bnc-carousel" data-bnc-carousel aria-roledescription="carrusel" aria-label="Infografías científicas (demo)" data-component="InfographicSnapCarousel">
+            <p class="bnc-eyebrow">INFOGRAFÍAS DE DIVULGACIÓN</p>
+            <div class="bnc-carousel__frame">
+                <ul class="bnc-carousel__track" tabindex="0">
+                    <li class="bnc-carousel__slide" aria-roledescription="diapositiva" aria-label="1 de 4">
+                        <img src="../landings/banco-nacional-de-cerebros/images/infografias/infografia-01.png" alt="Partes del cerebro y sus funciones" width="1024" height="629" loading="lazy"/>
+                    </li>
+                    <li class="bnc-carousel__slide" aria-roledescription="diapositiva" aria-label="2 de 4">
+                        <img src="../landings/banco-nacional-de-cerebros/images/infografias/infografia-02.png" alt="Conexiones neuronales y transmisión de impulsos" width="1024" height="629" loading="lazy"/>
+                    </li>
+                    <li class="bnc-carousel__slide" aria-roledescription="diapositiva" aria-label="3 de 4">
+                        <img src="../landings/banco-nacional-de-cerebros/images/infografias/infografia-03.png" alt="Enfermedad de Parkinson: síntomas e indicadores" width="1024" height="629" loading="lazy"/>
+                    </li>
+                    <li class="bnc-carousel__slide" aria-roledescription="diapositiva" aria-label="4 de 4">
+                        <img src="../landings/banco-nacional-de-cerebros/images/infografias/infografia-06.png" alt="Alzheimer: etapas y divulgación científica" width="1024" height="629" loading="lazy"/>
+                    </li>
+                </ul>
+                <button type="button" class="bnc-carousel__arrow bnc-carousel__arrow--prev" aria-label="Infografía anterior">
+                    <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+                </button>
+                <button type="button" class="bnc-carousel__arrow bnc-carousel__arrow--next" aria-label="Infografía siguiente">
+                    <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+                </button>
+            </div>
+            <div class="bnc-carousel__footer">
+                <p class="bnc-carousel__caption" aria-live="polite">Partes del cerebro y sus funciones</p>
+                <div class="bnc-carousel__dots">
+                    <button type="button" class="bnc-carousel__dot" aria-label="Ir a la infografía 1" aria-current="true"></button>
+                    <button type="button" class="bnc-carousel__dot" aria-label="Ir a la infografía 2"></button>
+                    <button type="button" class="bnc-carousel__dot" aria-label="Ir a la infografía 3"></button>
+                    <button type="button" class="bnc-carousel__dot" aria-label="Ir a la infografía 4"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--
+      COMPONENT · DarkSplitProgram (panel oscuro de programa en alianza)
+      Origen : landings/inclusion/index.html
+      CSS    : inclusion.css → .inc-pei, .inc-pei__panel, .inc-pei__ally
+      JS     : —
+      Uso    : destacar un programa insignia en co-ejecución con aliados externos
+    -->
+    <div class="tpl-doc" id="c39" data-doc>
+        <span class="tpl-doc__id">39</span>
+        <span class="tpl-doc__name">DarkSplitProgram</span>
+        <code class="tpl-doc__src">inclusion.css · .inc-pei</code>
+    </div>
+    <div class="inc-page">
+        <section class="inc-pei py-12" data-component="DarkSplitProgram">
+            <div class="inc-wrap">
+                <div class="inc-pei__panel p-8 md:p-12">
+                    <div class="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+                        <div>
+                            <h2 class="type-section-title type-section-title--light mb-4">Programa de Empleo Inclusivo (PEI)</h2>
+                            <p class="type-body-lg type-body--light mb-6">
+                                Iniciativa interinstitucional que capacita, forma y abre espacios de prácticas y empleo para jóvenes adultos con neurodiversidad y discapacidad.
+                            </p>
+                            <div class="rounded-2xl bg-white/10 border border-white/10 p-5">
+                                <p class="type-label type-label--wide text-white/70 mb-2">Propósito</p>
+                                <p class="type-body-md text-white">Ofrecer formación universitaria inclusiva, autonomía e integración laboral.</p>
+                            </div>
+                        </div>
+                        <div class="grid gap-3">
+                            <article class="inc-pei__ally">
+                                <img class="inc-pei__ally-logo" src="../landings/inclusion/images/alianzas/abraza.png" alt="Logo de Abraza" width="180" height="68" loading="lazy"/>
+                                <p class="inc-pei__ally-desc">Consultores en responsabilidad social</p>
+                            </article>
+                            <article class="inc-pei__ally">
+                                <img class="inc-pei__ally-logo" src="../shared/images/logo-unphu-60-aniversario.png" alt="Logo UNPHU 60 aniversario" width="180" height="68" loading="lazy"/>
+                                <p class="inc-pei__ally-desc">Universidad Nacional Pedro Henríquez Ureña</p>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
     <!-- ══════════════════════════════════════════════════════════════════
       GRUPO D · BÚSQUEDA Y FILTROS
     ═══════════════════════════════════════════════════════════════════ -->
@@ -985,8 +1970,8 @@
       Nota   : usa type="text" (no "search") para evitar los estilos agresivos
                del plugin forms de Tailwind CDN
     -->
-    <div class="tpl-doc" id="c21" data-doc>
-        <span class="tpl-doc__id">21</span>
+    <div class="tpl-doc" id="c40" data-doc>
+        <span class="tpl-doc__id">40</span>
         <span class="tpl-doc__name">SearchLight</span>
         <code class="tpl-doc__src">template.css · .tpl-search</code>
     </div>
@@ -1005,7 +1990,7 @@
             />
         </form>
         <p id="tpl-search-result" class="type-body-sm type-body--muted text-center mt-3" aria-live="polite" hidden></p>
-        <p class="tpl-demo__hint">Escribe aquí para filtrar el listado del componente 25.</p>
+        <p class="tpl-demo__hint">Escribe aquí para filtrar el listado del componente 46.</p>
     </div>
 
     <!--
@@ -1015,8 +2000,8 @@
       JS     : landing-bolsa-de-empleo.js (filtrado + orden)
       Uso    : listados con varios criterios simultáneos
     -->
-    <div class="tpl-doc" id="c22" data-doc>
-        <span class="tpl-doc__id">22</span>
+    <div class="tpl-doc" id="c41" data-doc>
+        <span class="tpl-doc__id">41</span>
         <span class="tpl-doc__name">MultiFieldSearchBar</span>
         <code class="tpl-doc__src">bolsa-de-empleo.css · .job-search-bar</code>
     </div>
@@ -1057,8 +2042,8 @@
       JS     : landing-template.js → initFilters() (demo) / landing-bolsa-de-empleo.js (real)
       Uso    : filtros rápidos de una sola dimensión + orden
     -->
-    <div class="tpl-doc" id="c23" data-doc>
-        <span class="tpl-doc__id">23</span>
+    <div class="tpl-doc" id="c42" data-doc>
+        <span class="tpl-doc__id">42</span>
         <span class="tpl-doc__name">FilterPills + Sort</span>
         <code class="tpl-doc__src">bolsa-de-empleo.css · .job-filter-pill</code>
     </div>
@@ -1088,8 +2073,8 @@
       JS     : landing-template.js → initFilters() (demo) / landing-acreditacion.js (real)
       Uso    : filtrar un grid por categoría; el chip activo lleva degradado
     -->
-    <div class="tpl-doc" id="c24" data-doc>
-        <span class="tpl-doc__id">24</span>
+    <div class="tpl-doc" id="c43" data-doc>
+        <span class="tpl-doc__id">43</span>
         <span class="tpl-doc__name">FilterChips</span>
         <code class="tpl-doc__src">acreditacion.css · .acr-filter</code>
     </div>
@@ -1101,6 +2086,89 @@
             <button type="button" class="acr-filter" data-filter="medicina" aria-pressed="false">Medicina</button>
         </div>
     </div>
+
+    <!--
+      COMPONENT · DirectorySearch + Sort (buscador sin acentos + selector de orden)
+      Origen : index.html + shared/js/directorio.js
+      CSS    : directorio.css → .dir-search, .dir-sort
+      JS     : landing-template.js → initDirectoryDemo() filtra y ordena DirectoryCardGrid
+      Uso    : directorios de páginas, portales de recursos o catálogos con orden temporal/alfabético
+    -->
+    <div class="tpl-doc" id="c44" data-doc>
+        <span class="tpl-doc__id">44</span>
+        <span class="tpl-doc__name">DirectorySearch + Sort</span>
+        <code class="tpl-doc__src">directorio.css · .dir-search + .dir-sort</code>
+    </div>
+    <div class="tpl-demo">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-end" data-component="DirectorySearch">
+            <form class="dir-search flex-1" role="search" aria-label="Buscar en directorio (demo)" onsubmit="return false;">
+                <span class="material-symbols-outlined dir-search__icon" aria-hidden="true">search</span>
+                <input type="search" id="tpl-dir-search" class="dir-search__input" placeholder="Filtra las tarjetas de directorio (ej. movilidad, bienestar...)" autocomplete="off" aria-label="Buscar tarjeta de ejemplo"/>
+            </form>
+            <div class="dir-sort">
+                <label for="tpl-dir-sort">Organizar</label>
+                <select id="tpl-dir-sort" aria-label="Organizar tarjetas de ejemplo">
+                    <option value="recent">Más recientes</option>
+                    <option value="alpha-asc">Alfabético A–Z</option>
+                    <option value="alpha-desc">Alfabético Z–A</option>
+                </select>
+            </div>
+        </div>
+        <p id="tpl-dir-count" class="mt-3 text-sm text-[#40493d]" aria-live="polite">3 elementos de demostración</p>
+    </div>
+
+    <!--
+      COMPONENT · DestinationsFilterMap (filtros por público/select + mapa y tabla)
+      Origen : micrositios/internacionalizacion/movilidad.html
+      CSS    : movilidad.css → .mov-filters, .mov-field, .mov-map, .mov-destination-table
+      JS     : landing-template.js → initDestinationsDemo() (con datos ficticios de demostración)
+      Uso    : explorar convenios, sedes o destinos geográficos filtrables
+    -->
+    <div class="tpl-doc" id="c45" data-doc>
+        <span class="tpl-doc__id">45</span>
+        <span class="tpl-doc__name">DestinationsFilterMap</span>
+        <code class="tpl-doc__src">movilidad.css · .mov-filters + .mov-map + .mov-destination-table</code>
+    </div>
+    <div class="intl-page py-12 bg-surface-container-lowest">
+        <div class="intl-wrap" data-tpl-destinations data-component="DestinationsFilterMap">
+            <div class="mov-tabs mb-5" role="group" aria-label="Filtrar destinos de ejemplo por público">
+                <button type="button" class="mov-tab" aria-pressed="true" data-tpl-dest-audience="todos">
+                    <span class="material-symbols-outlined" aria-hidden="true">groups</span>Todos
+                </button>
+                <button type="button" class="mov-tab" aria-pressed="false" data-tpl-dest-audience="estudiantes">
+                    <span class="material-symbols-outlined" aria-hidden="true">school</span>Estudiantes
+                </button>
+                <button type="button" class="mov-tab" aria-pressed="false" data-tpl-dest-audience="docentes">
+                    <span class="material-symbols-outlined" aria-hidden="true">co_present</span>Docentes
+                </button>
+            </div>
+            <div class="mov-filters">
+                <div class="mov-field">
+                    <label class="mov-field__label" for="tpl-dest-country">País (demo)</label>
+                    <select id="tpl-dest-country">
+                        <option value="todos">Todos los países</option>
+                        <option value="España">España</option>
+                        <option value="Colombia">Colombia</option>
+                        <option value="República Dominicana">República Dominicana</option>
+                    </select>
+                </div>
+                <div class="mov-field">
+                    <label class="mov-field__label" for="tpl-dest-agreement">Tipo de convenio (demo)</label>
+                    <select id="tpl-dest-agreement">
+                        <option value="todos">Todos los convenios</option>
+                        <option value="Bilateral">Bilateral</option>
+                        <option value="Red MOVENI">Red MOVENI</option>
+                    </select>
+                </div>
+            </div>
+            <div class="grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+                <div class="mov-map" data-tpl-dest-map role="group" aria-label="Mapa de demostración"></div>
+                <div data-tpl-dest-table aria-live="polite"></div>
+            </div>
+            <p class="tpl-demo__hint">Nota: registros de ejemplo para probar el componente; en Movilidad los destinos reales permanecen pendientes de validación oficial.</p>
+        </div>
+    </div>
+
 
     <!-- ══════════════════════════════════════════════════════════════════
       GRUPO E · LISTADOS Y TARJETAS
@@ -1114,8 +2182,8 @@
       JS     : landing-template.js → renderGrid() + INITIAL_VISIBLE + data-action="load-more"
       Uso    : listado alimentado por datos (MOCK_ITEMS → fetch/CMS/API)
     -->
-    <div class="tpl-doc" id="c25" data-doc>
-        <span class="tpl-doc__id">25</span>
+    <div class="tpl-doc" id="c46" data-doc>
+        <span class="tpl-doc__id">46</span>
         <span class="tpl-doc__name">ResourceGrid</span>
         <code class="tpl-doc__src">template.css · .tpl-grid + .tpl-card</code>
     </div>
@@ -1149,8 +2217,8 @@
       JS     : landing-documentacion.js (render, búsqueda, ver/descargar, toast)
       Uso    : documentos agrupados por categoría, 4 por fila en desktop
     -->
-    <div class="tpl-doc" id="c26" data-doc>
-        <span class="tpl-doc__id">26</span>
+    <div class="tpl-doc" id="c47" data-doc>
+        <span class="tpl-doc__id">47</span>
         <span class="tpl-doc__name">CategorySection + DocCard</span>
         <code class="tpl-doc__src">documentacion.css · .doc-category + .doc-card</code>
     </div>
@@ -1218,8 +2286,8 @@
       JS     : landing-bolsa-de-empleo.js (render + paginación)
       Uso    : listado de vacantes u oportunidades, 3 por fila en desktop
     -->
-    <div class="tpl-doc" id="c27" data-doc>
-        <span class="tpl-doc__id">27</span>
+    <div class="tpl-doc" id="c48" data-doc>
+        <span class="tpl-doc__id">48</span>
         <span class="tpl-doc__name">JobCard</span>
         <code class="tpl-doc__src">bolsa-de-empleo.css · .job-card</code>
     </div>
@@ -1283,8 +2351,8 @@
       JS     : landing-template.js → initPaginationDemo() / landing-bolsa-de-empleo.js (real)
       Uso    : listados largos con páginas (alternativa a «Cargar más»)
     -->
-    <div class="tpl-doc" id="c28" data-doc>
-        <span class="tpl-doc__id">28</span>
+    <div class="tpl-doc" id="c49" data-doc>
+        <span class="tpl-doc__id">49</span>
         <span class="tpl-doc__name">Pagination</span>
         <code class="tpl-doc__src">bolsa-de-empleo.css · .job-pagination</code>
     </div>
@@ -1311,8 +2379,8 @@
       JS     : lo inserta el render cuando no hay resultados
       Uso    : listado vacío o búsqueda sin coincidencias
     -->
-    <div class="tpl-doc" id="c29" data-doc>
-        <span class="tpl-doc__id">29</span>
+    <div class="tpl-doc" id="c50" data-doc>
+        <span class="tpl-doc__id">50</span>
         <span class="tpl-doc__name">EmptyState</span>
         <code class="tpl-doc__src">bolsa-de-empleo.css · .job-empty-state</code>
     </div>
@@ -1330,8 +2398,8 @@
       JS     : landing-acreditacion.js (filtros + apertura de modal)
       Nota   : la clase .acr-cat--[categoria] define --acr-cat y pinta borde y badge
     -->
-    <div class="tpl-doc" id="c30" data-doc>
-        <span class="tpl-doc__id">30</span>
+    <div class="tpl-doc" id="c51" data-doc>
+        <span class="tpl-doc__id">51</span>
         <span class="tpl-doc__name">AccreditationCard</span>
         <code class="tpl-doc__src">acreditacion.css · .acr-card + .acr-cat--*</code>
     </div>
@@ -1393,8 +2461,319 @@
                 </span>
             </article>
         </div>
-        <p class="tpl-demo__hint">Haz clic en una tarjeta para abrir el modal del componente 43.</p>
+        <p class="tpl-demo__hint">Haz clic en una tarjeta para abrir el modal del componente 78.</p>
     </div>
+
+    <!--
+      COMPONENT · DirectoryCardGrid (tarjetas del directorio con insignias de color)
+      Origen : index.html + shared/js/directorio.js
+      CSS    : directorio.css → .dir-grid, .dir-card, .dir-badge--*
+      JS     : landing-template.js → conectado al buscador DirectorySearch + Sort
+      Uso    : portales índice que agrupan múltiples landings o micrositios
+    -->
+    <div class="tpl-doc" id="c52" data-doc>
+        <span class="tpl-doc__id">52</span>
+        <span class="tpl-doc__name">DirectoryCardGrid</span>
+        <code class="tpl-doc__src">directorio.css · .dir-grid + .dir-card</code>
+    </div>
+    <div class="tpl-demo">
+        <div id="tpl-dir-grid" class="dir-grid" data-component="DirectoryCardGrid"></div>
+        <p id="tpl-dir-empty" class="dir-empty" hidden>No hay elementos con ese criterio.</p>
+    </div>
+
+    <!--
+      COMPONENT · EditorialFeatureCard (tarjeta con foto, resumen y modal «Leer más»)
+      Origen : micrositios/bienestar-estudiantil/js/landing-bienestar-estudiantil.js
+      CSS    : bienestar-estudiantil.css → .bst-feature--media, .bst-more
+      JS     : landing-template.js → [data-bst-detail-demo] abre texto completo en .bie-modal
+      Uso    : resumir textos institucionales largos sin recortar la información oficial
+    -->
+    <div class="tpl-doc" id="c53" data-doc>
+        <span class="tpl-doc__id">53</span>
+        <span class="tpl-doc__name">EditorialFeatureCard</span>
+        <code class="tpl-doc__src">bienestar-estudiantil.css · .bst-feature--media</code>
+    </div>
+    <div class="bie-page py-12 bg-surface-container-lowest">
+        <div class="bie-wrap" data-component="EditorialFeatureCard">
+            <div class="bst-grid bst-grid--3">
+                <article class="bst-feature bst-feature--media">
+                    <figure class="bst-feature__media">
+                        <img class="bst-photo" src="../micrositios/bienestar-estudiantil/images/IMG_1520.JPG.jpeg" alt="Estudiantes conversando en el campus" loading="lazy"/>
+                    </figure>
+                    <div class="bst-feature__body">
+                        <span class="bst-feature__icon"><span class="material-symbols-outlined" aria-hidden="true">hearing</span></span>
+                        <h3 class="bst-feature__title">Te escuchamos y orientamos</h3>
+                        <p class="bst-feature__text">Espacio confidencial de escucha activa para acompañarte en decisiones académicas y personales…</p>
+                        <button type="button" class="bst-more" data-bst-detail-demo="escucha" aria-haspopup="dialog">
+                            Leer más
+                            <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+                        </button>
+                    </div>
+                </article>
+                <article class="bst-feature bst-feature--media">
+                    <figure class="bst-feature__media">
+                        <img class="bst-photo" src="../micrositios/bienestar-estudiantil/images/IMG_1530.JPG.jpeg" alt="Tutoría entre estudiantes" loading="lazy"/>
+                    </figure>
+                    <div class="bst-feature__body">
+                        <span class="bst-feature__icon"><span class="material-symbols-outlined" aria-hidden="true">school</span></span>
+                        <h3 class="bst-feature__title">Progreso académico (UPA)</h3>
+                        <p class="bst-feature__text">Tutorías entre pares, hábitos de estudio y seguimiento psicopedagógico personalizado…</p>
+                        <button type="button" class="bst-more" data-bst-detail-demo="upa" aria-haspopup="dialog">
+                            Leer más
+                            <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+                        </button>
+                    </div>
+                </article>
+                <article class="bst-feature bst-feature--media">
+                    <figure class="bst-feature__media">
+                        <img class="bst-photo" src="../micrositios/bienestar-estudiantil/images/web/bienestar.jpg" alt="Actividad de bienestar universitario" loading="lazy"/>
+                    </figure>
+                    <div class="bst-feature__body">
+                        <span class="bst-feature__icon"><span class="material-symbols-outlined" aria-hidden="true">favorite</span></span>
+                        <h3 class="bst-feature__title">Formación Vida Integral</h3>
+                        <p class="bst-feature__text">Talleres y experiencias co-curriculares enfocadas en salud integral, liderazgo y ciudadanía…</p>
+                        <button type="button" class="bst-more" data-bst-detail-demo="vida" aria-haspopup="dialog">
+                            Leer más
+                            <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!--
+      COMPONENT · AuthorityProfileCard (ficha de autoridad con monograma)
+      Origen : micrositios/bienestar-estudiantil/js/landing-bienestar-servicios.js
+      CSS    : bienestar-estudiantil.css → .bst-lead-card
+      JS     : [data-bst-detail-demo] opcional para abrir semblanza completa
+      Uso    : presentar autoridades o coordinadores cuando no se dispone de retrato oficial uniforme
+    -->
+    <div class="tpl-doc" id="c54" data-doc>
+        <span class="tpl-doc__id">54</span>
+        <span class="tpl-doc__name">AuthorityProfileCard</span>
+        <code class="tpl-doc__src">bienestar-estudiantil.css · .bst-lead-card</code>
+    </div>
+    <div class="bie-page py-12 bg-background">
+        <div class="bie-wrap" data-component="AuthorityProfileCard">
+            <div class="bst-grid bst-grid--2">
+                <article class="bst-lead-card">
+                    <span class="bst-lead-card__avatar" aria-hidden="true">BE</span>
+                    <div>
+                        <h3 class="bst-lead-card__name">Dirección o Decanato</h3>
+                        <p class="bst-lead-card__role">Unidad Académica o Administrativa · UNPHU</p>
+                        <button type="button" class="bst-more" data-bst-detail-demo="autoridad" aria-haspopup="dialog">
+                            Ver trayectoria
+                            <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+                        </button>
+                        <ul class="bst-lead-card__contact">
+                            <li><a href="mailto:info@unphu.edu.do"><span class="material-symbols-outlined" aria-hidden="true">mail</span>info@unphu.edu.do</a></li>
+                            <li><a href="tel:+18095626601"><span class="material-symbols-outlined" aria-hidden="true">call</span>809-562-6601 · ext. 1122</a></li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!--
+      COMPONENT · ScientificTeam + Committees (comités + tarjetas de investigadores solapadas)
+      Origen : landings/banco-nacional-de-cerebros/index.html
+      CSS    : template.css → .bnc-groups, .bnc-group, .bnc-team, .bnc-team__card
+      JS     : —
+      Uso    : equipos de investigación, cuerpos docentes, comités científicos o bioéticos
+    -->
+    <div class="tpl-doc" id="c55" data-doc>
+        <span class="tpl-doc__id">55</span>
+        <span class="tpl-doc__name">ScientificTeam + Committees</span>
+        <code class="tpl-doc__src">template.css · .bnc-groups + .bnc-team</code>
+    </div>
+    <div class="py-12 bg-[#f3f3ee]">
+        <div class="max-w-6xl mx-auto px-6 space-y-10" data-component="ScientificTeam">
+            <div class="bnc-groups">
+                <article class="bnc-group">
+                    <span class="bnc-group__icon"><span class="material-symbols-outlined" aria-hidden="true">groups</span></span>
+                    <h3 class="bnc-group__title">Grupo de Investigación</h3>
+                    <p class="bnc-group__text">Docentes, investigadores asociados, estudiantes de grado y postgrado dedicados a líneas prioritarias.</p>
+                </article>
+                <article class="bnc-group">
+                    <span class="bnc-group__icon"><span class="material-symbols-outlined" aria-hidden="true">biotech</span></span>
+                    <h3 class="bnc-group__title">Comité Científico</h3>
+                    <p class="bnc-group__text">Especialistas responsables de evaluar protocolos, calidad metodológica y pertinencia académica.</p>
+                </article>
+                <article class="bnc-group">
+                    <span class="bnc-group__icon"><span class="material-symbols-outlined" aria-hidden="true">balance</span></span>
+                    <h3 class="bnc-group__title">Comité de Bioética</h3>
+                    <p class="bnc-group__text">Vela por el cumplimiento ético, la confidencialidad y las normativas nacionales e internacionales.</p>
+                </article>
+            </div>
+
+            <div class="bnc-team">
+                <article class="bnc-team__card group">
+                    <div class="bnc-team__photo">
+                        <img src="../landings/banco-nacional-de-cerebros/images/dra-daisy-acosta.jpg" alt="Dra. Daisy Acosta" width="374" height="300" loading="lazy" class="transition-transform duration-300 group-hover:scale-105"/>
+                    </div>
+                    <div class="bnc-team__profile">
+                        <p class="bnc-team__role">Directora BNC-UNPHU</p>
+                        <p class="bnc-team__name">Dra. Daisy Acosta</p>
+                    </div>
+                </article>
+                <article class="bnc-team__card group">
+                    <div class="bnc-team__photo">
+                        <img src="../landings/banco-nacional-de-cerebros/images/dr-jose-felipe-guillen-sarita.jpg" alt="Dr. José Felipe Guillén Sarita" width="374" height="300" loading="lazy" class="transition-transform duration-300 group-hover:scale-105"/>
+                    </div>
+                    <div class="bnc-team__profile">
+                        <p class="bnc-team__role">Coordinador BNC-UNPHU</p>
+                        <p class="bnc-team__name">Dr. José Felipe Guillén Sarita</p>
+                    </div>
+                </article>
+                <article class="bnc-team__card group">
+                    <div class="bnc-team__photo">
+                        <img src="../landings/banco-nacional-de-cerebros/images/dr-jose-luna-muno.jpg" alt="Dr. José Luna Muño" width="374" height="300" loading="lazy" class="transition-transform duration-300 group-hover:scale-105"/>
+                    </div>
+                    <div class="bnc-team__profile">
+                        <p class="bnc-team__role">Director BioBanco Nacional de Demencias</p>
+                        <p class="bnc-team__name">Dr. José Luna Muño</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!--
+      COMPONENT · HonoreeCard + ProgramOrder (ficha de galardonado + orden protocolar)
+      Origen : landings/gala-orgullo-unphu-2026/js/landing-gala-orgullo.js
+      CSS    : gala-orgullo.css → .gol-honoree-grid, .gol-honoree, .gol-program
+      JS     : —
+      Uso    : premiaciones, reconocimientos a egresados, cátedras o programas de ceremonia
+    -->
+    <div class="tpl-doc" id="c56" data-doc>
+        <span class="tpl-doc__id">56</span>
+        <span class="tpl-doc__name">HonoreeCard + ProgramOrder</span>
+        <code class="tpl-doc__src">gala-orgullo.css · .gol-honoree + .gol-program</code>
+    </div>
+    <div class="gol-page py-12">
+        <div class="gol-wrap space-y-10" data-component="HonoreeCard">
+            <div class="gol-honoree-grid">
+                <article class="gol-honoree">
+                    <p class="gol-honoree__watermark" aria-hidden="true">1</p>
+                    <div class="gol-honoree__identity">
+                        <p class="gol-honoree__initials" aria-hidden="true">DA</p>
+                        <p class="gol-honoree__index">Galardonado 01</p>
+                    </div>
+                    <h3 class="gol-honoree__name">Dra. Daisy Acosta</h3>
+                    <p class="gol-honoree__desc">Investigadora en neurociencias y psicogeriatría, referente internacional en el estudio de las demencias.</p>
+                    <div class="gol-honoree__meta">
+                        <span class="gol-tag"><span class="material-symbols-outlined" aria-hidden="true">workspace_premium</span>Excelencia con Evidencia</span>
+                    </div>
+                </article>
+                <article class="gol-honoree">
+                    <p class="gol-honoree__watermark" aria-hidden="true">2</p>
+                    <div class="gol-honoree__identity">
+                        <p class="gol-honoree__initials" aria-hidden="true">RB</p>
+                        <p class="gol-honoree__index">Galardonado 02</p>
+                    </div>
+                    <h3 class="gol-honoree__name">Rafael Blanco</h3>
+                    <p class="gol-honoree__desc">Liderazgo empresarial y turístico comprometido con el desarrollo sostenible de la República Dominicana.</p>
+                    <div class="gol-honoree__meta">
+                        <span class="gol-tag"><span class="material-symbols-outlined" aria-hidden="true">workspace_premium</span>Legado Vivo</span>
+                        <span class="gol-tag gol-tag--speaker"><span class="material-symbols-outlined" aria-hidden="true">campaign</span>Palabras de la noche</span>
+                    </div>
+                </article>
+            </div>
+
+            <ol class="gol-program">
+                <li class="gol-program__pillar">
+                    <span class="gol-program__mark" aria-hidden="true">I</span>
+                    <div class="gol-program__card">
+                        <div class="gol-program__head">
+                            <h3 class="gol-program__title">Excelencia con Evidencia</h3>
+                        </div>
+                        <p class="gol-program__presenter">Entrega: Autoridades académicas UNPHU</p>
+                        <ol class="gol-program__people">
+                            <li><span class="gol-program__num">1</span><span>Dra. Daisy Acosta</span></li>
+                            <li><span class="gol-program__num">2</span><span>Dr. José Joaquín Puello</span></li>
+                        </ol>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </div>
+
+    <!--
+      COMPONENT · VacancyOpeningList (filas editoriales numeradas de vacantes)
+      Origen : micrositios/unete-unphu/js/landing-unete-unphu.js
+      CSS    : unete-unphu.css → .une-openings, .une-opening, .une-pill
+      JS     : —
+      Uso    : listados limpios de convocatorias, puestos internos o licitaciones
+    -->
+    <div class="tpl-doc" id="c57" data-doc>
+        <span class="tpl-doc__id">57</span>
+        <span class="tpl-doc__name">VacancyOpeningList</span>
+        <code class="tpl-doc__src">unete-unphu.css · .une-openings + .une-opening</code>
+    </div>
+    <div class="une-page">
+        <section class="une-section une-section--white" data-component="VacancyOpeningList">
+            <div class="une-wrap">
+                <div class="une-openings">
+                    <a class="une-opening" href="#g-detail">
+                        <span class="une-opening__index">01</span>
+                        <span>
+                            <span class="une-pill">Activa</span>
+                            <h3>Coordinador(a) Académico</h3>
+                            <p>Académica / Docencia universitaria</p>
+                        </span>
+                        <span class="une-btn une-btn--line">Ver puesto <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
+                    </a>
+                    <a class="une-opening" href="#g-detail">
+                        <span class="une-opening__index">02</span>
+                        <span>
+                            <span class="une-pill">Activa</span>
+                            <h3>Analista de Sistemas y Transformación Digital</h3>
+                            <p>Tecnología y Sistemas</p>
+                        </span>
+                        <span class="une-btn une-btn--line">Ver puesto <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!--
+      COMPONENT · PartnerLogoGrid (cuadrícula de universidades e instituciones socias)
+      Origen : micrositios/internacionalizacion/movilidad.html
+      CSS    : movilidad.css → .mov-grid--4, .mov-partner
+      JS     : —
+      Uso    : exhibir logos normalizados con enlace externo verificado
+    -->
+    <div class="tpl-doc" id="c58" data-doc>
+        <span class="tpl-doc__id">58</span>
+        <span class="tpl-doc__name">PartnerLogoGrid</span>
+        <code class="tpl-doc__src">movilidad.css · .mov-partner</code>
+    </div>
+    <div class="intl-page py-12 bg-background">
+        <div class="intl-wrap" data-component="PartnerLogoGrid">
+            <div class="mov-grid mov-grid--4">
+                <a class="mov-partner" href="https://www.unibe.edu.do" target="_blank" rel="noreferrer">
+                    <div class="mov-partner__logo"><img src="../micrositios/internacionalizacion/images/universidades-socias/unibe.svg" alt="Logo UNIBE" loading="lazy"/></div>
+                    <span class="mov-partner__name">UNIBE</span>
+                </a>
+                <a class="mov-partner" href="https://www.intec.edu.do" target="_blank" rel="noreferrer">
+                    <div class="mov-partner__logo"><img src="../micrositios/internacionalizacion/images/universidades-socias/intec.png" alt="Logo INTEC" loading="lazy"/></div>
+                    <span class="mov-partner__name">INTEC</span>
+                </a>
+                <a class="mov-partner" href="https://www.pucmm.edu.do" target="_blank" rel="noreferrer">
+                    <div class="mov-partner__logo"><img src="../micrositios/internacionalizacion/images/universidades-socias/pucmm.png" alt="Logo PUCMM" loading="lazy"/></div>
+                    <span class="mov-partner__name">PUCMM</span>
+                </a>
+                <a class="mov-partner" href="https://unapec.edu.do" target="_blank" rel="noreferrer">
+                    <div class="mov-partner__logo"><img src="../micrositios/internacionalizacion/images/universidades-socias/unapec.png" alt="Logo UNAPEC" loading="lazy"/></div>
+                    <span class="mov-partner__name">UNAPEC</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
 
     <!-- ══════════════════════════════════════════════════════════════════
       GRUPO F · PÁGINA DE DETALLE
@@ -1412,9 +2791,9 @@
               COMPONENT · JobDetailHeader
               CSS : bolsa-de-empleo.css → .job-detail-header
             -->
-            <div class="tpl-doc" id="c31" data-doc>
-                <span class="tpl-doc__id">31</span>
-                <span class="tpl-doc__name">DetailHeader</span>
+            <div class="tpl-doc" id="c59" data-doc>
+        <span class="tpl-doc__id">59</span>
+        <span class="tpl-doc__name">DetailHeader</span>
                 <code class="tpl-doc__src">bolsa-de-empleo.css · .job-detail-header</code>
             </div>
             <header class="job-detail-header" data-component="JobDetailHeader">
@@ -1442,9 +2821,9 @@
               COMPONENT · JobQuickInfo
               CSS : bolsa-de-empleo.css → .job-quick-info (hasta 6 columnas en desktop)
             -->
-            <div class="tpl-doc" id="c32" data-doc>
-                <span class="tpl-doc__id">32</span>
-                <span class="tpl-doc__name">QuickInfoGrid</span>
+            <div class="tpl-doc" id="c60" data-doc>
+        <span class="tpl-doc__id">60</span>
+        <span class="tpl-doc__name">QuickInfoGrid</span>
                 <code class="tpl-doc__src">bolsa-de-empleo.css · .job-quick-info</code>
             </div>
             <div class="job-quick-info" data-component="JobQuickInfo">
@@ -1487,9 +2866,9 @@
                       CSS : bolsa-de-empleo.css → .job-detail-section, .job-responsibilities,
                             .job-skill-tags, .job-languages
                     -->
-                    <div class="tpl-doc" id="c33" data-doc>
-                        <span class="tpl-doc__id">33</span>
-                        <span class="tpl-doc__name">DetailSection</span>
+                    <div class="tpl-doc" id="c61" data-doc>
+        <span class="tpl-doc__id">61</span>
+        <span class="tpl-doc__name">DetailSection</span>
                         <code class="tpl-doc__src">bolsa-de-empleo.css · .job-detail-section</code>
                     </div>
                     <section class="job-detail-section" data-component="JobDescription">
@@ -1544,9 +2923,9 @@
                       COMPONENT · JobSidebarCard
                       CSS : bolsa-de-empleo.css → .job-sidebar-card
                     -->
-                    <div class="tpl-doc" id="c34" data-doc>
-                        <span class="tpl-doc__id">34</span>
-                        <span class="tpl-doc__name">SidebarCard</span>
+                    <div class="tpl-doc" id="c62" data-doc>
+        <span class="tpl-doc__id">62</span>
+        <span class="tpl-doc__name">SidebarCard</span>
                         <code class="tpl-doc__src">bolsa-de-empleo.css · .job-sidebar-card</code>
                     </div>
                     <div class="job-sidebar-card" data-component="AcademicProfileCard">
@@ -1571,9 +2950,9 @@
                       COMPONENT · JobCompensationCard
                       CSS : bolsa-de-empleo.css → .job-compensation-card (degradado verde)
                     -->
-                    <div class="tpl-doc" id="c35" data-doc>
-                        <span class="tpl-doc__id">35</span>
-                        <span class="tpl-doc__name">CompensationCard</span>
+                    <div class="tpl-doc" id="c63" data-doc>
+        <span class="tpl-doc__id">63</span>
+        <span class="tpl-doc__name">CompensationCard</span>
                         <code class="tpl-doc__src">bolsa-de-empleo.css · .job-compensation-card</code>
                     </div>
                     <div class="job-compensation-card" data-component="CompensationCard">
@@ -1594,9 +2973,9 @@
                       CSS : bolsa-de-empleo.css → .job-apply-card
                       JS  : landing-template.js → initCopy() (utils.copyToClipboard)
                     -->
-                    <div class="tpl-doc" id="c36" data-doc>
-                        <span class="tpl-doc__id">36</span>
-                        <span class="tpl-doc__name">ApplyCard</span>
+                    <div class="tpl-doc" id="c64" data-doc>
+        <span class="tpl-doc__id">64</span>
+        <span class="tpl-doc__name">ApplyCard</span>
                         <code class="tpl-doc__src">bolsa-de-empleo.css · .job-apply-card</code>
                     </div>
                     <div class="job-apply-card" data-component="ApplicationCard">
@@ -1618,10 +2997,281 @@
         </div>
     </section>
 
+    <!--
+      COMPONENT · VacancyDossier + ApplyAside (expediente descriptivo <dl> con estados pendientes)
+      Origen : micrositios/unete-unphu/vacante.html
+      CSS    : unete-unphu.css → .une-detail, .une-dossier, .une-pending, .une-apply-card
+      JS     : —
+      Uso    : fichas de puesto o trámite donde algunos campos pueden estar en preparación
+    -->
+    <div class="tpl-doc" id="c65" data-doc>
+        <span class="tpl-doc__id">65</span>
+        <span class="tpl-doc__name">VacancyDossier + ApplyAside</span>
+        <code class="tpl-doc__src">unete-unphu.css · .une-detail + .une-dossier + .une-apply-card</code>
+    </div>
+    <div class="une-page">
+        <section class="une-section une-section--white" data-component="VacancyDossier">
+            <div class="une-wrap une-detail">
+                <div class="une-dossier">
+                    <dl>
+                        <div><dt>Estado</dt><dd><span class="une-pill">Activa</span></dd></div>
+                        <div><dt>Área o departamento</dt><dd>Tecnología y Sistemas</dd></div>
+                        <div><dt>Modalidad</dt><dd>Presencial · Campus Santo Domingo</dd></div>
+                        <div><dt>Tipo de contratación</dt><dd><span class="une-pending">Información pendiente de Gestión Humana</span></dd></div>
+                        <div>
+                            <dt>Responsabilidades principales</dt>
+                            <dd>
+                                <ul>
+                                    <li>Acompañar el levantamiento funcional y mejora continua de plataformas académicas.</li>
+                                    <li>Coordinar pruebas de calidad, documentación técnica y soporte a unidades usuarias.</li>
+                                </ul>
+                            </dd>
+                        </div>
+                    </dl>
+                </div>
+                <aside class="une-apply-card">
+                    <h2>Postular a este puesto</h2>
+                    <p>La postulación se asocia directamente al código de la vacante activa.</p>
+                    <a class="une-btn une-btn--light" href="#g-forms">Completar postulación</a>
+                </aside>
+            </div>
+        </section>
+    </div>
+
+    <!--
+      COMPONENT · ProtocolDownloadPair + ScientificNote (descargas PDF + nota destacada)
+      Origen : landings/banco-nacional-de-cerebros/index.html
+      CSS    : template.css → .bnc-docs, .bnc-doc, .bnc-note
+      JS     : —
+      Uso    : bloques de documentación clínica, reglamentos o cartas descargables en PDF
+    -->
+    <div class="tpl-doc" id="c66" data-doc>
+        <span class="tpl-doc__id">66</span>
+        <span class="tpl-doc__name">ProtocolDownloadPair + Note</span>
+        <code class="tpl-doc__src">template.css · .bnc-docs + .bnc-note</code>
+    </div>
+    <div class="tpl-demo space-y-6" data-component="ProtocolDownloadPair">
+        <div class="bnc-docs">
+            <a class="bnc-doc" href="../landings/banco-nacional-de-cerebros/docs/carta-abierta-a-donantes-potenciales.pdf" download>
+                <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+                <span>Carta abierta a donantes potenciales (PDF)</span>
+            </a>
+            <a class="bnc-doc" href="../landings/banco-nacional-de-cerebros/docs/protocolo-de-datos-clinicos-para-donantes.pdf" download>
+                <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+                <span>Protocolo de datos clínicos (PDF)</span>
+            </a>
+        </div>
+        <div class="bnc-note">
+            <span class="material-symbols-outlined bnc-note__icon" aria-hidden="true">neurology</span>
+            <p class="bnc-note__text">«Comprender el cerebro es abrir nuevas posibilidades para la salud, la docencia científica y la calidad de vida.»</p>
+        </div>
+    </div>
+
     <!-- ══════════════════════════════════════════════════════════════════
-      GRUPO G · CONTACTO Y CTA
+      GRUPO G · FORMULARIOS INSTITUCIONALES
+      Patrones completos con validación accesible, máscaras, condicionales,
+      carga de PDF y aviso explícito cuando el backend está pendiente.
     ═══════════════════════════════════════════════════════════════════ -->
-    <p class="tpl-group" id="g-cta" data-doc>G · Contacto y CTA</p>
+    <p class="tpl-group" id="g-forms" data-doc>G · Formularios institucionales</p>
+
+    <!--
+      COMPONENT · AppointmentForm + UrgentAside (formulario en fieldsets + lateral de ayuda/urgencia)
+      Origen : micrositios/bienestar-estudiantil/solicitar-cita.html
+      CSS    : bienestar-estudiantil.css → .bst-form-layout, .bst-form, .bst-field, .bst-check, .bst-aside
+      JS     : forms.js + landing-template.js → initCatalogBieForm() (validación y aviso de simulación)
+      Uso    : solicitud de citas, referimientos académicos o atención a estudiantes
+    -->
+    <div class="tpl-doc" id="c67" data-doc>
+        <span class="tpl-doc__id">67</span>
+        <span class="tpl-doc__name">AppointmentForm + UrgentAside</span>
+        <code class="tpl-doc__src">bienestar-estudiantil.css · .bst-form-layout + .bst-form + .bst-aside</code>
+    </div>
+    <div class="bie-page py-12 bg-background">
+        <div class="bie-wrap bst-form-layout" data-component="AppointmentForm">
+            <form class="bst-form" data-tpl-bie-form novalidate>
+                <div class="bst-form__status" data-form-status role="status" aria-live="polite"></div>
+
+                <fieldset class="bst-form__group">
+                    <legend class="bst-form__legend">Datos del estudiante</legend>
+                    <div class="bst-form__grid bst-form__grid--2">
+                        <div class="bst-field bst-field--full">
+                            <label class="bst-field__label" for="tpl-cita-nombre">Nombre completo <span class="bst-field__required" aria-hidden="true">*</span></label>
+                            <input type="text" id="tpl-cita-nombre" name="nombre" required placeholder="Ej. María Fernanda Pérez"/>
+                        </div>
+                        <div class="bst-field">
+                            <label class="bst-field__label" for="tpl-cita-matricula">Matrícula <span class="bst-field__required" aria-hidden="true">*</span></label>
+                            <input type="text" id="tpl-cita-matricula" name="matricula" inputmode="numeric" required placeholder="Ej. 24-0192"/>
+                        </div>
+                        <div class="bst-field">
+                            <label class="bst-field__label" for="tpl-cita-correo">Correo institucional <span class="bst-field__required" aria-hidden="true">*</span></label>
+                            <input type="email" id="tpl-cita-correo" name="correo" required placeholder="usuario@unphu.edu.do"/>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="bst-form__group">
+                    <legend class="bst-form__legend">Detalle de la solicitud</legend>
+                    <div class="bst-form__grid bst-form__grid--2">
+                        <div class="bst-field">
+                            <label class="bst-field__label" for="tpl-cita-motivo">Motivo <span class="bst-field__required" aria-hidden="true">*</span></label>
+                            <select id="tpl-cita-motivo" name="motivo" required>
+                                <option value="">Selecciona una opción</option>
+                                <option value="orientacion-vocacional">Orientación vocacional</option>
+                                <option value="apoyo-emocional">Apoyo emocional</option>
+                                <option value="upa">Tutorías y progreso académico (UPA)</option>
+                            </select>
+                        </div>
+                        <div class="bst-field">
+                            <label class="bst-field__label" for="tpl-cita-modalidad">Modalidad <span class="bst-field__required" aria-hidden="true">*</span></label>
+                            <select id="tpl-cita-modalidad" name="modalidad" required>
+                                <option value="">Selecciona una opción</option>
+                                <option value="presencial">Presencial</option>
+                                <option value="virtual">Virtual</option>
+                            </select>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="bst-field bst-field--full">
+                    <label class="bst-check">
+                        <input type="checkbox" name="consentimiento" required/>
+                        <span>Autorizo a la unidad institucional a contactarme mediante los datos suministrados.</span>
+                    </label>
+                </div>
+
+                <div class="bst-form__actions">
+                    <button type="submit" class="bie-btn bie-btn--primary">
+                        Probar validación
+                        <span class="material-symbols-outlined" aria-hidden="true">send</span>
+                    </button>
+                </div>
+            </form>
+
+            <aside class="bst-aside">
+                <div class="bst-aside__card">
+                    <h3 class="bst-aside__title">Antes de solicitar</h3>
+                    <ul class="bst-aside__list">
+                        <li><span class="material-symbols-outlined" aria-hidden="true">location_on</span><span>Edificio 8, primera planta, contiguo a Registro.</span></li>
+                        <li><span class="material-symbols-outlined" aria-hidden="true">schedule</span><span>Lunes a viernes, 8:00 a. m. a 5:00 p. m.</span></li>
+                    </ul>
+                </div>
+                <div class="bst-aside__card bst-aside__card--urgent">
+                    <h3 class="bst-aside__title">¿Es una emergencia?</h3>
+                    <p class="bst-aside__text">No requiere cita previa ni formulario. Las emergencias se atienden de inmediato.</p>
+                    <p class="mt-4">
+                        <a class="bie-btn bie-btn--sm bie-btn--urgent" href="#g-overlays" data-bie-emergency-open>
+                            <span class="material-symbols-outlined" aria-hidden="true">emergency_home</span>
+                            Ver protocolo ahora
+                        </a>
+                    </p>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!--
+      COMPONENT · RecruitmentForm (máscara de cédula + condicionales + PDF 10 MB + clasificador en vivo)
+      Origen : micrositios/unete-unphu/postular.html + unete-unphu-formularios.js
+      CSS    : micrositio-unete-unphu.css → .une-form-layout, .une-form, .une-choices, .une-file, .une-receipt
+      JS     : landing-template.js → initCatalogUneForm() (formato 000-0000000-0, PDF y recibo vivo)
+      Uso    : postulaciones de Gestión Humana, becas o expedientes con documento adjunto
+    -->
+    <div class="tpl-doc" id="c68" data-doc>
+        <span class="tpl-doc__id">68</span>
+        <span class="tpl-doc__name">RecruitmentForm + CedulaMask + PdfUpload</span>
+        <code class="tpl-doc__src">micrositio-unete-unphu.css · .une-form + .une-file + .une-receipt</code>
+    </div>
+    <div class="une-page">
+        <section class="une-section" data-component="RecruitmentForm">
+            <div class="une-wrap une-form-layout">
+                <form class="une-form" data-tpl-une-form novalidate>
+                    <div class="une-status" data-une-status role="status" aria-live="polite"></div>
+
+                    <div class="une-note">
+                        <span class="material-symbols-outlined" aria-hidden="true">science</span>
+                        <p>Demostración interactiva: formatea la cédula automáticamente, despliega campos condicionales, valida PDF (máx. 10 MB) y actualiza la tarjeta lateral en tiempo real sin enviar ni almacenar datos personales.</p>
+                    </div>
+
+                    <fieldset class="une-form__group">
+                        <legend class="une-form__legend">Puesto y datos principales</legend>
+                        <div class="une-form__grid une-form__grid--2">
+                            <div class="une-field une-field--full">
+                                <label class="une-field__label" for="tpl-une-puesto">Puesto al que aplicas <span class="une-field__required">*</span></label>
+                                <select id="tpl-une-puesto" name="puesto" required>
+                                    <option value="">Selecciona una vacante</option>
+                                    <option value="Coordinador(a) Académico">Coordinador(a) Académico</option>
+                                    <option value="Analista de Sistemas">Analista de Sistemas</option>
+                                    <option value="Especialista de Gestión Humana">Especialista de Gestión Humana</option>
+                                </select>
+                            </div>
+                            <div class="une-field">
+                                <label class="une-field__label" for="tpl-une-nombre">Nombre completo <span class="une-field__required">*</span></label>
+                                <input id="tpl-une-nombre" name="nombre" type="text" required minlength="3" placeholder="Escribe tu nombre"/>
+                            </div>
+                            <div class="une-field">
+                                <label class="une-field__label" for="tpl-une-cedula">Cédula dominicana <span class="une-field__required">*</span></label>
+                                <input id="tpl-une-cedula" name="cedula" type="text" inputmode="numeric" placeholder="000-0000000-0" required/>
+                                <p class="une-field__hint">Escribe 11 dígitos: se formatea solo a 000-0000000-0.</p>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="une-form__group">
+                        <legend class="une-form__legend">Campos condicionales y archivo PDF</legend>
+                        <div class="une-field" data-une-group="familiares">
+                            <p class="une-field__label">¿Tiene familiares laborando en la UNPHU? <span class="une-field__required">*</span></p>
+                            <div class="une-choices">
+                                <label><input type="radio" name="familiares" value="no"/> No</label>
+                                <label><input type="radio" name="familiares" value="si"/> Sí (despliega campos)</label>
+                            </div>
+                            <p class="une-group-error" data-une-error></p>
+                        </div>
+                        <div class="une-form__grid une-form__grid--2 mt-4" data-tpl-une-family hidden>
+                            <div class="une-field">
+                                <label class="une-field__label" for="tpl-une-parentesco">Parentesco <span class="une-field__required">*</span></label>
+                                <input id="tpl-une-parentesco" name="parentesco" type="text"/>
+                            </div>
+                            <div class="une-field">
+                                <label class="une-field__label" for="tpl-une-familiar">Nombre del familiar <span class="une-field__required">*</span></label>
+                                <input id="tpl-une-familiar" name="nombreFamiliar" type="text"/>
+                            </div>
+                        </div>
+                        <div class="une-field mt-4">
+                            <label class="une-file" for="tpl-une-cv">
+                                <strong>Adjunta tu CV en PDF <span class="une-field__required">*</span></strong>
+                                <span class="une-field__hint" data-tpl-cv-label>Máximo 10 MB · Formato .pdf</span>
+                                <input id="tpl-une-cv" name="cv" type="file" accept=".pdf,application/pdf" required/>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <div class="une-field" data-une-group="consentimiento">
+                        <div class="une-consent">
+                            <input id="tpl-une-consent" name="consentimiento" type="checkbox" value="acepto" required/>
+                            <label for="tpl-une-consent">Acepto la Política de Privacidad para fines exclusivos de evaluación en esta demostración.</label>
+                        </div>
+                        <p class="une-group-error" data-une-error></p>
+                    </div>
+
+                    <div class="une-form__actions">
+                        <button class="une-btn une-btn--primary" type="submit">Simular postulación</button>
+                    </div>
+                </form>
+
+                <aside class="une-aside">
+                    <div class="une-receipt">
+                        <p class="une-receipt__label">Así se clasificaría en vivo</p>
+                        <p class="une-receipt__subject" data-tpl-une-subject>[Vacante] Puesto — Nombre</p>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+      GRUPO H · CONTACTO Y CTA
+    ═══════════════════════════════════════════════════════════════════ -->
+    <p class="tpl-group" id="g-cta" data-doc>H · Contacto y CTA</p>
 
     <!--
       COMPONENT · AcrContact (panel claro con tarjetas de contacto)
@@ -1630,8 +3280,8 @@
       JS     : animations.js → data-stagger
       Uso    : cierre de página con teléfono, correo y dirección
     -->
-    <div class="tpl-doc" id="c37" data-doc>
-        <span class="tpl-doc__id">37</span>
+    <div class="tpl-doc" id="c69" data-doc>
+        <span class="tpl-doc__id">69</span>
         <span class="tpl-doc__name">ContactCards</span>
         <code class="tpl-doc__src">acreditacion.css · .acr-contact</code>
     </div>
@@ -1679,8 +3329,8 @@
       JS     : —
       Uso    : contacto sobre fondo degradado oscuro
     -->
-    <div class="tpl-doc" id="c38" data-doc>
-        <span class="tpl-doc__id">38</span>
+    <div class="tpl-doc" id="c70" data-doc>
+        <span class="tpl-doc__id">70</span>
         <span class="tpl-doc__name">ContactGlassPanel</span>
         <code class="tpl-doc__src">Tailwind (backdrop-blur)</code>
     </div>
@@ -1723,8 +3373,8 @@
       JS     : —
       Uso    : contacto de programa con correo y teléfono
     -->
-    <div class="tpl-doc" id="c39" data-doc>
-        <span class="tpl-doc__id">39</span>
+    <div class="tpl-doc" id="c71" data-doc>
+        <span class="tpl-doc__id">71</span>
         <span class="tpl-doc__name">ContactPanelWhite</span>
         <code class="tpl-doc__src">Tailwind (shadow-premium)</code>
     </div>
@@ -1759,8 +3409,8 @@
       JS     : common.js → data-cta
       Uso    : llamada a la acción de cierre
     -->
-    <div class="tpl-doc" id="c40" data-doc>
-        <span class="tpl-doc__id">40</span>
+    <div class="tpl-doc" id="c72" data-doc>
+        <span class="tpl-doc__id">72</span>
         <span class="tpl-doc__name">CtaBanner</span>
         <code class="tpl-doc__src">global.css · .pattern-grid</code>
     </div>
@@ -1791,8 +3441,8 @@
       JS     : landing-documentacion.js → data-action="contact"
       Uso    : cierre discreto para páginas utilitarias
     -->
-    <div class="tpl-doc" id="c41" data-doc>
-        <span class="tpl-doc__id">41</span>
+    <div class="tpl-doc" id="c73" data-doc>
+        <span class="tpl-doc__id">73</span>
         <span class="tpl-doc__name">CtaStrip</span>
         <code class="tpl-doc__src">documentacion.css · .doc-cta</code>
     </div>
@@ -1813,8 +3463,8 @@
       JS     : forms.js (validación) o landing-[nombre].js
       Uso    : captura de correo para alertas
     -->
-    <div class="tpl-doc" id="c42" data-doc>
-        <span class="tpl-doc__id">42</span>
+    <div class="tpl-doc" id="c74" data-doc>
+        <span class="tpl-doc__id">74</span>
         <span class="tpl-doc__name">Newsletter</span>
         <code class="tpl-doc__src">bolsa-de-empleo.css · .job-newsletter</code>
     </div>
@@ -1841,10 +3491,138 @@
         </div>
     </section>
 
+    <!--
+      COMPONENT · EventInfoCards + ClosingBanner (tarjetas Lugar/Fecha/Horario + cierre de evento)
+      Origen : landings/talento-unphu/index.html
+      CSS    : talento-unphu.css → .tal-info-card, .tal-close
+      JS     : —
+      Uso    : ferias, congresos, jornadas o eventos presenciales con sede y horario definidos
+    -->
+    <div class="tpl-doc" id="c75" data-doc>
+        <span class="tpl-doc__id">75</span>
+        <span class="tpl-doc__name">EventInfoCards + ClosingBanner</span>
+        <code class="tpl-doc__src">talento-unphu.css · .tal-info-card + .tal-close</code>
+    </div>
+    <div class="tal-page">
+        <div class="py-10 bg-background">
+            <div class="tal-wrap grid gap-4 md:grid-cols-3" data-component="EventInfoCards">
+                <div class="tal-info-card">
+                    <span class="tal-info-card__icon" aria-hidden="true"><span class="material-symbols-outlined">location_on</span></span>
+                    <div><h3>Lugar</h3><p>Auditorio UNPHU</p></div>
+                </div>
+                <div class="tal-info-card">
+                    <span class="tal-info-card__icon" aria-hidden="true"><span class="material-symbols-outlined">calendar_month</span></span>
+                    <div><h3>Fecha</h3><p>24 de julio de 2026</p></div>
+                </div>
+                <div class="tal-info-card">
+                    <span class="tal-info-card__icon" aria-hidden="true"><span class="material-symbols-outlined">schedule</span></span>
+                    <div><h3>Horario</h3><p>9:00 a. m. – 7:00 p. m.</p></div>
+                </div>
+            </div>
+        </div>
+        <section class="tal-close py-14" data-component="EventClosingBanner">
+            <div class="tal-wrap">
+                <h2>El espacio donde las oportunidades encuentran a las personas correctas.</h2>
+                <p>Conecta a tu organización con estudiantes y egresados listos para aportar valor.</p>
+                <div class="tal-close__actions">
+                    <a class="tal-hero__btn type-btn" href="#g-forms">
+                        Confirmar participación
+                        <span class="material-symbols-outlined text-[1.15rem]" aria-hidden="true">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!--
+      COMPONENT · OfficeCards + PatternCta (directorio de oficinas por unidad + banner con patrón)
+      Origen : micrositios/bienestar-estudiantil/index.html
+      CSS    : bienestar-estudiantil.css → .bst-office, .bst-cta
+      JS     : —
+      Uso    : decanatos o direcciones con varias oficinas, extensiones y horarios
+    -->
+    <div class="tpl-doc" id="c76" data-doc>
+        <span class="tpl-doc__id">76</span>
+        <span class="tpl-doc__name">OfficeCards + PatternCta</span>
+        <code class="tpl-doc__src">bienestar-estudiantil.css · .bst-office + .bst-cta</code>
+    </div>
+    <div class="bie-page py-12 bg-surface-container-lowest">
+        <div class="bie-wrap space-y-10" data-component="OfficeCards">
+            <div class="bst-grid bst-grid--3">
+                <article class="bst-office">
+                    <h3 class="bst-office__title">Decanato de Bienestar Estudiantil</h3>
+                    <p class="bst-office__row"><span class="bst-office__label">Ubicación:</span> Edificio 8, primera planta</p>
+                    <p class="bst-office__row"><span class="bst-office__label">Teléfono:</span> 809-562-6601, ext. 1122 y 1123</p>
+                    <p class="bst-office__row"><span class="bst-office__label">Horario:</span> Lunes a viernes, 8:00 a. m. – 5:00 p. m.</p>
+                </article>
+                <article class="bst-office">
+                    <h3 class="bst-office__title">Orientación y Vida Estudiantil</h3>
+                    <p class="bst-office__row"><span class="bst-office__label">Extensión:</span> 1119</p>
+                    <p class="bst-office__row"><span class="bst-office__label">Correo:</span> <a href="mailto:orientacion@unphu.edu.do">orientacion@unphu.edu.do</a></p>
+                </article>
+                <article class="bst-office">
+                    <h3 class="bst-office__title">Unidad de Progreso Académico</h3>
+                    <p class="bst-office__row"><span class="bst-office__label">Atención:</span> Tutorías y acompañamiento psicopedagógico</p>
+                    <p class="bst-office__row"><span class="bst-office__label">Modalidad:</span> Presencial y virtual</p>
+                </article>
+            </div>
+
+            <div class="bst-cta">
+                <div class="bst-cta__pattern" aria-hidden="true"></div>
+                <div class="bst-cta__inner">
+                    <h2 class="bie-section-title bie-section-title--light">¿Necesitas orientación o acompañamiento?</h2>
+                    <p class="bst-cta__text">Estamos disponibles para escucharte y orientarte en cada etapa de tu carrera.</p>
+                    <div class="bst-cta__actions">
+                        <a class="bie-btn bie-btn--light" href="#g-forms">Solicitar una cita <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--
+      COMPONENT · DarkColumnsContact (bloque oscuro de contactos con divisores verticales)
+      Origen : landings/banco-nacional-de-cerebros/index.html
+      CSS    : template.css → .bnc-contact-dark
+      JS     : —
+      Uso    : cierre sobrio para institutos, laboratorios o direcciones con múltiples sedes/responsables
+    -->
+    <div class="tpl-doc" id="c77" data-doc>
+        <span class="tpl-doc__id">77</span>
+        <span class="tpl-doc__name">DarkColumnsContact</span>
+        <code class="tpl-doc__src">template.css · .bnc-contact-dark</code>
+    </div>
+    <section class="bnc-contact-dark" data-component="DarkColumnsContact">
+        <div class="bnc-contact-dark__inner">
+            <p class="bnc-eyebrow bnc-eyebrow--dark">CONTACTOS</p>
+            <h2 class="bnc-contact-dark__title">Hablemos de ciencia, docencia y colaboración.</h2>
+            <div class="bnc-contact-dark__grid">
+                <div class="bnc-contact-dark__col">
+                    <p class="bnc-contact-dark__unit">Dirección de Proyectos Especiales</p>
+                    <p class="bnc-contact-dark__person">Dr. José Felipe Guillén Sarita</p>
+                    <p class="bnc-contact-dark__line">Cuarta planta, edificio III, UNPHU</p>
+                    <p class="bnc-contact-dark__line">Av. John F. Kennedy km 7½ · T. 809 562 6601 ext. 2320</p>
+                </div>
+                <div class="bnc-contact-dark__col">
+                    <p class="bnc-contact-dark__unit">Instituto de Anatomía de la FCS</p>
+                    <p class="bnc-contact-dark__person">Grupo de Investigación 10/66</p>
+                    <p class="bnc-contact-dark__line">Edificio 9, Campus E. O. Garrido Puello</p>
+                    <p class="bnc-contact-dark__line">T. 809 562 6601 · ext. 1905</p>
+                </div>
+                <div class="bnc-contact-dark__col">
+                    <p class="bnc-contact-dark__unit">Biobanco Institucional</p>
+                    <p class="bnc-contact-dark__person">Banco Nacional de Cerebros UNPHU</p>
+                    <p class="bnc-contact-dark__line">Santo Domingo, D. N., República Dominicana</p>
+                    <p class="bnc-contact-dark__line">T. 809 562 6601 · ext. 1905</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- ══════════════════════════════════════════════════════════════════
-      GRUPO H · OVERLAYS Y FEEDBACK
+      GRUPO I · OVERLAYS, DIÁLOGOS Y ESTADOS
     ═══════════════════════════════════════════════════════════════════ -->
-    <p class="tpl-group" id="g-overlays" data-doc>H · Overlays y feedback</p>
+    <p class="tpl-group" id="g-overlays" data-doc>I · Overlays, diálogos y estados</p>
 
     <!--
       COMPONENT · AcrModal (modal de detalle completo)
@@ -1853,8 +3631,8 @@
       JS     : landing-template.js → initModals() (demo) / landing-acreditacion.js (real)
       Nota   : el markup del modal vive al final del <body>, fuera de <main>
     -->
-    <div class="tpl-doc" id="c43" data-doc>
-        <span class="tpl-doc__id">43</span>
+    <div class="tpl-doc" id="c78" data-doc>
+        <span class="tpl-doc__id">78</span>
         <span class="tpl-doc__name">ModalDetail</span>
         <code class="tpl-doc__src">acreditacion.css · .acr-modal</code>
     </div>
@@ -1871,8 +3649,8 @@
       CSS    : template.css → .tpl-modal, .tpl-modal__panel
       JS     : landing-template.js → initModals()
     -->
-    <div class="tpl-doc" id="c44" data-doc>
-        <span class="tpl-doc__id">44</span>
+    <div class="tpl-doc" id="c79" data-doc>
+        <span class="tpl-doc__id">79</span>
         <span class="tpl-doc__name">ModalSimple</span>
         <code class="tpl-doc__src">template.css · .tpl-modal</code>
     </div>
@@ -1890,8 +3668,8 @@
       JS     : landing-template.js → showToast() (crea y retira el nodo)
       Uso    : confirmar descargas, copiados o envíos
     -->
-    <div class="tpl-doc" id="c45" data-doc>
-        <span class="tpl-doc__id">45</span>
+    <div class="tpl-doc" id="c80" data-doc>
+        <span class="tpl-doc__id">80</span>
         <span class="tpl-doc__name">Toast</span>
         <code class="tpl-doc__src">documentacion.css · .doc-toast</code>
     </div>
@@ -1928,8 +3706,8 @@
       Nota   : aquí se muestra el contenido central sin el búho fijo; para la página
                completa enlaza también assets/css/404-unphu.css
     -->
-    <div class="tpl-doc" id="c46" data-doc>
-        <span class="tpl-doc__id">46</span>
+    <div class="tpl-doc" id="c81" data-doc>
+        <span class="tpl-doc__id">81</span>
         <span class="tpl-doc__name">ErrorState</span>
         <code class="tpl-doc__src">404-unphu.css · .not-found-page</code>
     </div>
@@ -1951,15 +3729,91 @@
         </div>
     </section>
 
-    <!-- ══════════════════════════════════════════════════════════════════
-      GRUPO I · TOKENS
-      Referencia rápida de tipografía y botones. No es un componente:
-      sirve para elegir clases al construir uno nuevo.
-    ═══════════════════════════════════════════════════════════════════ -->
-    <p class="tpl-group" id="g-tokens" data-doc>I · Tokens</p>
+    <!--
+      COMPONENT · NativeSpeechDialog (diálogo nativo HTML5 <dialog> alimentado por <template>)
+      Origen : landings/gala-orgullo-unphu-2026/index.html
+      CSS    : gala-orgullo.css → .gol-dialog
+      JS     : landing-template.js → initSpeechDialog() (showModal, Escape nativo y clic en backdrop)
+      Uso    : lectura enfocada de discursos, semblanzas extensas o comunicados
+    -->
+    <div class="tpl-doc" id="c82" data-doc>
+        <span class="tpl-doc__id">82</span>
+        <span class="tpl-doc__name">NativeSpeechDialog</span>
+        <code class="tpl-doc__src">gala-orgullo.css · dialog.gol-dialog</code>
+    </div>
+    <div class="tpl-demo">
+        <button type="button" class="gol-btn gol-btn--primary" data-gol-speech="demo-rector" aria-haspopup="dialog">
+            <span class="material-symbols-outlined" aria-hidden="true">article</span>
+            Abrir diálogo nativo (&lt;dialog&gt;)
+        </button>
+    </div>
 
-    <div class="tpl-doc" id="c47" data-doc>
-        <span class="tpl-doc__id">47</span>
+    <!--
+      COMPONENT · EmergencyProtocolModal (modal con trampa de foco y pasos urgentes)
+      Origen : micrositios/bienestar-estudiantil/js/micrositio-bienestar-estudiantil.js
+      CSS    : micrositio-bienestar-estudiantil.css → .bie-modal, .bie-steps, .bie-step--urgent
+      JS     : landing-template.js → [data-bie-emergency-open] con retención de foco Tab/Shift+Tab
+      Uso    : protocolos críticos, rutas de atención inmediata o avisos con pasos accionables
+    -->
+    <div class="tpl-doc" id="c83" data-doc>
+        <span class="tpl-doc__id">83</span>
+        <span class="tpl-doc__name">EmergencyProtocolModal</span>
+        <code class="tpl-doc__src">micrositio-bienestar-estudiantil.css · .bie-modal + .bie-steps</code>
+    </div>
+    <div class="bie-page tpl-demo">
+        <button type="button" class="bie-btn bie-btn--urgent" data-bie-emergency-open>
+            <span class="material-symbols-outlined" aria-hidden="true">emergency_home</span>
+            Abrir modal de protocolo urgente
+        </button>
+    </div>
+
+    <!--
+      COMPONENT · PendingPlaceholders (indicadores explícitos de datos o recursos pendientes)
+      Origen : micrositios/internacionalizacion, bienestar-estudiantil, unete-unphu y gala-orgullo
+      CSS    : .intl-placeholder, .intl-placeholder-block, .bie-placeholder, .gol-pending, .une-pending
+      JS     : —
+      Uso    : señalar datos institucionales aún no suministrados sin inventar cifras, URLs ni personas
+    -->
+    <div class="tpl-doc" id="c84" data-doc>
+        <span class="tpl-doc__id">84</span>
+        <span class="tpl-doc__name">PendingPlaceholders</span>
+        <code class="tpl-doc__src">intl-* · bie-* · gol-* · une-*</code>
+    </div>
+    <div class="tpl-demo space-y-4" data-component="PendingPlaceholders">
+        <div class="intl-page">
+            <div class="intl-placeholder-block">
+                <span class="intl-placeholder">
+                    <span class="material-symbols-outlined" aria-hidden="true">pending</span>
+                    [Contenido pendiente de proporcionar — Internacionalización / Movilidad]
+                </span>
+            </div>
+        </div>
+        <div class="bie-page">
+            <p class="bie-placeholder-block">
+                <span class="bie-placeholder">
+                    <span class="material-symbols-outlined" aria-hidden="true">pending</span>
+                    [Dato pendiente de confirmar — Bienestar Estudiantil]
+                </span>
+            </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+            <div class="une-page p-3 rounded-xl">
+                <span class="une-pending">Información pendiente de Gestión Humana</span>
+            </div>
+            <div class="gol-page p-4 rounded-xl">
+                <p class="gol-pending"><span class="material-symbols-outlined" aria-hidden="true">schedule</span><span>Video o enlace próximamente</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+      GRUPO J · TOKENS
+      Referencia rápida de tipografía y botones de todas las familias.
+    ═══════════════════════════════════════════════════════════════════ -->
+    <p class="tpl-group" id="g-tokens" data-doc>J · Tokens</p>
+
+    <div class="tpl-doc" id="c85" data-doc>
+        <span class="tpl-doc__id">85</span>
         <span class="tpl-doc__name">Tipografía</span>
         <code class="tpl-doc__src">global.css · .type-*</code>
     </div>
@@ -2026,10 +3880,10 @@
         </div>
     </div>
 
-    <div class="tpl-doc" id="c48" data-doc>
-        <span class="tpl-doc__id">48</span>
+    <div class="tpl-doc" id="c86" data-doc>
+        <span class="tpl-doc__id">86</span>
         <span class="tpl-doc__name">Botones</span>
-        <code class="tpl-doc__src">Tailwind + doc-*/job-*/tpl-*</code>
+        <code class="tpl-doc__src">Tailwind + doc-* / job-* / intl-* / bie-* / une-* / gol-* / mpy-* / tal-*</code>
     </div>
     <div class="tpl-demo">
         <div class="flex flex-wrap items-center gap-4">
@@ -2060,7 +3914,7 @@
   OVERLAYS — siempre al final del <body>, fuera de <main>
 -->
 
-<!-- Component: AcrModal (ver 43) -->
+<!-- Component: AcrModal (ver 78) -->
 <div
     id="tpl-modal-detail"
     class="acr-modal-overlay"
@@ -2103,11 +3957,11 @@
         </div>
         <p class="acr-modal__docs-label">Documentos y evidencia pública</p>
         <div class="acr-modal__docs">
-            <a class="acr-modal__doc" href="#c43">
+            <a class="acr-modal__doc" href="#c78">
                 <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
                 Certificado
             </a>
-            <a class="acr-modal__doc" href="#c43">
+            <a class="acr-modal__doc" href="#c78">
                 <span class="material-symbols-outlined" aria-hidden="true">link</span>
                 Sitio oficial
             </a>
@@ -2115,7 +3969,7 @@
     </div>
 </div>
 
-<!-- Component: ModalSimple (ver 44) -->
+<!-- Component: ModalSimple (ver 79) -->
 <div
     id="tpl-modal-simple"
     class="tpl-modal"
@@ -2139,6 +3993,22 @@
             Contenido breve del modal: un aviso, una confirmación o un dato de contacto.
         </p>
     </div>
+</div>
+
+
+<!-- Component: GolDialog nativo (ver NativeSpeechDialog) -->
+<div class="gol-page">
+    <dialog class="gol-dialog" id="tpl-gol-dialog" aria-labelledby="tpl-gol-dialog-title">
+        <div class="gol-dialog__panel">
+            <button type="button" class="gol-dialog__close" data-gol-dialog-close aria-label="Cerrar">
+                <span class="material-symbols-outlined" aria-hidden="true">close</span>
+            </button>
+            <p class="gol-dialog__eyebrow">Palabras conmemorativas</p>
+            <h2 class="gol-dialog__title" id="tpl-gol-dialog-title">Título del discurso</h2>
+            <p class="gol-dialog__role" id="tpl-gol-dialog-role"></p>
+            <div class="gol-dialog__body" id="tpl-gol-dialog-body"></div>
+        </div>
+    </dialog>
 </div>
 
 <!--
