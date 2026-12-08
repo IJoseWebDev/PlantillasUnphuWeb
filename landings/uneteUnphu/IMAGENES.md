@@ -1,5 +1,7 @@
 # Imágenes del micrositio Únete a UNPHU
 
+Revisión documental: **2026-12-08**. Aplica [AGENTS.md](../../AGENTS.md). Lee también [ARCHITECTURE.md](../../ARCHITECTURE.md) para distinguir shell, datos, formularios y páginas de este micrositio.
+
 Referencia de rutas y uso en pantalla. Las páginas viven en `landings/uneteUnphu/`; desde el HTML la ruta relativa a assets es `../../assets/images/...`.
 
 Ruta absoluta en el repositorio: `assets/images/...`
@@ -16,7 +18,7 @@ Ruta absoluta en el repositorio: `assets/images/...`
 
 ## Carpeta `assets/images/unete-unphu/`
 
-Fotografías descargadas para este micrositio (origen: Unsplash, uso editorial en plantilla).
+Fotografías cuya procedencia quedó registrada como Unsplash y uso editorial en plantilla. Este inventario describe ese registro previo; no constituye una nueva comprobación de licencia ni prueba de que sean fotografías oficiales de la UNPHU.
 
 | Archivo | Ruta desde repo | Uso en pantalla |
 |---------|-----------------|-----------------|
@@ -83,3 +85,12 @@ assets/images/unete-unphu/
 ```
 
 Última revisión: alineada con el micrositio en `landings/uneteUnphu/` (sin header propio del micrositio).
+
+## Instrucciones de mantenimiento para agentes
+
+- Las rutas del inventario son relativas a la raíz del repositorio; los `src` del HTML utilizan `../../assets/images/`. Respeta nombres, extensión y mayúsculas exactos.
+- Comprueba los seis HTML antes de reemplazar un archivo compartido: una misma foto puede tener varios usos y recortes. Las fotos de `bienestar-estudiantil-img/web/` también tienen consumidores fuera de Únete; si el cambio debe afectar solo a Gestión Humana, añade un recurso propio y cambia sus referencias.
+- Actualiza `alt`, dimensiones y posición de recorte cuando cambie la imagen. Para imágenes decorativas conserva la semántica apropiada; no describas una foto de stock como un acontecimiento institucional.
+- Si llega fotografía oficial, incorpora su procedencia suministrada y actualiza las filas de este inventario. No borres recursos reutilizados sin revisar sus consumidores con `rg`.
+- Las fotografías ilustran páginas; vacantes y opciones viven en `assets/js/unete-unphu-content.js`. Cambiar fotos no completa datos pendientes ni conecta los formularios.
+- Verifica carga de imágenes por HTTP, recorte en móvil/escritorio, contraste del texto superpuesto y ausencia de cambios en las otras páginas consumidoras. Registra lo que no hayas podido comprobar.

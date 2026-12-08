@@ -1,6 +1,17 @@
 # Pendientes de la landing de Movilidad
 
+Revisión contra código: **2026-12-08**. Aplica [AGENTS.md](AGENTS.md); consulta [ARCHITECTURE.md](ARCHITECTURE.md) para el contrato de renderizado y [QUICK_START.md](QUICK_START.md) para la verificación.
+
 Documento de control para completar la landing de Movilidad de la UNPHU. Los pendientes se identificaron a partir de los placeholders y campos sin datos de `assets/js/movilidad-content.js`, además de los comentarios de la plantilla HTML.
+
+## Instrucciones de mantenimiento para agentes
+
+- La fuente editable es `window.MOVILIDAD_CONTENT` en `assets/js/movilidad-content.js`. No rellenes el HTML generado en el navegador ni dupliques textos en el renderizador.
+- `null`, listas vacías y placeholders son estados deliberados. No sustituyas un pendiente por una cifra, URL, testimonio o requisito supuesto.
+- Estas necesidades siguen presentes en el código de referencia; no constituyen una confirmación externa de vigencia de los contenidos ya suministrados.
+- Mantén Aplica deshabilitado mientras `apply.url` no sea una URL oficial proporcionada. No elimines `validationRequired` sin la validación institucional correspondiente.
+- Cuando llegue información, actualiza solo los campos respaldados, comprueba la representación y registra aquí qué pendiente se resolvió, fecha y fuente. No marques como completo todo un bloque porque llegue uno de sus recursos.
+- El dashboard/Firebase mencionado es una integración prevista: no hay carga remota implementada en esta landing.
 
 ## 1. Recursos audiovisuales y gráficos
 
@@ -94,3 +105,9 @@ No debe solicitarse nuevamente, salvo que necesite actualización:
 - Renderizado de video, imágenes y placeholders: `assets/js/landing-movilidad.js`.
 - Estructura de secciones: `landings/internacionalizacion/movilidad.html`.
 - Estilos de la landing: `assets/css/movilidad.css`.
+
+## Contrato de destinos y comprobación del cambio
+
+Cada objeto de `destinations.items` debe conservar las claves `id`, `country`, `countryCode`, `university`, `agreementType`, `audiences`, `url` y `map`. `audiences` usa los identificadores existentes `estudiantes`, `docentes` e `investigadores`; `map.x` y `map.y` son posiciones relativas de 0 a 100. Usa IDs únicos y coordenadas contrastadas con el mapa; no deduzcas destinos a partir de los logos de socios.
+
+Antes de cerrar una actualización, comprueba lista y mapa, filtros sin coincidencias, pestañas de requisitos, imágenes/video con fallback, documentos y botón Aplica. Los enlaces se resuelven desde `landings/internacionalizacion/movilidad.html`, no desde la carpeta JS. Si añades un tipo de contenido nuevo, revisa también el esquema y su renderizador. Informa por separado de datos incorporados, pendientes conservados y comprobaciones no ejecutadas.

@@ -1,152 +1,91 @@
-# 📋 GUÍA RÁPIDA - Estructura Lista para Usar
+# Guía de trabajo local
 
-## ✅ Estructura Creada
+Referencia: 2026-12-08. Lee [AGENTS.md](AGENTS.md) y [README.md](README.md); consulta [ARCHITECTURE.md](ARCHITECTURE.md) para contratos técnicos.
 
-```
-PlantillasUnphuWeb/
-│
-├── 📂 landings/                      ⭐ AQUÍ VAN LOS LANDINGS
-│   ├── dobleTitulacion.html         ✅ Landing completado y listo
-│   └── template.html                🔖 Plantilla para nuevos landings
-│
-├── 📂 assets/
-│   ├── 📂 css/
-│   │   └── global.css               📝 Estilos, variables, animaciones
-│   │
-│   ├── 📂 js/                        ⚙️ MÓDULOS DE JAVASCRIPT
-│   │   ├── common.js                Scroll suave, CTAs, efectos scroll
-│   │   ├── animations.js            Fade-in, stagger, parallax, timeline
-│   │   ├── utils.js                 Validaciones, localStorage, helpers
-│   │   └── forms.js                 Validación y gestión de formularios
-│   │
-│   ├── 📂 images/                   📸 Imágenes (vacía, lista para usar)
-│   │
-│   └── 📂 fonts/                    🔤 Fuentes locales (si se usan)
-│
-├── 📄 config.js                     🔧 Configuración global
-├── 📄 README.md                     📖 Documentación principal
-├── 📄 ARCHITECTURE.md               📚 Guía de desarrollo detallada
-└── 📄 package.json                  📦 Metadata del proyecto
+## Preparar la tarea
+
+```powershell
+git status --short
+rg --files --hidden -g '*.md' -g '!**/.git/**'
+rg --files landings assets/js assets/css integrations
 ```
 
-## 🚀 Comenzar Ahora
+Lee el HTML antes de editar sus dependencias. Desde `landings/*.html` se usa normalmente `../assets/`; desde un micrositio, `../../assets/`. Las rutas insertadas por JS en el DOM se resuelven respecto a la URL del documento, no respecto al archivo JS.
 
-### Para ver el landing completado:
-```bash
-# 1. Opción: Abre directamente en el navegador
-open landings/dobleTitulacion.html
+No hay instalación ni build del sitio. No supongas comandos `npm install`, `npm test` o `npm run dev`. No modifiques otro repositorio para validar este sin una necesidad explícita.
 
-# 2. Opción: Usa servidor local
-cd PlantillasUnphuWeb
-python -m http.server 8000
-# Accede a: http://localhost:8000/landings/dobleTitulacion.html
+## Abrir el sitio
+
+Desde la raíz, si Python está instalado y accesible:
+
+```powershell
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
-### Para crear un nuevo landing:
-```bash
-# 1. Copia el template
-cp landings/template.html landings/mi-nuevo-landing.html
+Abre [el directorio](http://127.0.0.1:8000/) o [el catálogo](http://127.0.0.1:8000/landings/template.html). Detén con Ctrl+C el servidor iniciado exclusivamente para la tarea.
 
-# 2. Edita el archivo en tu editor favorito
-# 3. Cambiar:
-#    - <title>
-#    - Contenido de secciones
-#    - Colores (si es necesario)
-#    - Íconos y textos
+Live Server de VS Code es una alternativa si está instalado; `.vscode/settings.json` configura el puerto 5501. Comprueba qué servidor está activo antes de iniciar otro. En este entorno los alias de Python no fueron ejecutables durante la revisión; eso no demuestra un fallo del proyecto.
+
+Muchas páginas necesitan red para Tailwind, fuentes e iconos. Si faltan estilos o símbolos, revisa Network antes de modificar código. Biblioteca no depende de Tailwind.
+
+## Editar una página
+
+1. Para Movilidad, Bienestar, Únete y Gala, busca primero `*-content.js`. Para Biblioteca, consulta sus fuentes y generador. Bolsa y Documentación conservan datos de ejemplo dentro de sus renderizadores.
+2. Conserva IDs, `data-*`, claves, tipos de bloque y parámetros `?id=`.
+3. Ajusta el CSS de la página; reserva cambios globales para necesidades compartidas.
+4. Si se crean nodos después del arranque, revisa listeners y observadores. No llames indiscriminadamente todas las funciones `init`: varias registran eventos nuevos.
+5. Mantén simulaciones, pendientes y secciones ocultas. Usa datos ficticios al probar formularios.
+
+## Crear una landing
+
+`landings/template.html` es un catálogo con ejemplos de otras páginas, no un esqueleto vacío.
+
+1. Elige los bloques y revisa su etiqueta de origen, clases, CSS y JS.
+2. Crea el HTML y sus archivos específicos en `assets/css/` y, si hace falta, `assets/js/`.
+3. Copia solo bloques y estilos necesarios, con un prefijo propio. Retira cabecera/índice del catálogo, etiquetas `[data-doc]` y demos ajenas al resultado.
+4. Actualiza título, descripción, idioma, favicon, encabezados, textos e imágenes.
+5. Si usas sus utilidades, carga Tailwind antes de `tailwind-config.js`. Carga CSS global antes del específico y dependencias JS antes de sus consumidores.
+6. Conserva enlaces relativos. Para mostrar la landing en el directorio, registra una entrada en `LANDINGS` dentro de `assets/js/directorio.js`; `added` controla el orden temporal.
+7. Verifica la página final, no solo el catálogo.
+
+No copies todo `template.css` y `landing-template.js` sin revisar sus responsabilidades. No añadas automáticamente header/footer institucional.
+
+## Comprobaciones proporcionales
+
+Para documentación: comprueba enlaces locales, rutas, comandos y afirmaciones contra código. No atribuyas una validación de UI a una revisión textual.
+
+Para JS puedes verificar sintaxis de los archivos cambiados con Node:
+
+```powershell
+node --check assets/js/landing-movilidad.js
+node --check assets/js/biblioteca-build.cjs
 ```
 
-## 📦 Archivos JavaScript Disponibles
+Solo comprueba sintaxis. Ejecutar directamente un script de navegador con Node no prueba su funcionamiento: necesita DOM y dependencias. El generador de Biblioteca tampoco es un chequeo sin efectos: sobrescribe archivos.
 
-| Archivo | Función | Elementos `data-*` |
-|---------|---------|-------------------|
-| **common.js** | Scroll suave, CTAs globales | `data-cta="..."` |
-| **animations.js** | Animaciones e IntersectionObserver | `data-animate="fade"`, `data-stagger`, `data-timeline-item` |
-| **utils.js** | Validaciones, helpers | Usable vía `utils.*` |
-| **forms.js** | Validación de formularios | Usable vía `formFunctions.*` |
+Para UI o comportamiento:
 
-## 🎨 Atributos `data-*` para Usar
+- Revisa por HTTP en escritorio y móvil, recursos, consola y desbordamientos.
+- Recorre teclado, foco visible, flechas/Home/End donde corresponda, Escape y devolución de foco de los diálogos.
+- Comprueba enlaces entre portada e internas, anclas y parámetros de ficha válidos e inválidos.
+- Prueba filtros sin coincidencias, paginación y navegación de vuelta.
+- Prueba formularios vacíos, valores inválidos, consentimiento, campos condicionales y CV ausente/formato/tamaño; comprueba el aviso de falta de envío.
+- Revisa movimiento reducido al cambiar animaciones. La accesibilidad es un requisito a verificar, no una certificación ya obtenida.
+- Para recursos globales prueba consumidores de varias familias; para un shell/renderizador, sus variantes afectadas.
 
-```html
-<!-- Fade-in automático al scrollear -->
-<section data-animate="fade">Contenido</section>
+## Casos especiales
 
-<!-- Efecto stagger (cascada) -->
-<div data-stagger-container>
-    <div data-stagger>Item 1</div>
-    <div data-stagger>Item 2</div>
-</div>
+- **Biblioteca estática:** sigue [BIBLIOTECA.md](BIBLIOTECA.md). Ejecuta `node assets/js/biblioteca-build.cjs` desde la raíz solo al cambiar sus fuentes o plantilla. Revisa los dos archivos sobrescritos.
+- **Biblioteca React:** sigue su [README](integrations/biblioteca-next/README.md) y [VALIDACION.md](integrations/biblioteca-next/VALIDACION.md). TypeScript y build se comprueban con configuración y dependencias del anfitrión; esta carpeta no los proporciona.
+- **Movilidad:** consulta [los pendientes](PENDIENTES-MOVILIDAD.md); no deduzcas datos ausentes.
+- **404:** la página raíz usa rutas desde `/`. Un servidor sencillo puede devolver su propia página de error; abrir `/404.html` no verifica el manejo de URLs inexistentes de Vercel.
 
-<!-- Timeline (pasos) -->
-<div data-timeline-item>Paso 1</div>
-<div data-timeline-item>Paso 2</div>
+## Entregar
 
-<!-- Buttons CTA -->
-<button data-cta="contact">Contactar</button>
-
-<!-- Parallax -->
-<img src="img.jpg" data-parallax="0.5">
-
-<!-- Contador animado -->
-<span data-animate-number data-target="1000">0</span>
+```powershell
+git diff --check
+git diff --stat
+git status --short
 ```
 
-## 🎛️ Usando Configuración
-
-```javascript
-// En console o en scripts:
-console.log(CONFIG);                           // Ver todo
-CONFIG.site.name;                              // "UNPHU"
-configFunctions.getConfig('colors.primary');   // "#156b1d"
-configFunctions.logInfo('Mi mensaje');         // Log personalizado
-```
-
-## 📝 Checklist: Nuevo Landing
-
-- [ ] Copiar `template.html`
-- [ ] Cambiar título y meta tags
-- [ ] Reemplazar contenido de secciones
-- [ ] Añadir `data-animate`, `data-stagger`, etc.
-- [ ] Probar scroll suave (links #)
-- [ ] Probar animaciones (scroll)
-- [ ] Probar responsivo (móvil)
-- [ ] Revisar console (F12) para errores
-- [ ] Si tiene formulario: probar validación
-
-## 🔗 Rutas Relativas (desde landings/)
-
-```
-../config.js              ✅ Config global
-../assets/css/global.css  ✅ Estilos
-../assets/js/utils.js     ✅ Utilidades
-../assets/js/animations.js ✅ Animaciones
-../assets/js/forms.js     ✅ Formularios
-../assets/js/common.js    ✅ Comunes
-../assets/images/         ✅ Imágenes
-```
-
-## 🎯 Próximos Pasos
-
-1. **Editar landing de Doble Titulación** (si es necesario)
-2. **Crear nuevos landings** usando template.html
-3. **Añadir más módulos** en `assets/js/` si lo necesitas
-4. **Integrar al sitio principal** cuando esté listo
-
-## 📞 Ayuda Rápida
-
-| Problema | Solución |
-|----------|----------|
-| "Las animaciones no funcionan" | Abre F12, verifica console, ve que `animations.js` esté cargado |
-| "Los estilos se ven raros" | Limpia caché (Ctrl+Shift+Supr), abre en incógnito |
-| "Rutas rotas" | Verifica que estés en `/landings/`, rutas deben ser `../` |
-| "Formulario no valida" | Verifica que `forms.js` esté cargado, usa atributo `name=` |
-
-## 📚 Documentación Completa
-
-- 📖 **README.md** - Guía general
-- 📚 **ARCHITECTURE.md** - Guía técnica detallada
-- 🔧 **config.js** - Comentarios de configuración
-- 📝 **Comentarios en HTML** - Estructura de secciones
-
----
-
-**¡Todo listo! A trabajar en los landings! 🚀**
+Revisa el contenido del diff y los archivos nuevos: los archivos sin seguimiento no aparecen en `git diff`. Actualiza las guías afectadas y explica qué comprobaste de verdad, qué no pudiste probar y qué sigue pendiente. Una edición local no implica publicación ni integración en el sitio destino.
