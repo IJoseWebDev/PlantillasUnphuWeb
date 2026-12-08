@@ -6,6 +6,15 @@
 
     var LANDINGS = [
         {
+            title: 'Biblioteca · Historia (propuesta A)',
+            tag: 'Biblioteca',
+            description: 'Hero de biblioteca y cronología con selector horizontal de décadas, tarjetas y archivo histórico de 1966 a 2026.',
+            href: 'landings/biblioteca.html',
+            added: '2026-11-03',
+            badge: 'green',
+            cta: 'Ver propuesta A'
+        },
+{
             title: 'Únete a UNPHU (micrositio)',
             tag: 'Gestión Humana',
             description: 'Reclutamiento de la Dirección de Gestión Humana: vacantes activas, postulación a un puesto y Banco de Talento. El envío de formularios es una demostración.',
