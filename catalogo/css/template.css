@@ -720,9 +720,22 @@ form.tpl-search input.tpl-search__input[type="text"]::placeholder {
    BORRAR al clonar (junto a los [data-doc] del HTML).
    ======================================== */
 
-/* Neutraliza html { background-color: #04180c } de gala-orgullo.css fuera de sus bloques */
-html:has(.tpl-catalog) {
+/* Neutraliza html { background-color: #04180c } de gala-orgullo.css fuera de sus bloques
+   y evita desbordamiento horizontal en móvil */
+html:has(.tpl-catalog),
+body.tpl-catalog {
     background-color: #f8fafb;
+    overflow-x: clip;
+}
+
+/* Diálogo nativo de Gala directo en <body> sin wrapper .gol-page */
+.tpl-catalog .gol-dialog {
+    --gol-mint: #a1f797;
+    margin: auto;
+}
+
+.tpl-catalog .gol-dialog:not([open]) {
+    display: none;
 }
 
 /* Encapsula el fondo fijo de Gala dentro de su bloque de demostración */
@@ -774,8 +787,10 @@ html:has(.tpl-catalog) {
 
 .tpl-steps__item {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.5rem 0.75rem;
+    min-width: 0;
     padding: 0.875rem 1rem;
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 0.875rem;
@@ -802,6 +817,8 @@ html:has(.tpl-catalog) {
 .tpl-doc__src,
 .tpl-tokens__code {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    overflow-wrap: anywhere;
+    max-width: 100%;
 }
 
 .tpl-toggle-docs {
