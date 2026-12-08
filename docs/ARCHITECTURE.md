@@ -19,7 +19,8 @@ No conviertas todas las páginas al mismo modelo como efecto secundario de un ca
 ## 2. Entradas, rutas y hosting
 
 - `index.html` es el directorio de demostración. `shared/js/directorio.js` mantiene `LANDINGS` con `title`, `tag`, `description`, `href`, `added`, `badge` y `cta`. Filtra título/etiqueta sin distinguir acentos y ordena por fecha o alfabeto.
-- `landings/<nombre>/*.html` y `micrositios/<nombre>/*.html` usan `../../shared/` para recursos globales y `css/`, `js/`, `images/` locales para recursos propios.
+- `landings/<nombre>/*.html` y `micrositios/<nombre>/*.html` usan `../../shared/` para recursos globales y `css/`, `js/`, `images/` locales para recursos propios. Desde `css/*.css` locales, las imágenes propias se enlazan como `../images/` y las compartidas como `../../../shared/images/`.
+- Toda landing o micrositio nuevo se crea en su propia carpeta en `kebab-case` (sin archivos HTML sueltos en `landings/` ni carpeta `assets/` en la raíz) y se registra manualmente en `shared/js/directorio.js`.
 - `catalogo/index.html` usa `../shared/` para lo global, `css/` y `js/` propios, y rutas relativas a `../landings/` para los estilos/imágenes de muestra.
 - Los enlaces entre páginas de una misma carpeta pueden ser `vacante.html?id=...`, `detalle.html?id=...`, `index.html#...`, etc.
 - `404.html` es la página de error de hosting y usa recursos desde `/shared/`, independientemente de la profundidad de la URL fallida.

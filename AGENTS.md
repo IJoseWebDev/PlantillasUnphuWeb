@@ -30,6 +30,14 @@ Alcance: todo el repositorio. Referencia: 2026-12-08.
 - Escapa datos interpolados en HTML y valida destinos de enlaces al conectar fuentes externas. La validación de cliente no sustituye al servidor.
 - Biblioteca: edita fuentes y generador antes de regenerar. `node landings/biblioteca/build/biblioteca-build.cjs` sobrescribe `landings/biblioteca/index.html` y `landings/biblioteca/js/biblioteca-content.js`; no actualiza React ni copia imágenes. Ejecútalo solo si corresponde a la tarea.
 
+## Crear una landing o micrositio
+
+- **Ubicación y nombre:** crea toda página nueva en `kebab-case` dentro de `landings/<nombre>/` (landing de 1–2 páginas con `index.html`) o `micrositios/<nombre>/` (micrositio multipágina con shell/flujos propios). Nunca recrees `assets/` en la raíz ni pongas HTML sueltos directamente en `landings/`.
+- **Estructura autocontenida:** guarda los recursos propios junto al proyecto (`css/`, `js/`, `images/` y, si aplica, `docs/` o guía local `.md`). Enlaza los recursos transversales desde `../../shared/` en HTML (`../../../shared/` desde `css/*.css`) y resuelve rutas inyectadas por JS respecto al documento HTML.
+- **Base desde el catálogo:** revisa primero [catalogo/index.html](catalogo/index.html) (grupos A–J, 86 componentes; Biblioteca excluida) y extrae únicamente los bloques HTML, reglas CSS y handlers JS necesarios con un prefijo BEM propio; retira `.tpl-catalog-header`, `.tpl-index`, `[data-doc]` y código de demostración.
+- **Registro e inventario:** registra la nueva entrada en `LANDINGS` dentro de [shared/js/directorio.js](shared/js/directorio.js) (`href` apuntando a `landings/<nombre>/index.html` o `micrositios/<nombre>/index.html`, con fecha `added` en formato `YYYY-MM-DD`) y actualiza el inventario en [README.md](README.md) y [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+- **Orden y convenciones:** carga Tailwind (si se usa) antes de `../../shared/js/tailwind-config.js`, `../../shared/css/global.css` antes del CSS propio y scripts en orden (`config → utils → animations → forms → common → shell/contenido → renderizador`). Conserva enlaces internos con extensión `.html` (`cleanUrls: false`), no añadas header/footer institucional por defecto y marca datos faltantes con placeholders explícitos.
+
 ## Verificación y entrega
 
 - Aplica las comprobaciones proporcionales de [docs/QUICK_START.md](docs/QUICK_START.md). Para documentación, verifica rutas y afirmaciones; no instales un framework de pruebas.

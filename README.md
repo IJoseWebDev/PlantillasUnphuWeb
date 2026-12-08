@@ -92,14 +92,14 @@ Abrir un HTML con `file://` permite una inspección inicial, pero no verifica el
 
 No conviertas esos pendientes en datos inventados ni en éxitos aparentes.
 
-## Flujo de cambio
+## Flujo de cambio y creación de páginas
 
-1. Identifica si la petición afecta contenido, presentación, interacción o integración.
-2. Lee los archivos que realmente carga el HTML y la guía específica.
-3. Edita la fuente del contenido y conserva el contrato entre HTML, datos y JS.
-4. Reutiliza componentes y estilos específicos sin extender CSS global innecesariamente.
+1. Identifica si la petición afecta contenido, presentación, interacción o creación de una página nueva.
+2. Para crear una **landing** (`landings/<nombre>/`) o **micrositio** (`micrositios/<nombre>/`), usa `kebab-case`, guarda sus `css/`, `js/`, `images/` y `docs/` dentro de su propia carpeta, enlaza lo global desde `../../shared/`, extrae solo los bloques necesarios desde `catalogo/index.html` y registra la entrada en `shared/js/directorio.js`.
+3. Para editar una página existente, lee los archivos que realmente carga su HTML y su guía específica; edita la fuente de contenido (`*-content.js` cuando exista) y conserva el contrato entre HTML, datos y JS.
+4. Reutiliza componentes y estilos específicos sin extender `shared/css/global.css` innecesariamente.
 5. Comprueba páginas afectadas y dependencias compartidas según [docs/QUICK_START.md](docs/QUICK_START.md).
-6. Revisa el diff y registra las limitaciones reales de la validación.
+6. Revisa el diff, actualiza el inventario documental si se añadieron páginas y registra las limitaciones reales de la validación.
 
 Conserva rutas relativas y convención `kebab-case`. `vercel.json` mantiene `cleanUrls: false` y `trailingSlash: false` para conservar URLs `.html` y no romper enlaces internos de micrositios. La excepción es `404.html`, cuyos recursos usan rutas desde `/shared/` para funcionar en URLs inexistentes.
 

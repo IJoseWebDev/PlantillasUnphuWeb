@@ -36,19 +36,25 @@ Muchas páginas necesitan red para Tailwind, fuentes e iconos. Si faltan estilos
 4. Si se crean nodos después del arranque, revisa listeners y observadores. No llames indiscriminadamente todas las funciones `init`: varias registran eventos nuevos.
 5. Mantén simulaciones, pendientes y secciones ocultas. Usa datos ficticios al probar formularios.
 
-## Crear una landing
+## Crear una landing o micrositio
 
-`catalogo/index.html` es un catálogo con ejemplos de otras páginas, no un esqueleto vacío.
+`catalogo/index.html` es un catálogo interactivo con 86 bloques de referencia (grupos A–J; excluye Biblioteca), no un esqueleto vacío.
 
-1. Elige los bloques y revisa su etiqueta de origen, clases, CSS y JS.
-2. Crea la carpeta `landings/<nombre>/` en `kebab-case` con su `index.html` y, si hace falta, `css/`, `js/` e `images/`.
-3. Copia solo bloques y estilos necesarios, con un prefijo propio. Retira cabecera/índice del catálogo, etiquetas `[data-doc]` y demos ajenas al resultado.
-4. Actualiza título, descripción, idioma, favicon, encabezados, textos e imágenes.
-5. Si usas sus utilidades, carga Tailwind antes de `../../shared/js/tailwind-config.js`. Carga `../../shared/css/global.css` antes del CSS propio y dependencias JS antes de sus consumidores.
-6. Conserva enlaces relativos. Para mostrar la landing en el directorio, registra una entrada en `LANDINGS` dentro de `shared/js/directorio.js`; `added` controla el orden temporal.
-7. Verifica la página final, no solo el catálogo.
+1. Define la ubicación en `kebab-case` en minúsculas:
+   - Landing simple (1–2 páginas): `landings/<nombre>/index.html`
+   - Micrositio multipágina con shell o formularios propios: `micrositios/<nombre>/index.html` + subpáginas `*.html`
+2. Crea solo las subcarpetas que necesite dentro de su propia carpeta (`css/`, `js/`, `images/`, `docs/`). No crees una carpeta `assets/` en la raíz ni dejes archivos HTML sueltos en `landings/`.
+3. Elige los bloques en `catalogo/index.html` revisando su etiqueta de origen (`[data-doc]`), clases BEM, CSS y handlers JS en `catalogo/js/landing-template.js`.
+4. Copia únicamente los bloques HTML, estilos y funciones JS necesarios con un prefijo BEM propio. Retira `.tpl-catalog-header`, `.tpl-index`, `[data-doc]` y cualquier código de demostración ajeno al resultado.
+5. Actualiza título, descripción, idioma (`lang="es"`), favicon (`../../shared/images/favicon.svg`), encabezados, textos e imágenes propias. Mantén placeholders explícitos para datos institucionales no suministrados.
+6. Respeta el orden de carga:
+   - En `<head>`: Tailwind CDN (si se usa) → Google Fonts / Material Symbols → `../../shared/js/tailwind-config.js` → `../../shared/css/global.css` → CSS de shell (si es micrositio) → `css/<nombre>.css`.
+   - En `css/<nombre>.css`: referencia imágenes propias con `../images/...` y compartidas con `../../../shared/images/...`.
+   - Al final de `<body>`: `../../shared/js/config.js` → `utils.js` → `animations.js` → `forms.js` (si hay formularios) → `common.js` → shell/contenido propio → `js/landing-<nombre>.js`.
+7. Conserva enlaces relativos con extensión `.html` (`cleanUrls: false` en `vercel.json`). Para mostrar la página en el directorio raíz, añade una entrada en `LANDINGS` dentro de `shared/js/directorio.js` (`added` controla el orden temporal).
+8. Actualiza el inventario en [README.md](../README.md) y [ARCHITECTURE.md](ARCHITECTURE.md), y verifica la página final por HTTP (escritorio y móvil), no solo el catálogo.
 
-No copies todo `catalogo/css/template.css` y `catalogo/js/landing-template.js` sin revisar sus responsabilidades. No añadas automáticamente header/footer institucional.
+No copies todo `catalogo/css/template.css` ni `catalogo/js/landing-template.js` sin depurar sus responsabilidades. No añadas automáticamente header/footer institucional.
 
 ## Comprobaciones proporcionales
 
