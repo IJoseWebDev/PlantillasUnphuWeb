@@ -280,8 +280,10 @@
 
 /* --- 2. Accesos rápidos --- */
 .dcu-quick-grid {
+    max-width: 56rem;
+    margin: 0 auto;
     display: grid;
-    gap: 1.15rem;
+    gap: 1rem;
 }
 
 @media (min-width: 640px) {
@@ -290,86 +292,54 @@
     }
 }
 
-@media (min-width: 1024px) {
-    .dcu-quick-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-}
-
-.dcu-quick-card {
+.dcu-quick-btn {
     display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
+    align-items: center;
     min-height: 100%;
-    padding: 1.65rem 1.45rem;
+    padding: 1.25rem 1.5rem;
     background: #ffffff;
-    border: 1px solid #e1e3e4;
-    border-top: 4px solid var(--dcu-green);
-    border-radius: 1.25rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
     text-decoration: none;
-    box-shadow: 0 8px 24px rgba(10, 56, 89, 0.04);
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.dcu-quick-card--blue {
-    border-top-color: var(--dcu-blue-mid);
+.dcu-quick-btn:hover,
+.dcu-quick-btn:focus-visible {
+    border-color: var(--dcu-green);
+    background: #f5fbf6;
+    box-shadow: 0 4px 14px rgba(21, 107, 29, 0.08);
 }
 
-.dcu-quick-card:hover,
-.dcu-quick-card:focus-visible {
-    transform: translateY(-4px);
-    box-shadow: 0 16px 34px rgba(10, 56, 89, 0.1);
-}
-
-.dcu-quick-card:focus-visible {
+.dcu-quick-btn:focus-visible {
     outline: 2px solid var(--dcu-green);
     outline-offset: 2px;
 }
 
-.dcu-quick-card__top {
+.dcu-quick-btn__body {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
+    flex-direction: column;
+    gap: 0.25rem;
 }
 
-.dcu-quick-card__arrow {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 9999px;
-    color: var(--dcu-blue-mid);
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-
-.dcu-quick-card__arrow .material-symbols-outlined {
-    font-size: 1.15rem;
-}
-
-.dcu-quick-card:hover .dcu-quick-card__arrow {
-    background: var(--dcu-green-soft);
-    color: var(--dcu-green);
-    transform: translate(2px, -2px);
-}
-
-.dcu-quick-card--blue:hover .dcu-quick-card__arrow {
-    background: var(--dcu-blue-soft);
-    color: var(--dcu-blue);
-}
-
-.dcu-quick-card__title {
+.dcu-quick-btn__title {
     font-family: var(--font-family-base);
-    font-size: 1.1rem;
+    font-size: 1rem;
     font-weight: 700;
-    color: var(--dcu-blue);
+    color: #191c1d;
+    line-height: 1.35;
+    transition: color 0.2s ease;
 }
 
-.dcu-quick-card__desc {
+.dcu-quick-btn:hover .dcu-quick-btn__title,
+.dcu-quick-btn:focus-visible .dcu-quick-btn__title {
+    color: var(--dcu-green);
+}
+
+.dcu-quick-btn__desc {
     font-size: var(--text-body-sm-size);
-    line-height: 1.6;
-    color: #40493d;
+    line-height: 1.45;
+    color: #5c665a;
 }
 
 /* --- 3. Vicerrectoría · Desarrollo profesoral --- */
@@ -909,15 +879,14 @@ a.dcu-channel__value:focus-visible {
 
 /* --- Preferencia de movimiento reducido --- */
 @media (prefers-reduced-motion: reduce) {
-    .dcu-quick-card,
+    .dcu-quick-btn,
+    .dcu-quick-btn__title,
     .dcu-doc-card,
     .dcu-btn,
-    .dcu-tabs__btn,
-    .dcu-quick-card__arrow {
+    .dcu-tabs__btn {
         transition: none;
     }
 
-    .dcu-quick-card:hover,
     .dcu-doc-card:hover,
     .dcu-btn:hover {
         transform: none;
