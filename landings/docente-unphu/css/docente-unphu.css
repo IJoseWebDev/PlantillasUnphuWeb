@@ -293,24 +293,18 @@
 
 /* --- 2. Accesos rápidos --- */
 .dcu-quick-grid {
-    max-width: 60rem;
+    max-width: 52rem;
     margin: 0 auto;
     display: grid;
-    gap: 1.25rem;
-}
-
-@media (min-width: 640px) {
-    .dcu-quick-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
 }
 
 .dcu-quick-card {
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
-    min-height: 100%;
-    padding: 1.6rem 1.5rem;
+    gap: 1rem;
+    padding: 1.4rem 1.5rem;
     background: #ffffff;
     border: 1px solid #e1e3e4;
     border-radius: 1.25rem;
@@ -318,9 +312,22 @@
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+@media (min-width: 640px) {
+    .dcu-quick-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+    }
+}
+
 .dcu-quick-card:hover {
     border-color: rgba(21, 107, 29, 0.3);
     box-shadow: 0 14px 30px rgba(10, 56, 89, 0.08);
+}
+
+.dcu-quick-card__content {
+    min-width: 0;
 }
 
 .dcu-quick-card__title {
@@ -329,19 +336,18 @@
     font-weight: 700;
     color: var(--dcu-blue);
     line-height: 1.35;
+    margin-bottom: 0.25rem;
 }
 
 .dcu-quick-card__desc {
     font-size: var(--text-body-sm-size);
     line-height: 1.6;
     color: #40493d;
-    margin-bottom: 0.6rem;
 }
 
 .dcu-quick-card__actions {
     display: flex;
-    flex-wrap: wrap;
-    margin-top: auto;
+    flex-shrink: 0;
 }
 
 /* --- 3. Vicerrectoría · Desarrollo profesoral --- */
