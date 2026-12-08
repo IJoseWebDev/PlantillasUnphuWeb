@@ -4,17 +4,17 @@ Alcance: todo el repositorio. Referencia: 2026-12-08.
 
 ## Antes de trabajar
 
-- Lee [README.md](README.md), [QUICK_START.md](QUICK_START.md) y la sección pertinente de [ARCHITECTURE.md](ARCHITECTURE.md).
+- Lee [README.md](README.md), [docs/QUICK_START.md](docs/QUICK_START.md) y la sección pertinente de [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 - Revisa `git status --short` y conserva cambios ajenos. Limita el trabajo a la petición actual; no rediseñes ni migres páginas adicionales por iniciativa propia.
 - Identifica HTML, CSS, contenido, renderizador y dependencias antes de editar. El código vigente es la evidencia del funcionamiento; informa si contradice las guías.
-- Para Biblioteca lee [BIBLIOTECA.md](BIBLIOTECA.md); para Movilidad, [PENDIENTES-MOVILIDAD.md](PENDIENTES-MOVILIDAD.md); para imágenes de Únete, [IMAGENES.md](landings/uneteUnphu/IMAGENES.md).
+- Para Biblioteca lee [BIBLIOTECA.md](landings/biblioteca/BIBLIOTECA.md); para Movilidad, [PENDIENTES-MOVILIDAD.md](micrositios/internacionalizacion/PENDIENTES-MOVILIDAD.md); para imágenes de Únete, [IMAGENES.md](micrositios/unete-unphu/IMAGENES.md).
 
 ## Arquitectura y límites
 
 - Es un sitio estático con scripts clásicos de navegador. No hay `package.json`, gestor de paquetes, build, suite de tests ni backend en la raíz. No inventes comandos `npm run` ni añadas infraestructura sin que la tarea la requiera.
 - `integrations/biblioteca-next/` es un componente React/TypeScript con CSS Modules, no una aplicación Next.js ejecutable. Consulta su [README](integrations/biblioteca-next/README.md).
-- Mantén rutas relativas y mayúsculas exactas: `MiPYMES.html`, `talentoUNPHU.html`, `bienestarEstudiantil/`, `uneteUnphu/`. La excepción es `404.html`, con rutas desde `/` para URLs inexistentes.
-- Conserva `cleanUrls: false` y `trailingSlash: false` en `vercel.json`; cambiarlo requiere resolver y verificar los enlaces afectados. La explicación está en ARCHITECTURE.md.
+- Mantén rutas relativas y convención `kebab-case` en minúsculas para carpetas y archivos (`micrositios/bienestar-estudiantil/`, `micrositios/unete-unphu/`, `landings/mipymes/`, `landings/talento-unphu/`). La excepción es `404.html`, con rutas desde `/shared/` para URLs inexistentes.
+- Conserva `cleanUrls: false` y `trailingSlash: false` en `vercel.json`; cambiarlo requiere resolver y verificar los enlaces afectados. La explicación está en [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 - No añadas header/footer institucional por defecto. Bienestar y Únete se integran en otro sitio; Internacionalización sí conserva su footer compartido. Respeta cada página.
 
 ## Cómo editar
@@ -22,17 +22,17 @@ Alcance: todo el repositorio. Referencia: 2026-12-08.
 - En páginas con `*-content.js`, modifica allí los datos. Conserva IDs, claves, `data-*`, clases, tipos de bloque y parámetros de URL relacionados.
 - Respeta el orden de carga: utilidades antes del consumidor, shell y contenido antes del renderizador. Revisa cuándo se ejecuta `DOMContentLoaded`.
 - Usa CSS específico y los prefijos existentes. Cambia recursos globales o shells solo si necesitas un efecto compartido y comprueba sus consumidores.
-- `landings/template.html` es un catálogo con demos, no una plantilla mínima. Extrae los bloques necesarios y retira su interfaz de documentación y acciones de ejemplo.
+- `catalogo/index.html` es un catálogo con demos, no una plantilla mínima. Extrae los bloques necesarios y retira su interfaz de documentación y acciones de ejemplo.
 - Conserva UTF-8, español y contenido institucional. No inventes personas, cifras, requisitos, destinos, fotos históricas, URLs oficiales ni protocolos; mantén placeholders hasta recibir información.
 - No reactives Normativas, Derechos y deberes ni Agrupaciones de Bienestar por iniciativa propia: están comentadas deliberadamente en HTML y en el arranque del renderizador.
 - Distingue prototipos de funciones reales: Documentación muestra avisos; Únete simula sin enviar ni guardar; Bienestar no envía y cambiar `ENDPOINT` no implementa la conexión; Bolsa usa datos de ejemplo y enlaces `mailto:`.
 - No guardes CV, cédulas ni datos personales o clínicos en almacenamiento del navegador ni los imprimas en logs. No incorpores credenciales al frontend.
 - Escapa datos interpolados en HTML y valida destinos de enlaces al conectar fuentes externas. La validación de cliente no sustituye al servidor.
-- Biblioteca: edita fuentes y generador antes de regenerar. `node assets/js/biblioteca-build.cjs` sobrescribe el HTML y `biblioteca-content.js`; no actualiza React ni copia imágenes. Ejecútalo solo si corresponde a la tarea.
+- Biblioteca: edita fuentes y generador antes de regenerar. `node landings/biblioteca/build/biblioteca-build.cjs` sobrescribe `landings/biblioteca/index.html` y `landings/biblioteca/js/biblioteca-content.js`; no actualiza React ni copia imágenes. Ejecútalo solo si corresponde a la tarea.
 
 ## Verificación y entrega
 
-- Aplica las comprobaciones proporcionales de QUICK_START.md. Para documentación, verifica rutas y afirmaciones; no instales un framework de pruebas.
+- Aplica las comprobaciones proporcionales de [docs/QUICK_START.md](docs/QUICK_START.md). Para documentación, verifica rutas y afirmaciones; no instales un framework de pruebas.
 - Para UI, revisa HTTP, móvil/escritorio, teclado, estados vacíos, errores, foco, consola y recursos. Declara lo que no puedas comprobar.
 - Si tocas recursos compartidos, incluye consumidores de varias familias. No declares accesibilidad WCAG, build o pruebas de navegador aprobados sin evidencia.
 - Revisa el diff y actualiza las guías afectadas; separa comprobaciones actuales de registros históricos en VALIDACION.md.
