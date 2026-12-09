@@ -20,7 +20,7 @@ PlantillasUnphuWeb/
 ├── README.md                        Entrada principal del repositorio
 ├── index.html                       Directorio con búsqueda y ordenación
 ├── 404.html                         Error para hosting; rutas desde /shared/
-├── vercel.json                      cleanUrls y trailingSlash desactivados
+├── vercel.json                      cleanUrls/trailingSlash desactivados y cabecera noindex global
 ├── docs/
 │   ├── ARCHITECTURE.md              Mapa técnico, módulos y contratos
 │   └── QUICK_START.md               Guía de trabajo local y verificación

@@ -28,7 +28,7 @@ No conviertas todas las páginas al mismo modelo como efecto secundario de un ca
 
 Conserva la convención `kebab-case` en minúsculas para carpetas y archivos: Windows puede tolerar diferencias que un hosting sensible a mayúsculas no tolera.
 
-`vercel.json` tiene `cleanUrls: false` y `trailingSlash: false`. Con URLs limpias, una portada como `/micrositios/bienestar-estudiantil/index.html` puede pasar a una URL sin extensión y sin barra final. El navegador resolvería `apoyo-emocional.html` un nivel por encima. Mantener las URLs `.html` preserva los enlaces relativos existentes. Activar barra final indiscriminadamente también cambia la resolución de páginas internas.
+`vercel.json` tiene `cleanUrls: false` y `trailingSlash: false`, además de la cabecera global `X-Robots-Tag: noindex, nofollow, noarchive` para evitar la indexación en buscadores del despliegue de trabajo en Vercel sin añadir metaetiquetas `noindex` a las páginas integrables. Con URLs limpias, una portada como `/micrositios/bienestar-estudiantil/index.html` puede pasar a una URL sin extensión y sin barra final. El navegador resolvería `apoyo-emocional.html` un nivel por encima. Mantener las URLs `.html` preserva los enlaces relativos existentes. Activar barra final indiscriminadamente también cambia la resolución de páginas internas.
 
 Las rutas insertadas mediante JS se resuelven respecto al documento. `CONFIG.paths` en `shared/js/config.js` usa `../../shared` (profundidad estándar de `landings/<nombre>/` y `micrositios/<nombre>/`); comprueba cada consumidor de `getAssetUrl`.
 
