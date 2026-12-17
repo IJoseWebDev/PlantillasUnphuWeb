@@ -252,8 +252,7 @@
                 {
                     id: 'infografias',
                     tone: 'soft',
-                    eyebrow: 'Material descargable',
-                    title: 'Infografías',
+                    title: 'Material informativo',
                     lead: 'Descarga las guías visuales con los lineamientos y programas de la Unidad y el Decanato de Bienestar Estudiantil.',
                     blocks: [
                         {
