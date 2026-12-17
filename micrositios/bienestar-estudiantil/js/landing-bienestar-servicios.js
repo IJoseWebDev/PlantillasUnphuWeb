@@ -250,6 +250,38 @@
         }).join('') + '</div>';
     }
 
+    /** Tarjetas de material descargable (infografías, guías en PDF). */
+    function downloadsBlock(block) {
+        return '<div class="bst-grid bst-grid--3">' + block.items.map(function (item) {
+            var downloadAttr = item.downloadName
+                ? ' download="' + escapeHtml(item.downloadName) + '"'
+                : ' download';
+
+            return '<article class="bst-infographic" data-stagger>' +
+                '<div class="bst-infographic__top">' +
+                    '<span class="bst-service__icon">' + icon(item.icon || 'picture_as_pdf') + '</span>' +
+                    '<div class="bst-infographic__meta">' +
+                        (item.code ? '<p class="bst-doc__code">' + escapeHtml(item.code) + '</p>' : '') +
+                        (item.meta ? '<span class="bst-tag">' + escapeHtml(item.meta) + '</span>' : '') +
+                    '</div>' +
+                '</div>' +
+                '<h3 class="bst-infographic__title">' + escapeHtml(item.title) + '</h3>' +
+                (item.description ? '<p class="bst-infographic__text">' + escapeHtml(item.description) + '</p>' : '') +
+                '<div class="bst-infographic__actions">' +
+                    '<a class="bie-btn bie-btn--sm bie-btn--primary" href="' + escapeHtml(item.href) + '"' +
+                        downloadAttr + ' aria-label="Descargar infografía ' + escapeHtml(item.title) + ' en PDF">' +
+                        icon('download') + 'Descargar PDF' +
+                    '</a>' +
+                    '<a class="bie-btn bie-btn--sm bie-btn--outline" href="' + escapeHtml(item.href) + '"' +
+                        ' target="_blank" rel="noopener noreferrer"' +
+                        ' aria-label="Abrir infografía ' + escapeHtml(item.title) + ' en una nueva pestaña">' +
+                        icon('open_in_new') + 'Ver' +
+                    '</a>' +
+                '</div>' +
+            '</article>';
+        }).join('') + '</div>';
+    }
+
     /** Dato señalado como pendiente en la solicitud de información. */
     function pendingBlock(block) {
         return '<p class="bie-placeholder-block">' +
@@ -269,6 +301,7 @@
         faq: faqBlock,
         contact: contactBlock,
         people: peopleBlock,
+        downloads: downloadsBlock,
         actions: actionsBlock,
         pending: pendingBlock
     };
@@ -458,7 +491,7 @@
             var stay = [];
 
             section.blocks.forEach(function (block) {
-                if (block.kind === 'cards' || block.kind === 'faq' || block.kind === 'people' || STAY_KIND[block.kind]) {
+                if (block.kind === 'cards' || block.kind === 'faq' || block.kind === 'people' || block.kind === 'downloads' || STAY_KIND[block.kind]) {
                     stay.push(block);
                 } else {
                     narrative.push(block);

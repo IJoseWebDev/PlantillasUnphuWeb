@@ -149,8 +149,6 @@ Carpeta: `micrositios/bienestar-estudiantil/`. No añade header/footer instituci
 
 `bienestar-estudiantil-content.js` → `window.BIENESTAR_CONTENT`; `landing-bienestar-estudiantil.js` rellena los montajes de `index.html`, oculta encabezados opcionales sin texto (`paintOptional` junto con `.bie-eyebrow[hidden]`) y crea el modal del informe.
 
-La sección `#infografias` (`content.infographics` y `renderInfographics`) publica como descargables los PDF locales ubicados en `micrositios/bienestar-estudiantil/docs/` (`primeros-auxilios-psicologicos.pdf`, `programa-de-formacion-estudiantil-vida-integral.pdf` y `programa-de-orientacion-vocacional.pdf`) con acciones de descarga directa y apertura en nueva pestaña.
-
 Normativas, Derechos y deberes y Agrupaciones están comentadas en el HTML; `renderDocuments`, `renderRights` y `renderGroups` también están desactivadas en `init`. Sus datos siguen en el contenido. No reactivarlas por detectar montajes ausentes.
 
 ### Siete páginas de unidad/servicio
@@ -165,7 +163,9 @@ Normativas, Derechos y deberes y Agrupaciones están comentadas en el HTML; `ren
 - `vida-integral.html` → `vida-integral`.
 - `unidad-progreso-academico.html` → `upa`.
 
-`landing-bienestar-servicios.js` aplica `meta`, `hero` y `sections[].blocks`; monta `page-hero` y `page-sections`. Cada bloque usa `kind` del catálogo cerrado: `prose`, `subtitle`, `list`, `steps`, `cards`, `table`, `note`, `faq`, `contact`, `people`, `actions` o `pending`.
+`landing-bienestar-servicios.js` aplica `meta`, `hero` y `sections[].blocks`; monta `page-hero` y `page-sections`. Cada bloque usa `kind` del catálogo cerrado: `prose`, `subtitle`, `list`, `steps`, `cards`, `table`, `note`, `faq`, `contact`, `people`, `downloads`, `actions` o `pending`.
+
+En `unidad-orientacion-vida-estudiantil.html` (`orientacion`), la sección `#infografias` usa el bloque `downloads` para ofrecer las tres infografías PDF locales de `micrositios/bienestar-estudiantil/docs/` (`primeros-auxilios-psicologicos.pdf`, `programa-de-formacion-estudiantil-vida-integral.pdf` y `programa-de-orientacion-vocacional.pdf`) con descarga directa y vista en nueva pestaña.
 
 Para añadir un tipo, hay que definir su esquema y renderizador; una clave desconocida registra error y no se representa. El render separa narrativa extensa y acciones/contactos, usa extractos, imágenes y modales de detalle. No dupliques un renderizador por servicio para cambiar solamente texto.
 
