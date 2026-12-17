@@ -259,11 +259,11 @@
 
             return '<article class="bst-infographic" data-stagger>' +
                 '<div class="bst-infographic__top">' +
+                    '<span class="bst-service__icon">' + icon(item.icon || 'picture_as_pdf') + '</span>' +
                     '<div class="bst-infographic__meta">' +
                         (item.code ? '<p class="bst-doc__code">' + escapeHtml(item.code) + '</p>' : '') +
                         (item.meta ? '<p class="bst-infographic__format">' + escapeHtml(item.meta) + '</p>' : '') +
                     '</div>' +
-                    '<span class="bst-service__icon">' + icon(item.icon || 'picture_as_pdf') + '</span>' +
                 '</div>' +
                 '<h3 class="bst-infographic__title">' + escapeHtml(item.title) + '</h3>' +
                 (item.description ? '<p class="bst-infographic__text">' + escapeHtml(item.description) + '</p>' : '') +
