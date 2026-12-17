@@ -52,6 +52,20 @@
         return target;
     }
 
+    function paintOptional(key, text) {
+        var target = mount(key);
+        if (!target) return null;
+
+        if (text) {
+            target.innerHTML = escapeHtml(text);
+            target.hidden = false;
+        } else {
+            target.innerHTML = '';
+            target.hidden = true;
+        }
+        return target;
+    }
+
     function paragraphs(list) {
         return list.map(function (text) {
             return '<p>' + escapeHtml(text) + '</p>';
@@ -87,7 +101,7 @@
     function renderHero() {
         var hero = content.hero;
 
-        paint('hero-eyebrow', escapeHtml(hero.eyebrow));
+        paintOptional('hero-eyebrow', hero.eyebrow);
         paint('hero-title', escapeHtml(hero.title));
         paint('hero-lead', escapeHtml(hero.lead));
         paint('hero-actions', hero.ctas.map(ctaMarkup).join(''));
@@ -403,12 +417,53 @@
     }
 
     /* ===========================================================
+       INFOGRAFÍAS DESCARGABLES  → <Infographics />
+       =========================================================== */
+    function renderInfographics() {
+        var section = content.infographics;
+        if (!section) return;
+
+        paint('infographics-eyebrow', escapeHtml(section.eyebrow));
+        paint('infographics-title', escapeHtml(section.title));
+        paint('infographics-lead', escapeHtml(section.lead));
+
+        paint('infographics-items', section.items.map(function (item) {
+            var downloadAttr = item.downloadName
+                ? ' download="' + escapeHtml(item.downloadName) + '"'
+                : ' download';
+
+            return '<article class="bst-infographic" data-stagger>' +
+                '<div class="bst-infographic__top">' +
+                    '<span class="bst-service__icon">' + icon(item.icon || 'picture_as_pdf') + '</span>' +
+                    '<div class="bst-infographic__meta">' +
+                        (item.code ? '<p class="bst-doc__code">' + escapeHtml(item.code) + '</p>' : '') +
+                        (item.meta ? '<span class="bst-tag">' + escapeHtml(item.meta) + '</span>' : '') +
+                    '</div>' +
+                '</div>' +
+                '<h3 class="bst-infographic__title">' + escapeHtml(item.title) + '</h3>' +
+                '<p class="bst-infographic__text">' + escapeHtml(item.description) + '</p>' +
+                '<div class="bst-infographic__actions">' +
+                    '<a class="bie-btn bie-btn--sm bie-btn--primary" href="' + escapeHtml(item.href) + '"' +
+                        downloadAttr + ' aria-label="Descargar infografía ' + escapeHtml(item.title) + ' en PDF">' +
+                        icon('download') + 'Descargar PDF' +
+                    '</a>' +
+                    '<a class="bie-btn bie-btn--sm bie-btn--outline" href="' + escapeHtml(item.href) + '"' +
+                        ' target="_blank" rel="noopener noreferrer"' +
+                        ' aria-label="Abrir infografía ' + escapeHtml(item.title) + ' en una nueva pestaña">' +
+                        icon('open_in_new') + 'Ver' +
+                    '</a>' +
+                '</div>' +
+            '</article>';
+        }).join(''));
+    }
+
+    /* ===========================================================
        9. PREGUNTAS FRECUENTES  → <Faq />
        =========================================================== */
     function renderFaq() {
         var section = content.faq;
 
-        paint('faq-eyebrow', escapeHtml(section.eyebrow));
+        paintOptional('faq-eyebrow', section.eyebrow);
         paint('faq-title', escapeHtml(section.title));
 
         var markup;
@@ -528,6 +583,7 @@
         /* renderDocuments(); */
         /* renderRights(); */
         /* renderGroups(); */
+        renderInfographics();
         renderFaq();
         renderContact();
 

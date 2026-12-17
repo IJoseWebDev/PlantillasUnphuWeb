@@ -30,6 +30,11 @@
         return '<span class="material-symbols-outlined" aria-hidden="true">' + escapeHtml(name) + '</span>';
     };
 
+    var prefersReducedMotion = shell.prefersReducedMotion || function () {
+        return typeof window.matchMedia === 'function' &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    };
+
     /* Endpoint pendiente: sustituir por la ruta real del dashboard. */
     var ENDPOINT = null;
 
@@ -51,7 +56,7 @@
         host.classList.remove('bst-form__status--info', 'bst-form__status--success');
         host.classList.add('bst-form__status--' + variant, 'is-visible');
         host.innerHTML = html;
-        host.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        host.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
     }
 
     /* ===================
@@ -164,6 +169,7 @@
             form.querySelectorAll('input[type="checkbox"][required]').forEach(function (check) {
                 check.addEventListener('change', function () {
                     if (check.checked) {
+                        check.setAttribute('aria-invalid', 'false');
                         consentError(check.closest('.bst-field') || check.parentNode, null);
                     }
                 });

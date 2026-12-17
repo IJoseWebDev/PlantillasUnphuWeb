@@ -20,6 +20,7 @@
  *   note         { variant: 'info'|'urgent', title, paragraphs, items, action }
  *   faq          { items: [{ id, question, answer }] }
  *   contact      { items: [{ icon, label, value, href }] }
+ *   people       { items: [{ initials, name, role, bio, contacts }] }
  *   actions      { items: [{ label, href, variant, icon, opensEmergency }] }
  *   pending      { label }   → placeholder visible de dato por confirmar
  *

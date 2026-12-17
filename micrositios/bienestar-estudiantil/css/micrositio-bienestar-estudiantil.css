@@ -3,11 +3,12 @@
 /* ========================================
    MICROSITIO BIENESTAR ESTUDIANTIL — SHELL COMPARTIDO
    Prefijo BEM: bie-*
-   Usado por: landings/bienestarEstudiantil/index.html
-              landings/bienestarEstudiantil/solicitar-cita.html
-              landings/bienestarEstudiantil/referir-estudiante.html
-              landings/bienestarEstudiantil/emergencia-psicologica.html
-              landings/bienestarEstudiantil/acceso-personal.html
+   Usado por: micrositios/bienestar-estudiantil/index.html
+              micrositios/bienestar-estudiantil/solicitar-cita.html
+              micrositios/bienestar-estudiantil/referir-estudiante.html
+              micrositios/bienestar-estudiantil/emergencia-psicologica.html
+              micrositios/bienestar-estudiantil/acceso-personal.html
+              y las siete páginas de unidades y servicios del micrositio.
    Contiene: tokens del micrositio, botones, encabezados de sección,
              placeholders, modal de emergencia y soporte de
              prefers-reduced-motion.
@@ -162,6 +163,10 @@
     letter-spacing: var(--text-eyebrow-tracking);
     text-transform: uppercase;
     color: var(--bie-green);
+}
+
+.bie-eyebrow[hidden] {
+    display: none;
 }
 
 .bie-eyebrow--light {

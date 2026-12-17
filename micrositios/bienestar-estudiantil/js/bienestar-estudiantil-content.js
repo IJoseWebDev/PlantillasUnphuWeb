@@ -13,7 +13,8 @@
  *   whatWeDo → <WhatWeDo />               units → <Units />
  *   authorities → <Authorities />         documents → <Documents />
  *   rights → <Rights />                   groups → <StudentGroups />
- *   faq → <Faq />                         contact → <Contact /> + <ContactCta />
+ *   infographics → <Infographics />       faq → <Faq />
+ *   contact → <Contact /> + <ContactCta />
  *
  * Las páginas de unidades y servicios tienen su propio archivo:
  * `bienestar-servicios-content.js`. El protocolo de emergencia, compartido por
@@ -386,6 +387,45 @@
             /* El listado de agrupaciones activas no fue suministrado. */
             list: null,
             contact: { label: 'Escribir al decanato', href: 'mailto:' + EMAIL }
+        },
+
+        /* ---------- Infografías descargables ---------- */
+        infographics: {
+            eyebrow: 'Material descargable',
+            title: 'Infografías',
+            lead: 'Descarga las guías visuales con los lineamientos y programas del Decanato de Bienestar Estudiantil.',
+            items: [
+                {
+                    id: 'primeros-auxilios-psicologicos',
+                    code: 'VCAC-201-ODC-009',
+                    icon: 'medical_services',
+                    title: 'Primeros Auxilios Psicológicos',
+                    description: 'Tipos de emergencia física y psicológica, señales de alerta, cómo actuar (observa, asegura, reporta y acompaña), niveles de riesgo y contactos de atención.',
+                    meta: 'PDF · 2 páginas',
+                    href: 'docs/primeros-auxilios-psicologicos.pdf',
+                    downloadName: 'Primeros-Auxilios-Psicologicos-UNPHU.pdf'
+                },
+                {
+                    id: 'vida-integral',
+                    code: 'VCAC-201-ODC-004',
+                    icon: 'volunteer_activism',
+                    title: 'Programa de Formación Estudiantil Vida Integral',
+                    description: 'Objetivos y ejes temáticos del programa: bienestar emocional, prevención de riesgos psicosociales, formación en valores, hábitos saludables y autocuidado.',
+                    meta: 'PDF · 1 página',
+                    href: 'docs/programa-de-formacion-estudiantil-vida-integral.pdf',
+                    downloadName: 'Programa-Formacion-Estudiantil-Vida-Integral-UNPHU.pdf'
+                },
+                {
+                    id: 'orientacion-vocacional',
+                    code: 'VCAC-201-ODC-005',
+                    icon: 'explore',
+                    title: 'Programa de Orientación Vocacional',
+                    description: 'Proceso conjunto entre Admisiones y la Unidad de Orientación y Vida Estudiantil: componentes para nuevo ingreso y matriculados, y beneficios del acompañamiento.',
+                    meta: 'PDF · 1 página',
+                    href: 'docs/programa-de-orientacion-vocacional.pdf',
+                    downloadName: 'Programa-Orientacion-Vocacional-UNPHU.pdf'
+                }
+            ]
         },
 
         /* ---------- 9. Preguntas frecuentes ---------- */

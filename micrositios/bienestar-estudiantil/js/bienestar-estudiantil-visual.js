@@ -1,7 +1,7 @@
 /**
  * BIENESTAR ESTUDIANTIL — FOTOS Y MODALES DE LECTURA
  *
- * Las fotografías del campus viven en assets/images/bienestar-estudiantil-img.
+ * Las fotografías del campus viven en images/.
  * Las de la carpeta web/ son de Unsplash (uso libre) y solo ambientan temas
  * para los que no hay una toma institucional: estudio, acompañamiento,
  * biblioteca y vida saludable. No sustituyen retratos oficiales del equipo.
@@ -45,7 +45,6 @@
         equipo: photo('IMG_1529.JPG.jpeg', 'Grupo de estudiantes colaborando con una computadora en la UNPHU', 'center 42%'),
         tutoria: photo('IMG_1530.JPG.jpeg', 'Estudiantes revisando juntos un trabajo en el campus de la UNPHU', 'center 42%'),
         grupo: photo('IMG_1532.JPG.jpeg', 'Estudiantes reunidos frente a un edificio de la UNPHU', 'center 46%'),
-        estudio: photo('web/estudio.jpg', 'Grupo de estudiantes estudiando juntos', 'center center'),
         estudio: photo('web/estudio.jpg', 'Grupo de estudiantes estudiando juntos', 'center center'),
         colaboracion: photo('web/colaboracion.jpg', 'Estudiantes colaborando frente a sus computadoras', 'center center'),
         biblioteca: photo('web/biblioteca.jpg', 'Estantería de una biblioteca', 'center center'),
