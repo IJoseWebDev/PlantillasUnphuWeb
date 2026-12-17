@@ -141,13 +141,15 @@ Carpeta: `micrositios/bienestar-estudiantil/`. No añade header/footer instituci
 
 `EMERGENCY` alimenta tanto el modal como `emergencia-psicologica.html`, mediante `[data-bie-emergency-panel]`; los disparadores usan `data-bie-emergency-open`. Mantén una sola fuente del protocolo y los datos pendientes explícitos.
 
-`buildModal` recibe título y HTML de cuerpo/footer ya escapado por el llamador. Gestiona apertura, cierre, bloqueo de scroll y foco. Si añades controles diferentes de enlaces/botones, revisa su lista de elementos enfocables.
+`buildModal` recibe título y HTML de cuerpo/footer ya escapado por el llamador. Gestiona apertura, cierre, bloqueo de scroll y trampa de foco (incluye enlaces, botones, `input` visibles, `select`, `textarea` y `[tabindex]` no negativos).
 
 `js/bienestar-estudiantil-visual.js` expone `window.BienestarVisual`: selección de fotos, extractos, figuras y registro/apertura de detalles mediante `data-bst-detail`. Usa la carpeta `micrositios/bienestar-estudiantil/images/`. No confundas resumir visualmente con eliminar el texto completo: los detalles conservan contenido.
 
 ### Portada
 
-`bienestar-estudiantil-content.js` → `window.BIENESTAR_CONTENT`; `landing-bienestar-estudiantil.js` rellena los montajes de `index.html` y crea el modal del informe.
+`bienestar-estudiantil-content.js` → `window.BIENESTAR_CONTENT`; `landing-bienestar-estudiantil.js` rellena los montajes de `index.html`, oculta encabezados opcionales sin texto (`paintOptional` junto con `.bie-eyebrow[hidden]`) y crea el modal del informe.
+
+La sección `#infografias` (`content.infographics` y `renderInfographics`) publica como descargables los PDF locales ubicados en `micrositios/bienestar-estudiantil/docs/` (`primeros-auxilios-psicologicos.pdf`, `programa-de-formacion-estudiantil-vida-integral.pdf` y `programa-de-orientacion-vocacional.pdf`) con acciones de descarga directa y apertura en nueva pestaña.
 
 Normativas, Derechos y deberes y Agrupaciones están comentadas en el HTML; `renderDocuments`, `renderRights` y `renderGroups` también están desactivadas en `init`. Sus datos siguen en el contenido. No reactivarlas por detectar montajes ausentes.
 
@@ -180,7 +182,7 @@ Para una página de servicio adicional, añade su clave a `BIENESTAR_SERVICIOS`,
 
 ### Formularios y acceso
 
-`solicitar-cita.html` y `referir-estudiante.html` conservan campos en HTML y usan `forms.js` más `bienestar-estudiantil-formularios.js`, mediante `data-bie-form`. Añaden validación de consentimiento y estado de envío.
+`solicitar-cita.html` y `referir-estudiante.html` conservan campos en HTML y usan `forms.js` más `bienestar-estudiantil-formularios.js`, mediante `data-bie-form`. Añaden validación de consentimiento (con sincronización de `aria-invalid` al marcar casillas) y estado de envío que respeta `prefersReducedMotion()` al desplazar la vista.
 
 `ENDPOINT = null`; `submitRequest` devuelve `false` en ambas ramas. Asignar una URL no conecta el formulario: deben implementarse transporte, validación servidor, errores y respuesta. Mientras tanto conserva el aviso de conexión pendiente y la vía alternativa.
 
