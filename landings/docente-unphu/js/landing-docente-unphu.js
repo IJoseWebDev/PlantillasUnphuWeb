@@ -2,8 +2,9 @@
  * Docente UNPHU
  *
  * Interacciones:
- * - Acordeones accesibles en Formación y desarrollo docente y Preguntas frecuentes ([data-accordion])
+ * - Acordeones accesibles en Preguntas frecuentes ([data-accordion])
  * - Pestañas accesibles en Vida universitaria ([data-life-tabs])
+ * - Modal accesible del Diplomado Modelo Educativo UNPHU y Modelo Educativo en síntesis ([data-dcu-modal-open])
  * - Aviso no intrusivo para enlaces institucionales pendientes de URL oficial ([data-pending-link])
  */
 (function () {
@@ -105,6 +106,101 @@
         });
     }
 
+    function initModals() {
+        var openers = document.querySelectorAll('[data-dcu-modal-open]');
+        if (!openers.length) return;
+
+        openers.forEach(function (opener) {
+            var modalId = opener.getAttribute('data-dcu-modal-open');
+            var dialog = modalId ? document.getElementById(modalId) : null;
+            if (!dialog) return;
+
+            var lastFocused = null;
+            var closeButtons = dialog.querySelectorAll('[data-dcu-modal-close]');
+            var modalTabs = dialog.querySelectorAll('[data-modal-tab]');
+            var modalPanels = dialog.querySelectorAll('[data-modal-panel]');
+            var notice = dialog.querySelector('[data-dcu-modal-notice]');
+
+            function activateModalTab(name) {
+                modalTabs.forEach(function (tab) {
+                    var active = tab.getAttribute('data-modal-tab') === name;
+                    tab.classList.toggle('is-active', active);
+                    tab.setAttribute('aria-selected', active ? 'true' : 'false');
+                    tab.tabIndex = active ? 0 : -1;
+                });
+
+                modalPanels.forEach(function (panel) {
+                    panel.hidden = panel.getAttribute('data-modal-panel') !== name;
+                });
+            }
+
+            opener.addEventListener('click', function () {
+                lastFocused = document.activeElement;
+                if (notice) {
+                    notice.hidden = true;
+                    notice.textContent = '';
+                }
+                if (typeof dialog.showModal === 'function') {
+                    dialog.showModal();
+                } else {
+                    dialog.setAttribute('open', '');
+                }
+                document.body.style.overflow = 'hidden';
+            });
+
+            closeButtons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    if (typeof dialog.close === 'function') {
+                        dialog.close();
+                    } else {
+                        dialog.removeAttribute('open');
+                        document.body.style.overflow = '';
+                        if (lastFocused && typeof lastFocused.focus === 'function') {
+                            lastFocused.focus();
+                        }
+                    }
+                });
+            });
+
+            dialog.addEventListener('click', function (event) {
+                if (event.target === dialog && typeof dialog.close === 'function') {
+                    dialog.close();
+                }
+            });
+
+            dialog.addEventListener('close', function () {
+                document.body.style.overflow = '';
+                if (lastFocused && typeof lastFocused.focus === 'function') {
+                    lastFocused.focus();
+                }
+            });
+
+            modalTabs.forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    activateModalTab(tab.getAttribute('data-modal-tab'));
+                });
+
+                tab.addEventListener('keydown', function (event) {
+                    var keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+                    if (keys.indexOf(event.key) === -1) return;
+
+                    event.preventDefault();
+                    var list = Array.prototype.slice.call(modalTabs);
+                    var index = list.indexOf(tab);
+                    var nextIndex = index;
+
+                    if (event.key === 'ArrowRight') nextIndex = (index + 1) % list.length;
+                    if (event.key === 'ArrowLeft') nextIndex = (index - 1 + list.length) % list.length;
+                    if (event.key === 'Home') nextIndex = 0;
+                    if (event.key === 'End') nextIndex = list.length - 1;
+
+                    list[nextIndex].focus();
+                    activateModalTab(list[nextIndex].getAttribute('data-modal-tab'));
+                });
+            });
+        });
+    }
+
     function initPendingLinks() {
         var links = document.querySelectorAll('[data-pending-link]');
         if (!links.length) return;
@@ -114,7 +210,16 @@
                 if (link.getAttribute('href') !== '#pendiente') return;
                 event.preventDefault();
                 var label = link.getAttribute('data-pending-link') || 'Este recurso';
-                showToast(label + ': enlace oficial pendiente de configurar.');
+                var message = label + ': enlace oficial pendiente de configurar.';
+                var parentDialog = link.closest('dialog[open]');
+                var modalNotice = parentDialog ? parentDialog.querySelector('[data-dcu-modal-notice]') : null;
+
+                if (modalNotice) {
+                    modalNotice.textContent = message;
+                    modalNotice.hidden = false;
+                } else {
+                    showToast(message);
+                }
             });
         });
     }
@@ -122,6 +227,7 @@
     function init() {
         initAccordion();
         initLifeTabs();
+        initModals();
         initPendingLinks();
     }
 

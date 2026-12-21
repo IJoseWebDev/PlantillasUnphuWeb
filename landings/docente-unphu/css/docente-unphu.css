@@ -1146,6 +1146,403 @@ a.dcu-channel__value:focus-visible {
     color: #40493d;
 }
 
+/* --- Modal Diplomado Modelo Educativo UNPHU --- */
+.dcu-modal {
+    width: min(56rem, calc(100vw - 2rem));
+    max-width: 56rem;
+    max-height: calc(100dvh - 2.5rem);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 1.5rem;
+    background: transparent;
+    color: #191c1d;
+    box-shadow: 0 32px 72px rgba(7, 36, 58, 0.35);
+    overflow: hidden;
+}
+
+.dcu-modal::backdrop {
+    background: rgba(10, 34, 54, 0.62);
+    backdrop-filter: blur(4px);
+}
+
+.dcu-modal:not([open]) {
+    display: none;
+}
+
+.dcu-modal__shell {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 2.5rem);
+    background: #ffffff;
+    border-radius: 1.5rem;
+    overflow: hidden;
+}
+
+.dcu-modal__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.4rem 1.6rem;
+    background: var(--dcu-grad);
+    color: #ffffff;
+}
+
+.dcu-modal__header-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+    min-width: 0;
+}
+
+.dcu-modal__title {
+    margin: 0;
+    font-family: var(--font-family-base);
+    font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+    font-weight: 700;
+    line-height: 1.25;
+    color: #ffffff;
+}
+
+.dcu-modal__close {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.dcu-modal__close:hover,
+.dcu-modal__close:focus-visible {
+    background: rgba(255, 255, 255, 0.24);
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+.dcu-modal__tabs-bar {
+    padding: 0.9rem 1.6rem;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e1e3e4;
+}
+
+.dcu-modal__tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    padding: 0.3rem;
+    border-radius: 9999px;
+    background: #edeeef;
+}
+
+.dcu-modal__tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1.15rem;
+    border: 0;
+    border-radius: 9999px;
+    background: transparent;
+    color: #40493d;
+    font-family: var(--font-family-base);
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dcu-modal__tab .material-symbols-outlined {
+    font-size: 1.1rem;
+}
+
+.dcu-modal__tab.is-active {
+    background: var(--dcu-blue);
+    color: #ffffff;
+}
+
+.dcu-modal__tab:focus-visible {
+    outline: 2px solid var(--dcu-green);
+    outline-offset: 2px;
+}
+
+.dcu-modal__body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem 1.6rem 1.75rem;
+}
+
+.dcu-modal__panel[hidden] {
+    display: none;
+}
+
+.dcu-modal__lead {
+    margin: 0 0 1.25rem;
+    color: #40493d;
+    font-size: var(--text-body-md-size);
+    line-height: 1.65;
+    text-align: justify;
+}
+
+.dcu-modal__callout {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 1rem 1.15rem;
+    margin-bottom: 1.5rem;
+    border-radius: 1rem;
+    background: rgba(21, 107, 29, 0.07);
+    border: 1px solid rgba(21, 107, 29, 0.16);
+    color: #2f3b33;
+    font-size: var(--text-body-sm-size);
+    line-height: 1.55;
+}
+
+.dcu-modal__callout .material-symbols-outlined {
+    flex-shrink: 0;
+    color: var(--dcu-green);
+    margin-top: 0.1rem;
+}
+
+.dcu-modal__callout p {
+    margin: 0;
+}
+
+.dcu-modal__section-title {
+    margin: 1.5rem 0 0.85rem;
+    font-family: var(--font-family-base);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--dcu-blue);
+}
+
+.dcu-diploma-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (min-width: 640px) {
+    .dcu-diploma-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.dcu-diploma-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.85rem 0.95rem;
+    border-radius: 0.85rem;
+    background: #f8f9fa;
+    border: 1px solid #e1e3e4;
+    font-size: var(--text-body-sm-size);
+    line-height: 1.45;
+    color: #2f3b33;
+}
+
+.dcu-diploma-step--workshop {
+    background: rgba(10, 56, 89, 0.04);
+    border-color: rgba(10, 56, 89, 0.16);
+}
+
+.dcu-diploma-step__num {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.3rem;
+    padding: 0.2rem 0.45rem;
+    border-radius: 9999px;
+    background: var(--dcu-green-soft);
+    color: var(--dcu-green);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.dcu-diploma-step--workshop .dcu-diploma-step__num {
+    background: var(--dcu-blue-soft);
+    color: var(--dcu-blue);
+}
+
+.dcu-req-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+}
+
+@media (min-width: 640px) {
+    .dcu-req-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.dcu-req-card {
+    padding: 1rem 1.15rem;
+    border-radius: 1rem;
+    background: #ffffff;
+    border: 1px solid #e1e3e4;
+    border-left: 3px solid var(--dcu-green);
+}
+
+.dcu-req-card__value {
+    display: block;
+    font-family: var(--font-family-base);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--dcu-blue);
+    margin-bottom: 0.25rem;
+}
+
+.dcu-req-card__text {
+    margin: 0;
+    font-size: var(--text-body-sm-size);
+    line-height: 1.5;
+    color: #40493d;
+}
+
+.dcu-enroll-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dcu-enroll-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: var(--text-body-sm-size);
+    line-height: 1.55;
+    color: #40493d;
+}
+
+.dcu-enroll-steps__badge {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.65rem;
+    height: 1.65rem;
+    border-radius: 9999px;
+    background: var(--dcu-blue);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.dcu-model-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+}
+
+@media (min-width: 640px) {
+    .dcu-model-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dcu-model-card--wide {
+        grid-column: 1 / -1;
+    }
+}
+
+.dcu-model-card {
+    padding: 1.15rem 1.25rem;
+    border-radius: 1rem;
+    background: #f8f9fa;
+    border: 1px solid #e1e3e4;
+    border-top: 3px solid var(--dcu-blue-mid);
+}
+
+.dcu-model-card__title {
+    margin: 0 0 0.4rem;
+    font-family: var(--font-family-base);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--dcu-blue);
+}
+
+.dcu-model-card__desc {
+    margin: 0;
+    font-size: var(--text-body-sm-size);
+    line-height: 1.6;
+    color: #40493d;
+    text-align: justify;
+}
+
+.dcu-modal__footer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.1rem 1.6rem;
+    background: #f8f9fa;
+    border-top: 1px solid #e1e3e4;
+}
+
+@media (min-width: 768px) {
+    .dcu-modal__footer {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.dcu-modal__footer-meta {
+    min-width: 0;
+}
+
+.dcu-modal__contact {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: #40493d;
+}
+
+.dcu-modal__contact a {
+    color: var(--dcu-blue);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.dcu-modal__contact a:hover,
+.dcu-modal__contact a:focus-visible {
+    color: var(--dcu-green);
+    text-decoration: underline;
+}
+
+.dcu-modal__notice {
+    margin: 0.35rem 0 0;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--dcu-green);
+}
+
+.dcu-modal__notice[hidden] {
+    display: none;
+}
+
+.dcu-modal__footer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    flex-shrink: 0;
+}
+
 /* --- Toast de aviso para enlaces pendientes --- */
 .dcu-toast {
     position: fixed;
