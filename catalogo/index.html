@@ -66,7 +66,7 @@
   6. Enlazar recursos globales desde ../../shared/ y registrar en shared/js/directorio.js
 
   ORIGEN Y PREFIJOS BEM
-  - template.css                        → tpl-* (base) y bnc-* (Banco Nacional de Cerebros)
+  - template.css                        → tpl-* (base), bnc-* (Banco Nacional de Cerebros) y web-* (portal unphu.edu.do)
   - global.css                          → type-*, glass-card, requisitos-*, gradient-overlay, pattern-grid
   - directorio.css                      → dir-* (index.html raíz)
   - 404-unphu.css                       → not-found-* (404.html / landings/error-404/)
@@ -223,6 +223,17 @@
             <p class="tpl-index__title">J · Tokens</p>
             <a class="tpl-index__link" href="#c85">85 Tipografía</a>
             <a class="tpl-index__link" href="#c86">86 Botones</a>
+        </div>
+        <div class="tpl-index__group">
+            <p class="tpl-index__title">K · Portal institucional (unphu.edu.do)</p>
+            <a class="tpl-index__link" href="#c87">87 HeroSplitShowcase + Modal</a>
+            <a class="tpl-index__link" href="#c88">88 GlassIdentityCards</a>
+            <a class="tpl-index__link" href="#c89">89 PillarsAndKpisBand</a>
+            <a class="tpl-index__link" href="#c90">90 SplitHighlightCard</a>
+            <a class="tpl-index__link" href="#c91">91 ExecutiveBioGrid + Modal</a>
+            <a class="tpl-index__link" href="#c92">92 DepartmentLinkGrid</a>
+            <a class="tpl-index__link" href="#c93">93 InstitutionalNewsGrid</a>
+            <a class="tpl-index__link" href="#c94">94 GlassContactCards</a>
         </div>
     </div>
 </nav>
@@ -3908,6 +3919,495 @@
         </div>
     </div>
 
+    <!-- ══════════════════════════════════════════════════════════════════
+      GRUPO K · PORTAL INSTITUCIONAL (unphu.edu.do/sobre-unphu)
+      Bloques extraídos del portal principal UNPHU con prefijo BEM web-*.
+    ═══════════════════════════════════════════════════════════════════ -->
+    <p class="tpl-group" id="g-portal-web" data-doc>K · Portal institucional (unphu.edu.do)</p>
+
+    <!--
+      COMPONENT · HeroSplitShowcase (hero con visor fotográfico rotativo + modal)
+      Origen : unphu.edu.do/sobre-unphu
+      CSS    : template.css → .web-hero*
+      JS     : landing-template.js → initWebShowcase()
+    -->
+    <div class="tpl-doc" id="c87" data-doc>
+        <span class="tpl-doc__id">87</span>
+        <span class="tpl-doc__name">HeroSplitShowcase + Modal</span>
+        <code class="tpl-doc__src">template.css · .web-hero · unphu.edu.do/sobre-unphu</code>
+    </div>
+    <section class="web-hero" data-component="HeroSplitShowcase">
+        <img class="web-hero__bg" src="../micrositios/unete-unphu/images/campus-urbano.jpg" alt="" aria-hidden="true" loading="lazy"/>
+        <div class="web-hero__overlay-brand" aria-hidden="true"></div>
+        <div class="web-hero__overlay-depth" aria-hidden="true"></div>
+        <div class="web-hero__blob" aria-hidden="true"></div>
+
+        <div class="web-container">
+            <div class="web-hero__grid">
+                <div class="web-hero__copy">
+                    <span class="web-hero__badge">
+                        <span class="material-symbols-outlined" aria-hidden="true">apartment</span>
+                        Historia y excelencia académica
+                    </span>
+                    <h1 class="web-hero__title">
+                        Sobre
+                        <span class="web-hero__title-strong">
+                            UNPHU
+                            <svg class="web-hero__underline" viewBox="0 0 220 12" fill="none" aria-hidden="true" preserveAspectRatio="none">
+                                <path d="M2 9.5C58 2.5 162 2.5 218 9.5" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </h1>
+                    <p class="web-hero__lead">
+                        Formando profesionales con visión humanista, innovación y compromiso con el desarrollo sostenible.
+                    </p>
+                    <p class="web-hero__body">
+                        Bloque hero dividido del portal institucional con doble capa cromática, insignia translúcida,
+                        llamados a la acción tipo píldora y galería fotográfica con transición suave.
+                    </p>
+                    <div class="web-hero__actions">
+                        <button type="button" class="web-btn-white" data-web-modal-open="tpl-web-story-modal">
+                            Conocer más sobre UNPHU
+                            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                        </button>
+                        <a href="#c88" class="web-btn-ghost">
+                            Ver identidad institucional
+                            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="web-hero__showcase" data-web-showcase>
+                    <div class="web-hero__frame">
+                        <img class="web-hero__slide is-active" src="../micrositios/unete-unphu/images/campus-urbano.jpg" alt="Vista del campus universitario" loading="lazy"/>
+                        <img class="web-hero__slide" src="../shared/images/biblioteca.jpg" alt="Biblioteca universitaria" loading="lazy"/>
+                        <img class="web-hero__slide" src="../micrositios/unete-unphu/images/aula-magna.jpg" alt="Espacio académico" loading="lazy"/>
+                        <img class="web-hero__slide" src="../micrositios/unete-unphu/images/equipo.jpg" alt="Comunidad universitaria" loading="lazy"/>
+                    </div>
+                    <div class="web-hero__dots" role="tablist" aria-label="Diapositivas del campus">
+                        <button type="button" class="web-hero__dot is-active" data-web-dot="0" aria-label="Imagen 1" aria-selected="true"></button>
+                        <button type="button" class="web-hero__dot" data-web-dot="1" aria-label="Imagen 2" aria-selected="false"></button>
+                        <button type="button" class="web-hero__dot" data-web-dot="2" aria-label="Imagen 3" aria-selected="false"></button>
+                        <button type="button" class="web-hero__dot" data-web-dot="3" aria-label="Imagen 4" aria-selected="false"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--
+      COMPONENT · GlassIdentityCards (Misión, Visión y Valores)
+      Origen : unphu.edu.do/sobre-unphu
+      CSS    : template.css → .web-identity-grid, .web-glass-card, .web-icon-badge
+      JS     : —
+    -->
+    <div class="tpl-doc" id="c88" data-doc>
+        <span class="tpl-doc__id">88</span>
+        <span class="tpl-doc__name">GlassIdentityCards</span>
+        <code class="tpl-doc__src">template.css · .web-identity-grid · unphu.edu.do/sobre-unphu</code>
+    </div>
+    <section class="web-section web-section--soft" data-component="GlassIdentityCards">
+        <div class="web-container">
+            <div class="web-identity-grid">
+                <article class="web-glass-card web-identity-card">
+                    <div class="web-icon-badge" aria-hidden="true">
+                        <span class="material-symbols-outlined">workspace_premium</span>
+                    </div>
+                    <h3 class="web-identity-card__title">Misión</h3>
+                    <p class="web-identity-card__text">
+                        Formar profesionales éticos, innovadores y comprometidos con el desarrollo científico, cultural y social del país.
+                    </p>
+                </article>
+                <article class="web-glass-card web-identity-card">
+                    <div class="web-icon-badge web-icon-badge--alt" aria-hidden="true">
+                        <span class="material-symbols-outlined">apartment</span>
+                    </div>
+                    <h3 class="web-identity-card__title">Visión</h3>
+                    <p class="web-identity-card__text">
+                        Consolidarse como referente de excelencia académica, investigación aplicada y sostenibilidad en la región.
+                    </p>
+                </article>
+                <article class="web-glass-card web-identity-card">
+                    <div class="web-icon-badge" aria-hidden="true">
+                        <span class="material-symbols-outlined">groups</span>
+                    </div>
+                    <h3 class="web-identity-card__title">Valores</h3>
+                    <ul class="web-identity-card__list">
+                        <li>• Excelencia</li>
+                        <li>• Responsabilidad</li>
+                        <li>• Integridad</li>
+                        <li>• Ética</li>
+                        <li>• Innovación</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!--
+      COMPONENT · PillarsAndKpisBand (3 pilares con icono circular + 4 KPIs)
+      Origen : unphu.edu.do/sobre-unphu
+      CSS    : template.css → .web-pillars, .web-kpis
+      JS     : —
+    -->
+    <div class="tpl-doc" id="c89" data-doc>
+        <span class="tpl-doc__id">89</span>
+        <span class="tpl-doc__name">PillarsAndKpisBand</span>
+        <code class="tpl-doc__src">template.css · .web-pillars / .web-kpis · unphu.edu.do/sobre-unphu</code>
+    </div>
+    <section class="web-section web-section--slate" data-component="PillarsAndKpisBand">
+        <div class="web-container">
+            <div class="web-pillars">
+                <div class="web-pillar">
+                    <div class="web-pillar__icon" aria-hidden="true">
+                        <span class="material-symbols-outlined">emoji_events</span>
+                    </div>
+                    <h3 class="web-pillar__title">Acreditación Internacional</h3>
+                    <p class="web-pillar__desc">Estándares de calidad respaldados por organismos evaluadores.</p>
+                </div>
+                <div class="web-pillar">
+                    <div class="web-pillar__icon web-pillar__icon--navy" aria-hidden="true">
+                        <span class="material-symbols-outlined">star</span>
+                    </div>
+                    <h3 class="web-pillar__title">Campus Sostenible</h3>
+                    <p class="web-pillar__desc">Entorno verde diseñado para la vida académica y comunitaria.</p>
+                </div>
+                <div class="web-pillar">
+                    <div class="web-pillar__icon" aria-hidden="true">
+                        <span class="material-symbols-outlined">military_tech</span>
+                    </div>
+                    <h3 class="web-pillar__title">Excelencia Académica</h3>
+                    <p class="web-pillar__desc">Programas actualizados con proyección nacional e internacional.</p>
+                </div>
+            </div>
+
+            <div class="web-kpis">
+                <div>
+                    <p class="web-kpi__value">XX+</p>
+                    <p class="web-kpi__label">Años</p>
+                </div>
+                <div>
+                    <p class="web-kpi__value web-kpi__value--navy">XK+</p>
+                    <p class="web-kpi__label">Estudiantes</p>
+                </div>
+                <div>
+                    <p class="web-kpi__value">XX+</p>
+                    <p class="web-kpi__label">Programas</p>
+                </div>
+                <div>
+                    <p class="web-kpi__value web-kpi__value--navy">XXK+</p>
+                    <p class="web-kpi__label">Egresados</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--
+      COMPONENT · SplitHighlightCard (tarjeta horizontal 50/50 imagen + narrativa + CTA)
+      Origen : unphu.edu.do/sobre-unphu (Fundación FUDPHU)
+      CSS    : template.css → .web-split-card*
+      JS     : —
+    -->
+    <div class="tpl-doc" id="c90" data-doc>
+        <span class="tpl-doc__id">90</span>
+        <span class="tpl-doc__name">SplitHighlightCard</span>
+        <code class="tpl-doc__src">template.css · .web-split-card · unphu.edu.do/sobre-unphu</code>
+    </div>
+    <section class="web-section" data-component="SplitHighlightCard">
+        <div class="web-container">
+            <article class="web-glass-card web-split-card">
+                <div class="web-split-card__media">
+                    <img src="../micrositios/unete-unphu/images/aula-magna.jpg" alt="Institución aliada" loading="lazy"/>
+                </div>
+                <div class="web-split-card__body">
+                    <h2 class="web-split-card__title">
+                        Entidad <span class="web-heading__accent">Destacada</span>
+                    </h2>
+                    <p class="web-split-card__text">
+                        Tarjeta destacada a dos columnas para presentar fundaciones, organismos aliados o programas
+                        insignia con fotografía de altura completa, velo de marca y botón píldora degradado.
+                    </p>
+                    <div>
+                        <a href="#c90" class="web-btn-gradient">
+                            Visitar sitio web
+                            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!--
+      COMPONENT · ExecutiveBioGrid + Modal (Equipo Directivo con modal biográfico)
+      Origen : unphu.edu.do/sobre-unphu
+      CSS    : template.css → .web-exec-grid, .web-exec-card, .web-modal*
+      JS     : landing-template.js → initWebModals()
+    -->
+    <div class="tpl-doc" id="c91" data-doc>
+        <span class="tpl-doc__id">91</span>
+        <span class="tpl-doc__name">ExecutiveBioGrid + Modal</span>
+        <code class="tpl-doc__src">template.css · .web-exec-grid / .web-modal · unphu.edu.do/sobre-unphu</code>
+    </div>
+    <section class="web-section" data-component="ExecutiveBioGrid">
+        <div class="web-container">
+            <div class="web-heading">
+                <h2 class="web-heading__title">Equipo Directivo</h2>
+                <p class="web-heading__sub">Haz clic en cualquier tarjeta para abrir el diálogo biográfico con cabecera fotográfica.</p>
+            </div>
+            <div class="web-exec-grid">
+                <button
+                    type="button"
+                    class="web-glass-card web-exec-card"
+                    data-web-exec-open
+                    data-exec-name="Autoridad Institucional 1"
+                    data-exec-role="Cargo directivo"
+                    data-exec-photo="../micrositios/unete-unphu/images/profesional.jpg"
+                    data-exec-bio="Semblanza completa de ejemplo para el perfil directivo. Al hacer clic en la tarjeta, el catálogo abre el modal institucional con fotografía superior, título centrado, cargo en cursiva y texto biográfico desplazable."
+                >
+                    <img class="web-exec-card__avatar" src="../micrositios/unete-unphu/images/profesional.jpg" alt="Autoridad Institucional 1" loading="lazy"/>
+                    <h3 class="web-exec-card__name">Autoridad Institucional 1</h3>
+                    <p class="web-exec-card__role">Cargo directivo</p>
+                    <p class="web-exec-card__excerpt">Semblanza resumida en tres líneas que invita a consultar la trayectoria completa en el modal.</p>
+                    <span class="web-exec-card__more">
+                        Ver más
+                        <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+                    </span>
+                </button>
+
+                <button
+                    type="button"
+                    class="web-glass-card web-exec-card"
+                    data-web-exec-open
+                    data-exec-name="Autoridad Institucional 2"
+                    data-exec-role="Vicerrectoría de ejemplo"
+                    data-exec-photo="../micrositios/unete-unphu/images/conversacion.jpg"
+                    data-exec-bio="Trayectoria académica y de gestión universitaria de ejemplo. Sustituir por datos institucionales oficiales verificados al clonar el bloque."
+                >
+                    <img class="web-exec-card__avatar" src="../micrositios/unete-unphu/images/conversacion.jpg" alt="Autoridad Institucional 2" loading="lazy"/>
+                    <h3 class="web-exec-card__name">Autoridad Institucional 2</h3>
+                    <p class="web-exec-card__role">Vicerrectoría de ejemplo</p>
+                    <p class="web-exec-card__excerpt">Trayectoria académica y de gestión universitaria con enfoque en calidad y vinculación.</p>
+                    <span class="web-exec-card__more">
+                        Ver más
+                        <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+                    </span>
+                </button>
+
+                <button
+                    type="button"
+                    class="web-glass-card web-exec-card"
+                    data-web-exec-open
+                    data-exec-name="Autoridad Institucional 3"
+                    data-exec-role="Dirección ejecutiva"
+                    data-exec-photo="../micrositios/unete-unphu/images/taller.jpg"
+                    data-exec-bio="Perfil de demostración para dirección ejecutiva. Permite mostrar experiencia docente, publicaciones y funciones administrativas."
+                >
+                    <img class="web-exec-card__avatar" src="../micrositios/unete-unphu/images/taller.jpg" alt="Autoridad Institucional 3" loading="lazy"/>
+                    <h3 class="web-exec-card__name">Autoridad Institucional 3</h3>
+                    <p class="web-exec-card__role">Dirección ejecutiva</p>
+                    <p class="web-exec-card__excerpt">Perfil de demostración para dirección ejecutiva con énfasis en proyectos estratégicos.</p>
+                    <span class="web-exec-card__more">
+                        Ver más
+                        <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+                    </span>
+                </button>
+
+                <button
+                    type="button"
+                    class="web-glass-card web-exec-card"
+                    data-web-exec-open
+                    data-exec-name="Autoridad Institucional 4"
+                    data-exec-role="Coordinación estratégica"
+                    data-exec-photo="../micrositios/unete-unphu/images/equipo.jpg"
+                    data-exec-bio="Perfil de ejemplo para el cuarto integrante de la cuadrícula de cuatro columnas en escritorio y dos columnas en tableta."
+                >
+                    <img class="web-exec-card__avatar" src="../micrositios/unete-unphu/images/equipo.jpg" alt="Autoridad Institucional 4" loading="lazy"/>
+                    <h3 class="web-exec-card__name">Autoridad Institucional 4</h3>
+                    <p class="web-exec-card__role">Coordinación estratégica</p>
+                    <p class="web-exec-card__excerpt">Cuadrícula adaptable de 1 columna en móvil, 2 en tableta y 4 columnas en escritorio.</p>
+                    <span class="web-exec-card__more">
+                        Ver más
+                        <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!--
+      COMPONENT · DepartmentLinkGrid (Nuestras Vicerrectorías — enlaces compactos)
+      Origen : unphu.edu.do/sobre-unphu
+      CSS    : template.css → .web-dept-grid, .web-dept-link
+      JS     : —
+    -->
+    <div class="tpl-doc" id="c92" data-doc>
+        <span class="tpl-doc__id">92</span>
+        <span class="tpl-doc__name">DepartmentLinkGrid</span>
+        <code class="tpl-doc__src">template.css · .web-dept-grid · unphu.edu.do/sobre-unphu</code>
+    </div>
+    <section class="web-section web-section--soft" data-component="DepartmentLinkGrid">
+        <div class="web-container">
+            <div class="web-heading">
+                <h2 class="web-heading__title">
+                    Nuestras <span class="web-heading__accent">Vicerrectorías</span>
+                </h2>
+                <p class="web-heading__sub">
+                    Tarjetas compactas de navegación directa hacia páginas de unidades, departamentos o vicerrectorías.
+                </p>
+            </div>
+            <div class="web-dept-grid">
+                <a href="#c92" class="web-dept-link">
+                    <span class="web-dept-link__label">Vicerrectoría Académica</span>
+                </a>
+                <a href="#c92" class="web-dept-link">
+                    <span class="web-dept-link__label">Vicerrectoría de Proyectos de Investigación y Postgrado</span>
+                </a>
+                <a href="#c92" class="web-dept-link">
+                    <span class="web-dept-link__label">Vicerrectoría de Gestión y Extensión</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!--
+      COMPONENT · InstitutionalNewsGrid (Noticias Institucionales 2x2 + CTA)
+      Origen : unphu.edu.do/sobre-unphu
+      CSS    : template.css → .web-news-grid, .web-news-card
+      JS     : —
+    -->
+    <div class="tpl-doc" id="c93" data-doc>
+        <span class="tpl-doc__id">93</span>
+        <span class="tpl-doc__name">InstitutionalNewsGrid</span>
+        <code class="tpl-doc__src">template.css · .web-news-grid · unphu.edu.do/sobre-unphu</code>
+    </div>
+    <section class="web-section web-section--soft" data-component="InstitutionalNewsGrid">
+        <div class="web-container">
+            <div class="web-heading">
+                <h2 class="web-heading__title">Noticias Institucionales</h2>
+                <p class="web-heading__sub">Cuadrícula 2×2 de novedades con insignia de categoría sobre portada y botón inferior.</p>
+            </div>
+            <div class="web-news-grid">
+                <a href="#c93" class="web-glass-card web-news-card">
+                    <div class="web-news-card__media">
+                        <img src="../micrositios/unete-unphu/images/campus-urbano.jpg" alt="Noticia institucional de ejemplo 1" loading="lazy"/>
+                        <span class="web-news-card__badge">Institucional</span>
+                    </div>
+                    <div class="web-news-card__body">
+                        <p class="web-news-card__date">
+                            <span class="material-symbols-outlined" aria-hidden="true">calendar_today</span>
+                            Fecha de publicación
+                        </p>
+                        <h3 class="web-news-card__title">Titular de noticia institucional de ejemplo con recorte a dos líneas</h3>
+                        <p class="web-news-card__excerpt">
+                            Resumen breve de la noticia institucional que mantiene la altura uniforme entre tarjetas contiguas.
+                        </p>
+                        <div class="web-news-card__footer">
+                            <span class="web-news-card__more">
+                                Leer más
+                                <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="#c93" class="web-glass-card web-news-card">
+                    <div class="web-news-card__media">
+                        <img src="../shared/images/biblioteca.jpg" alt="Noticia institucional de ejemplo 2" loading="lazy"/>
+                        <span class="web-news-card__badge">Académica</span>
+                    </div>
+                    <div class="web-news-card__body">
+                        <p class="web-news-card__date">
+                            <span class="material-symbols-outlined" aria-hidden="true">calendar_today</span>
+                            Fecha de publicación
+                        </p>
+                        <h3 class="web-news-card__title">Segunda noticia institucional de ejemplo para vista en dos columnas</h3>
+                        <p class="web-news-card__excerpt">
+                            Extracto introductorio de la actividad, convenio o logro académico destacado en el portal.
+                        </p>
+                        <div class="web-news-card__footer">
+                            <span class="web-news-card__more">
+                                Leer más
+                                <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="web-news-cta">
+                <a href="#c93" class="web-btn-gradient">
+                    Ver más noticias de UNPHU
+                    <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!--
+      COMPONENT · GlassContactCards (Información de Contacto 4 columnas)
+      Origen : unphu.edu.do/sobre-unphu
+      CSS    : template.css → .web-contact-grid, .web-contact-card
+      JS     : —
+    -->
+    <div class="tpl-doc" id="c94" data-doc>
+        <span class="tpl-doc__id">94</span>
+        <span class="tpl-doc__name">GlassContactCards</span>
+        <code class="tpl-doc__src">template.css · .web-contact-grid · unphu.edu.do/sobre-unphu</code>
+    </div>
+    <section class="web-section" data-component="GlassContactCards">
+        <div class="web-container">
+            <div class="web-heading">
+                <h2 class="web-heading__title">Información de Contacto</h2>
+                <p class="web-heading__sub">Canales principales dispuestos en cuatro tarjetas glass con insignias circulares alternadas.</p>
+            </div>
+            <div class="web-contact-grid">
+                <article class="web-glass-card web-contact-card">
+                    <div class="web-icon-badge" aria-hidden="true">
+                        <span class="material-symbols-outlined">schedule</span>
+                    </div>
+                    <h3 class="web-contact-card__title">Horarios</h3>
+                    <div class="web-contact-card__lines">
+                        <p>Lunes a Viernes</p>
+                        <p class="web-contact-card__highlight">8:00 AM – 5:00 PM</p>
+                        <p>Sábados</p>
+                        <p class="web-contact-card__highlight">8:00 AM – 12:00 PM</p>
+                    </div>
+                </article>
+                <article class="web-glass-card web-contact-card">
+                    <div class="web-icon-badge web-icon-badge--alt" aria-hidden="true">
+                        <span class="material-symbols-outlined">call</span>
+                    </div>
+                    <h3 class="web-contact-card__title">Teléfonos</h3>
+                    <div class="web-contact-card__lines">
+                        <p>Central institucional</p>
+                        <p class="web-contact-card__highlight">(809) 000-0000</p>
+                        <p>Extensión de ejemplo</p>
+                    </div>
+                </article>
+                <article class="web-glass-card web-contact-card">
+                    <div class="web-icon-badge" aria-hidden="true">
+                        <span class="material-symbols-outlined">mail</span>
+                    </div>
+                    <h3 class="web-contact-card__title">Correos</h3>
+                    <div class="web-contact-card__lines">
+                        <p>Consultas generales</p>
+                        <p class="web-contact-card__highlight">info@unphu.edu.do</p>
+                    </div>
+                </article>
+                <article class="web-glass-card web-contact-card">
+                    <div class="web-icon-badge web-icon-badge--alt" aria-hidden="true">
+                        <span class="material-symbols-outlined">location_on</span>
+                    </div>
+                    <h3 class="web-contact-card__title">Ubicación</h3>
+                    <div class="web-contact-card__lines">
+                        <p>Av. John F. Kennedy Km 7 ½</p>
+                        <p>Santo Domingo, República Dominicana</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
 </main>
 
 <!--
@@ -4008,6 +4508,60 @@
         <div class="gol-dialog__body" id="tpl-gol-dialog-body"></div>
     </div>
 </dialog>
+
+<!-- Component: WebStoryModal (ver 87 HeroSplitShowcase) -->
+<div
+    id="tpl-web-story-modal"
+    class="web-modal-backdrop"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tpl-web-story-title"
+>
+    <div class="web-modal web-modal--wide">
+        <button type="button" class="web-modal__close" data-web-modal-close aria-label="Cerrar diálogo">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+        <div class="web-modal__header">
+            <h2 class="web-modal__name" id="tpl-web-story-title">Historia e Identidad Institucional</h2>
+        </div>
+        <div class="web-modal__body web-modal__body--article">
+            <div class="web-modal__article">
+                <p>
+                    Modal editorial de ancho amplio extraído de <code>unphu.edu.do/sobre-unphu</code> para desplegar
+                    reseñas institucionales extensas sin sobrecargar el hero principal.
+                </p>
+                <p>
+                    Incluye cabecera fija, cuerpo desplazable sobre fondo claro y cierre por botón, clic exterior o tecla Escape.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Component: WebExecModal (ver 91 ExecutiveBioGrid) -->
+<div
+    id="tpl-web-exec-modal"
+    class="web-modal-backdrop"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tpl-web-exec-name"
+>
+    <div class="web-modal">
+        <button type="button" class="web-modal__close" data-web-modal-close aria-label="Cerrar diálogo">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+        <div class="web-modal__hero">
+            <img id="tpl-web-exec-photo" src="../micrositios/unete-unphu/images/profesional.jpg" alt=""/>
+        </div>
+        <div class="web-modal__body">
+            <h3 class="web-modal__name" id="tpl-web-exec-name">Autoridad Institucional</h3>
+            <p class="web-modal__role" id="tpl-web-exec-role">Cargo directivo</p>
+            <p class="web-modal__bio" id="tpl-web-exec-bio"></p>
+        </div>
+    </div>
+</div>
 
 <!--
   SCRIPTS — orden fijo

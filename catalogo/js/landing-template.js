@@ -1239,6 +1239,125 @@
         syncFormState();
     }
 
+    /* ========================================
+       PORTAL INSTITUCIONAL (web-* · unphu.edu.do)
+       Visor rotativo del hero + modales editorial y biográfico
+       ======================================== */
+
+    function initWebShowcase() {
+        var showcases = document.querySelectorAll('[data-web-showcase]');
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        showcases.forEach(function (showcase) {
+            var slides = Array.prototype.slice.call(showcase.querySelectorAll('.web-hero__slide'));
+            var dots = Array.prototype.slice.call(showcase.querySelectorAll('[data-web-dot]'));
+            if (slides.length < 2) return;
+
+            var current = 0;
+
+            function activate(index) {
+                current = (index + slides.length) % slides.length;
+                slides.forEach(function (slide, idx) {
+                    slide.classList.toggle('is-active', idx === current);
+                });
+                dots.forEach(function (dot, idx) {
+                    var active = idx === current;
+                    dot.classList.toggle('is-active', active);
+                    dot.setAttribute('aria-selected', active ? 'true' : 'false');
+                });
+            }
+
+            dots.forEach(function (dot) {
+                dot.addEventListener('click', function () {
+                    var idx = parseInt(dot.getAttribute('data-web-dot'), 10);
+                    if (!isNaN(idx)) activate(idx);
+                });
+            });
+
+            if (!reduceMotion) {
+                window.setInterval(function () {
+                    activate(current + 1);
+                }, 4500);
+            }
+        });
+    }
+
+    function initWebModals() {
+        var lastTrigger = null;
+
+        function closeBackdrop(backdrop) {
+            if (!backdrop || backdrop.hidden) return;
+            backdrop.hidden = true;
+            document.body.style.overflow = '';
+            if (lastTrigger && typeof lastTrigger.focus === 'function') {
+                lastTrigger.focus();
+            }
+            lastTrigger = null;
+        }
+
+        function openBackdrop(backdrop, trigger) {
+            if (!backdrop) return;
+            lastTrigger = trigger || document.activeElement;
+            backdrop.hidden = false;
+            document.body.style.overflow = 'hidden';
+            var closeBtn = backdrop.querySelector('[data-web-modal-close]');
+            if (closeBtn) closeBtn.focus();
+        }
+
+        document.querySelectorAll('[data-web-modal-open]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var targetId = btn.getAttribute('data-web-modal-open');
+                openBackdrop(document.getElementById(targetId), btn);
+            });
+        });
+
+        var execModal = document.getElementById('tpl-web-exec-modal');
+        if (execModal) {
+            var photoEl = document.getElementById('tpl-web-exec-photo');
+            var nameEl = document.getElementById('tpl-web-exec-name');
+            var roleEl = document.getElementById('tpl-web-exec-role');
+            var bioEl = document.getElementById('tpl-web-exec-bio');
+
+            document.querySelectorAll('[data-web-exec-open]').forEach(function (card) {
+                card.addEventListener('click', function () {
+                    var name = card.getAttribute('data-exec-name') || '';
+                    var role = card.getAttribute('data-exec-role') || '';
+                    var photo = card.getAttribute('data-exec-photo') || '';
+                    var bio = card.getAttribute('data-exec-bio') || '';
+
+                    if (nameEl) nameEl.textContent = name;
+                    if (roleEl) roleEl.textContent = role;
+                    if (bioEl) bioEl.textContent = bio;
+                    if (photoEl && photo) {
+                        photoEl.src = photo;
+                        photoEl.alt = name;
+                    }
+                    openBackdrop(execModal, card);
+                });
+            });
+        }
+
+        document.querySelectorAll('.web-modal-backdrop').forEach(function (backdrop) {
+            backdrop.addEventListener('click', function (event) {
+                if (event.target === backdrop) {
+                    closeBackdrop(backdrop);
+                }
+            });
+            backdrop.querySelectorAll('[data-web-modal-close]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    closeBackdrop(backdrop);
+                });
+            });
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key !== 'Escape') return;
+            document.querySelectorAll('.web-modal-backdrop:not([hidden])').forEach(function (backdrop) {
+                closeBackdrop(backdrop);
+            });
+        });
+    }
+
     function init() {
         renderGrid();
         initSearch();
@@ -1259,6 +1378,8 @@
         initBieModals();
         initCatalogBieForm();
         initCatalogUneForm();
+        initWebShowcase();
+        initWebModals();
         initActions();
         console.log('Catálogo de componentes cargado correctamente');
     }

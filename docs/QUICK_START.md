@@ -38,7 +38,7 @@ Muchas páginas necesitan red para Tailwind, fuentes e iconos. Si faltan estilos
 
 ## Crear una landing o micrositio
 
-`catalogo/index.html` es un catálogo interactivo con 86 bloques de referencia (grupos A–J; excluye Biblioteca), no un esqueleto vacío.
+`catalogo/index.html` es un catálogo interactivo con 94 bloques de referencia (grupos A–K; excluye Biblioteca), no un esqueleto vacío.
 
 1. Define la ubicación en `kebab-case` en minúsculas:
    - Landing simple (1–2 páginas): `landings/<nombre>/index.html`
