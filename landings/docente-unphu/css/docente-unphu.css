@@ -596,63 +596,6 @@
     text-align: justify;
 }
 
-.dcu-journey-card__tag {
-    align-self: flex-start;
-    margin-top: auto;
-    padding: 0.28rem 0.7rem;
-    border-radius: 9999px;
-    background: var(--dcu-blue-soft);
-    color: var(--dcu-blue);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-}
-
-.dcu-induction__banner {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1.15rem;
-    margin-top: 1.75rem;
-    padding: 1.35rem 1.5rem;
-    border-radius: 1.25rem;
-    border: 1px solid rgba(10, 56, 89, 0.14);
-    background: linear-gradient(120deg, rgba(10, 56, 89, 0.05) 0%, rgba(21, 107, 29, 0.07) 100%);
-}
-
-@media (min-width: 768px) {
-    .dcu-induction__banner {
-        flex-direction: row;
-        align-items: center;
-        padding: 1.4rem 1.75rem;
-    }
-}
-
-.dcu-induction__banner-info {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    min-width: 0;
-}
-
-.dcu-induction__banner-text {
-    margin: 0;
-    color: #40493d;
-    font-size: var(--text-body-sm-size);
-    line-height: 1.55;
-}
-
-.dcu-induction__banner-text strong {
-    color: var(--dcu-blue);
-    font-weight: 700;
-}
-
-.dcu-induction__banner .dcu-btn {
-    flex-shrink: 0;
-}
-
 /* --- 4. Documentos y recursos --- */
 .dcu-doc-list {
     max-width: 56rem;
@@ -699,12 +642,29 @@
     min-width: 0;
 }
 
+.dcu-doc-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.65rem;
+    margin-bottom: 0.25rem;
+}
+
 .dcu-doc-card__title {
+    margin: 0;
     font-family: var(--font-family-base);
     font-size: 1.05rem;
     font-weight: 700;
     color: var(--dcu-blue);
-    margin-bottom: 0.2rem;
+}
+
+.dcu-doc-card__code {
+    font-family: var(--font-family-base);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--dcu-blue-mid);
+    opacity: 0.85;
 }
 
 .dcu-doc-card__desc {
@@ -740,66 +700,114 @@
     color: var(--dcu-blue);
 }
 
-/* --- 5. ¿Necesitas ayuda? --- */
-.dcu-help-grid {
-    max-width: 60rem;
-    margin: 0 auto;
+/* --- 5. ¿A quién acudo si...? --- */
+.dcu-dir-grid {
     display: grid;
-    gap: 1.35rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
 }
 
-@media (min-width: 768px) {
-    .dcu-help-grid {
+@media (min-width: 640px) {
+    .dcu-dir-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-.dcu-help-card {
-    position: relative;
-    overflow: hidden;
+@media (min-width: 1024px) {
+    .dcu-dir-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: stretch;
+    }
+}
+
+.dcu-dir-card {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    min-height: 100%;
-    padding: 2rem 1.75rem;
+    gap: 0.75rem;
+    height: 100%;
+    padding: 1.45rem 1.4rem;
     background: #ffffff;
     border: 1px solid #e1e3e4;
-    border-radius: 1.5rem;
-    box-shadow: 0 10px 30px rgba(10, 56, 89, 0.05);
+    border-top: 3px solid var(--dcu-green);
+    border-radius: 1.25rem;
+    box-shadow: 0 8px 24px rgba(10, 56, 89, 0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.dcu-help-card--blue {
-    border-top: 4px solid var(--dcu-blue-mid);
+.dcu-dir-card:hover {
+    border-color: rgba(21, 107, 29, 0.3);
+    box-shadow: 0 14px 30px rgba(10, 56, 89, 0.08);
+    transform: translateY(-2px);
 }
 
-.dcu-help-card--green {
-    border-top: 4px solid var(--dcu-green);
+.dcu-dir-card--blue {
+    border-top-color: var(--dcu-blue-mid);
 }
 
-.dcu-help-card__top {
+.dcu-dir-card__top {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem;
 }
 
-.dcu-help-card__title {
+.dcu-dir-card__area {
     font-family: var(--font-family-base);
-    font-size: clamp(1.3rem, 2vw, 1.55rem);
+    font-size: 0.78rem;
     font-weight: 700;
+    line-height: 1.3;
+    color: var(--dcu-green);
+}
+
+.dcu-dir-card--blue .dcu-dir-card__area {
+    color: var(--dcu-blue-mid);
+}
+
+.dcu-dir-card__title {
+    margin: 0;
+    font-family: var(--font-family-base);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.35;
     color: var(--dcu-blue);
 }
 
-.dcu-help-card__desc {
-    color: #40493d;
-    font-size: var(--text-body-md-size);
-    line-height: 1.65;
-    text-align: justify;
+.dcu-dir-card__note {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #5b6862;
 }
 
-.dcu-help-card__actions {
+.dcu-dir-card__contact {
     margin-top: auto;
-    padding-top: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #edeeef;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.5rem;
+    font-size: var(--text-body-sm-size);
+    line-height: 1.5;
+    color: #40493d;
+    overflow-wrap: anywhere;
+}
+
+.dcu-dir-card__link {
+    color: var(--dcu-blue);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.dcu-dir-card__link:hover,
+.dcu-dir-card__link:focus-visible {
+    color: var(--dcu-green);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.dcu-dir-card__ext {
+    color: #5b6862;
+    font-size: 0.82rem;
 }
 
 /* --- Preguntas frecuentes (en sección Ayuda) --- */
@@ -1171,6 +1179,7 @@ a.dcu-channel__value:focus-visible {
     .dcu-quick-card,
     .dcu-journey-card,
     .dcu-doc-card,
+    .dcu-dir-card,
     .dcu-faq__item,
     .dcu-btn,
     .dcu-tabs__btn {
@@ -1179,6 +1188,7 @@ a.dcu-channel__value:focus-visible {
 
     .dcu-journey-card:hover,
     .dcu-doc-card:hover,
+    .dcu-dir-card:hover,
     .dcu-btn:hover {
         transform: none;
     }
