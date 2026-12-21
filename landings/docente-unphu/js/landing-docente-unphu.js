@@ -1,8 +1,8 @@
 /**
- * Portal Docente UNPHU
+ * Docente UNPHU
  *
  * Interacciones:
- * - Acordeón accesible en Desarrollo profesoral ([data-accordion])
+ * - Acordeones accesibles en Formación y desarrollo docente y Preguntas frecuentes ([data-accordion])
  * - Pestañas accesibles en Vida universitaria ([data-life-tabs])
  * - Aviso no intrusivo para enlaces institucionales pendientes de URL oficial ([data-pending-link])
  */
@@ -46,7 +46,7 @@
                     trigger.setAttribute('aria-expanded', nextExpanded ? 'true' : 'false');
                     panel.hidden = !nextExpanded;
 
-                    var icon = trigger.querySelector('.dcu-dev-item__toggle-icon');
+                    var icon = trigger.querySelector('.dcu-dev-item__toggle-icon, .dcu-faq__icon');
                     if (icon) {
                         icon.textContent = nextExpanded ? 'remove' : 'add';
                     }
